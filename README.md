@@ -84,7 +84,7 @@ Each lot is `auctions/{id}`, readable by anyone, with three subcollections:
 | `vault/files` | the project files as JSON | the seller; the winner once released | the seller, once, together with the lot |
 | `deal/{msg}` | messages between seller and winner | those two, after the end | those two, after the end |
 
-`firestore.rules` checks every bid: signed in, not the seller, not already the top bidder, before the end, at least the starting price for the first bid and at least $1 over the last one after that, and matched by a bid record with the same amount. Lots can't be deleted. `tools/test_auction_rules.mjs` runs 57 checks (auction, leaderboard and practice time) against the Firestore emulator.
+`firestore.rules` checks every bid: signed in, not the seller, not already the top bidder, before the end, at least the starting price for the first bid and at least $1 over the last one after that, and matched by a bid record with the same amount. Lots can't be deleted. `tools/rules/test_rules.mjs` runs 57 checks (auction, leaderboard and practice time) against the Firestore emulator against the Firestore emulator.
 
 The lists use single-field queries on `endsAt` and `sellerUid`, covered by Firestore's automatic indexes. Each person's public trading name and the lots they bid on live in their progress doc (`P.auction`).
 
@@ -154,3 +154,15 @@ Core curriculum content follows `tools/SCHEMA.md`. Each lesson's videos are list
 - [sql.js](https://github.com/sql-js/sql.js) 1.10.3, MIT License.
 - [CodeMirror 5](https://codemirror.net/5/) 5.65.16, MIT License, loaded from cdnjs; its base CSS is inlined in `index.html`.
 - Fonts: the system font (San Francisco on Apple devices), with Inter and JetBrains Mono from Google Fonts (SIL Open Font License) everywhere else.
+
+## Tests
+
+Every pull request and every push to `main` runs the **Tests** workflow (`.github/workflows/ci.yml`); GitHub Pages only deploys a `main` commit after it passes.
+
+| Command | What it checks |
+|---|---|
+| `npm ci` then `npm test` | Playwright browser tests in `tests/`: every page renders without errors on desktop and phone (and nothing scrolls sideways), navigation during loading, Explain, warm-ups, the hint ladder and clean-solve bonus, reviews and mastery, debug challenges, the Today page, bootcamp focus, followed paths, focus sessions, the leaderboard with practice time and Analytics, and Build anything (stub server). Offline: CodeMirror comes from `node_modules`, Firebase is replaced by a fake account. |
+| `npm run check:data` | Lesson files, every problem's reference solutions and starters through the judge, Python/JS bootcamp steps, and that every concept example still prints what its card says. |
+| `npm run check:browser` | Every web and SQL step, and all 261 debug challenges, in the real in-browser judge (with `npm run serve` running). |
+| `cd tools/rules && npm ci && npm test` | `firestore.rules` against the emulator (needs Java). |
+

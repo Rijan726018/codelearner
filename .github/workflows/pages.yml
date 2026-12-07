@@ -1,10 +1,12 @@
-# Publishes the site to GitHub Pages on every push to main, then asks Vercel to rebuild codebay.org
-# (the Rijan726018/codebay project copies this repository at build time).
+# Publishes the site to GitHub Pages once the Tests workflow has passed on main.
+# (codebay.org is released separately: Rijan726018/codebay pins a codelearner commit, see CLAUDE.md.)
 # Requires Settings → Pages → Build and deployment → Source: "GitHub Actions".
 name: Deploy to GitHub Pages
 
 on:
-  push:
+  workflow_run:
+    workflows: [Tests]
+    types: [completed]
     branches: [main]
   workflow_dispatch:
 
@@ -19,23 +21,18 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
       - id: deployment
         uses: actions/deploy-pages@v4
-      # codebay.org: set the repository secret VERCEL_DEPLOY_HOOK to the Deploy Hook URL from
-      # Vercel → codebay project → Settings → Git → Deploy Hooks. Without it this step does nothing.
-      - name: Rebuild codebay.org
-        env:
-          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
-        run: |
-          if [ -z "$HOOK" ]; then echo "VERCEL_DEPLOY_HOOK not set; codebay.org updates on its next Vercel deploy."; exit 0; fi
-          curl -fsS -X POST "$HOOK" > /dev/null && echo "Asked Vercel to rebuild codebay.org."

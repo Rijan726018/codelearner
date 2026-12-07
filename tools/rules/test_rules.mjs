@@ -1,11 +1,10 @@
 // Firestore rules tests for the Code Auction and the public leaderboard (and a check that the per-user docs stay locked).
-// Run from an empty folder with firebase-tools, @firebase/rules-unit-testing and firebase installed, and firestore.rules copied in:
-//   npx firebase emulators:exec --only firestore --project demo-codebay "node test_auction_rules.mjs"
-// with firebase.json = {"firestore":{"rules":"firestore.rules"},"emulators":{"firestore":{"port":8085}}}. Needs Java.
+// Run from tools/rules (needs Java): npm ci && npm test. firebase.json points the emulator at the repo's firestore.rules.
 import { initializeTestEnvironment, assertSucceeds, assertFails } from "@firebase/rules-unit-testing";
 import { doc, getDoc, setDoc, updateDoc, writeBatch, Timestamp, serverTimestamp, addDoc, collection, getDocs, deleteDoc } from "firebase/firestore";
 import { readFileSync } from "fs";
-const env = await initializeTestEnvironment({ projectId: "demo-codebay", firestore: { rules: readFileSync("firestore.rules", "utf8"), host: "127.0.0.1", port: 8085 } });
+if (!process.env.FIRESTORE_EMULATOR_HOST) console.warn("Run through npm test so the emulator is started.");
+const env = await initializeTestEnvironment({ projectId: "demo-codebay", firestore: { rules: readFileSync(new URL("../../firestore.rules", import.meta.url), "utf8"), host: "127.0.0.1", port: 8085 } });
 let pass = 0, fail = 0;
 const t = async (name, fn) => { try { await fn(); pass++; console.log("ok  ", name); } catch (e) { fail++; console.log("FAIL", name, "-", e.message.split("\n")[0]); } };
 const db = uid => (uid ? env.authenticatedContext(uid) : env.unauthenticatedContext()).firestore();

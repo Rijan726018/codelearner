@@ -1,0 +1,58 @@
+# Runs on every pull request and every push to main. A red run blocks the release: GitHub Pages deploys only after this
+# passes on main (pages.yml), and codebay.org is released only from a green main commit (CLAUDE.md).
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  data:
+    name: Content checks (lessons, problems, bootcamp, concept examples)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: npm run check:data
+
+  browser:
+    name: Browser tests (Playwright) and in-browser judge checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - name: Judge every web/SQL step and every debug challenge in the browser
+        run: |
+          python3 -m http.server 8765 > /dev/null 2>&1 &
+          sleep 1
+          npm run check:browser
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: playwright-results, path: test-results, retention-days: 7 }
+
+  rules:
+    name: Firestore rules (emulator)
+    runs-on: ubuntu-latest
+    defaults:
+      run: { working-directory: tools/rules }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: tools/rules/package-lock.json }
+      - run: npm ci
+      - run: npm test

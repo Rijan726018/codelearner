@@ -1,0 +1,8 @@
+{
+  "name": "codebay-rules-tests",
+  "private": true,
+  "description": "Firestore rules tests (auction, leaderboard, practice time) against the emulator. Needs Java. npm ci && npm test",
+  "type": "module",
+  "scripts": { "test": "firebase emulators:exec --only firestore --project demo-codebay \"node test_rules.mjs\"" },
+  "devDependencies": { "firebase-tools": "15.38.1", "@firebase/rules-unit-testing": "6.0.0", "firebase": "13.4.0" }
+}

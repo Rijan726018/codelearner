@@ -1,7 +1,7 @@
 // Every debug challenge must fail in the site's real judge (Pyodide for Python, a worker for JavaScript), and the
 // reference solution must pass, so each challenge can be fixed back to green.
 //   python3 -m http.server 8765  (from the repo root), then: node tools/check_debug.cjs
-const { chromium } = require("playwright");
+const { chromium } = require("@playwright/test");
 (async () => {
   const b = await chromium.launch(), p = await b.newPage();
   await p.route(/gstatic|googleapis/, r => r.abort());
