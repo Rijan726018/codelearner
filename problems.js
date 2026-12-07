@@ -74,7 +74,8 @@ function caseInput(p, t){ return p.kind==="design" ? `${fmtV(t.ops)}\n${fmtV(t.a
 /* ---------- "Explain it simply": the problem in plain words, plus a card for every idea it uses ----------
    Cards and the problem → cards map come from data/concepts.json (tools/build_concepts.py, which runs every example). */
 let PB_CONCEPTS = null;
-const loadConcepts = () => PB_CONCEPTS || (PB_CONCEPTS = fetch("data/concepts.json").then(r => r.ok ? r.json() : null).catch(() => null));
+// a failed download isn't remembered: the next call tries again
+const loadConcepts = () => PB_CONCEPTS || (PB_CONCEPTS = fetch("data/concepts.json").then(r => r.ok ? r.json() : null).catch(() => null).then(d => { if(!d) PB_CONCEPTS = null; return d; }));
 function plainKind(v, p, name){
   const list = p.cat === "linked-list" && Array.isArray(v) && /^(head|list\d*|l\d|a|b)$/i.test(name || "head");
   const tree = p.cat === "trees" && Array.isArray(v) && /^(root|p|q|tree|subRoot|s|t)$/i.test(name || "root");

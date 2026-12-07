@@ -188,7 +188,7 @@ async function hintLadder(host, p, lang, onUse){
    P.debugged[problemId] = {d, lang, clean}. Unlocked once the problem is solved, so the code never spoils the problem. */
 XPV.debug = 20;
 let DEBUG_DATA = null, DEBUG_SYNC;   // DEBUG_SYNC: the loaded data, for pages that render synchronously
-const loadDebug = () => DEBUG_DATA || (DEBUG_DATA = fetch("data/debug.json").then(r => r.ok ? r.json() : null).catch(() => null).then(d => (DEBUG_SYNC = d)));
+const loadDebug = () => DEBUG_DATA || (DEBUG_DATA = fetch("data/debug.json").then(r => r.ok ? r.json() : null).catch(() => null).then(d => { if(!d){ DEBUG_DATA = null; return null; } return (DEBUG_SYNC = d); }));
 const Debug = {
   get(data, id, L){ return data?.problems?.[id]?.[L] || null; },
   fixed(id){ return !!P.debugged?.[id]; },

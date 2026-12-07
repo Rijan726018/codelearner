@@ -1,7 +1,7 @@
 // Verifies browser-only steps (HTML, web apps, SQL) for Bootcamp courses and Build projects using the real Judge:
 // every solution must pass all its checks; every starter must fail at least one.
-// Usage: python3 -m http.server 8765 &  then  NODE_PATH=$(npm root -g) node tools/check_in_browser.cjs [http://localhost:8765/]
-const { chromium } = require('playwright');
+// Usage: npm run serve &  then  node tools/check_in_browser.cjs [http://localhost:8765/]
+const { chromium } = require('@playwright/test');
 (async () => {
   const url = process.argv[2] || 'http://localhost:8765/';
   const b = await chromium.launch(); const p = await b.newPage(); const errs = [];

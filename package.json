@@ -1,0 +1,15 @@
+{
+  "name": "codebay-site",
+  "private": true,
+  "description": "Tooling only: the site itself is static files with no build step.",
+  "scripts": {
+    "serve": "python3 -m http.server 8765",
+    "test": "playwright test",
+    "check:data": "python3 tools/validate.py data/s*.json && node tools/check_problems.mjs && node tools/check_bootcamp.mjs && python3 tools/build_concepts.py && git diff --exit-code data/concepts.json",
+    "check:browser": "node tools/check_in_browser.cjs && node tools/check_debug.cjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "codemirror": "5.65.16"
+  }
+}

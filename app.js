@@ -145,16 +145,21 @@ const routeHash = r => "#/"+r.v+(r.id?"/"+encodeURIComponent(r.id):"");
 function parseHash(){ const h=(location.hash||"").replace(/^#\/?/,""); if(!h) return null; const [v,id]=h.split("/"); return VIEWS[v]?{v, ...(id?{id:decodeURIComponent(id)}:{})}:null; }
 // side panels (a career-path topic, a problem's "Explain it simply") belong to the page they were opened on
 const closeDrawers=()=>document.querySelectorAll(".drawer-bg,.drawer,#vtip").forEach(x=>x.remove());
+// Until boot has loaded the content, a page can't be drawn (a problem page would find no problems and send you to the
+// list), so navigation only updates the address; boot reads it once everything is loaded.
+let BOOTED=false;
 function go(r){ route=r; tip.hidden=true; Palette.close?.(); closeDrawers();
   try{ if(location.hash!==routeHash(r)) history.pushState(null,"",routeHash(r)); }catch(e){}
+  if(!BOOTED) return;
   const swap=()=>{ render(); window.scrollTo({top:0}); };
   if(document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(swap); else swap(); }
-window.addEventListener("popstate",()=>{ const r=parseHash(); route=r||{v:"home"}; closeDrawers(); render(); });
+window.addEventListener("popstate",()=>{ if(!BOOTED) return; const r=parseHash(); route=r||{v:"home"}; closeDrawers(); render(); });
 $("#tabs").addEventListener("click",e=>{ const b=e.target.closest("[data-v]"); if(b) go({v:b.dataset.v}); });
 function updateBadge(){ const n=dueCards().length+(typeof Mastery!=="undefined"&&PB.list.length?Mastery.due().length:0), bd=$("#duebadge"); if(!bd) return; bd.hidden=!n; bd.textContent=n; }
 const TAB_OF = {concepts:"problems", lesson:"map", exam:"map", path:"paths", problem:"problems", course:"bootcamp", project:"build", make:"build", lot:"auction", sell:"auction"};
 const currentTab = () => TAB_OF[route.v] || route.v;
 function render(){
+  if(!BOOTED) return;   // boot draws the first page once content has loaded
   UI.syncNav(currentTab());
   updateBadge();
   const v = VIEWS[route.v] || VIEWS.home; v($("#main"));
@@ -642,7 +647,7 @@ document.addEventListener("click",e=>{
   const legacy=(location.hash||"").slice(1);
   route = parseHash() || (VIEWS[legacy]&&!["lesson","exam"].includes(legacy)?{v:legacy}:null) || {v: Object.keys(P.lessons).length||Object.keys(P.solved).length||Object.keys(P.steps).length ? "today" : "home"};
   try{ history.replaceState(null,"",routeHash(route)); }catch(e){}
-  Game.sync(true); render();
+  BOOTED=true; Game.sync(true); render();
   try{
     if(window.claude?.use){
       const [db,user]=await Promise.all([window.claude.use("db"), window.claude.use("user")]);
