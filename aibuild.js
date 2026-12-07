@@ -76,10 +76,10 @@ const AIB = (() => {
       const p = toProject(rec);
       stage("verify", 0, p.steps.length);
       const fails = await verify(p, (k, n) => stage("verify", k + 1, n));
-      if(!fails.length){ all[id] = rec; persist(); return register(rec); }
+      if(!fails.length){ all[id] = rec; persist(); if(typeof Stats !== "undefined") Stats.mark("aibuild"); return register(rec); }
       if(round >= 2){
         const first = Math.min(...fails.map(f => f.step)) - 1;
-        if(first >= 3){ const cut = {...trimTo(rec, first), trimmed: true}; all[id] = cut; persist(); return register(cut); }
+        if(first >= 3){ const cut = {...trimTo(rec, first), trimmed: true}; all[id] = cut; persist(); if(typeof Stats !== "undefined") Stats.mark("aibuild"); return register(cut); }
         throw new Error("Claude's steps didn't pass CodeBay's checks, even after two fixes. Try again, or describe the idea a little differently.");
       }
       round++; stage("repair", fails.length, round);

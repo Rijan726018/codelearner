@@ -28,6 +28,9 @@ function firebaseProvider(cfg){
       catch(e){ if(["auth/popup-blocked", "auth/operation-not-supported-in-this-environment"].includes(e.code)) await auth.signInWithRedirect(au, gp); else throw e; }
     },
     async signOut(){ const {auth, au} = await load(); await auth.signOut(au); },
+    // anonymous usage stats (analytics.js): one doc per visitor per day; anyone may write their own, only owners read
+    async stat(day, vid, body){ const {fs, db} = await load(); await fs.setDoc(fs.doc(db, "stats", day, "v", vid), {...body, upd: fs.serverTimestamp()}, {merge: true}); },
+    async statDays(days){ const {fs, db} = await load(); return Promise.all(days.map(async d => [d, (await fs.getDocs(fs.collection(db, "stats", d, "v"))).docs.map(x => ({id: x.id, ...x.data()}))])); },
     // a short-lived Google-signed token proving who is signed in (the AI build server checks it); null for guests
     async idToken(){ const {au} = await load(); const u = au.currentUser; return u && !u.isAnonymous ? u.getIdToken() : null; },
     collection(uid){
@@ -159,6 +162,7 @@ const Account = (() => {
   }
   async function onUser(u){
     const was = user; user = u; settle();
+    if(u && (!was || was.uid !== u.uid) && typeof Stats !== "undefined") Stats.mark("signin");
     if(u && (!was || was.uid !== u.uid)){
       paint();
       try{ await attachStores(provider.collection(u.uid)); }
@@ -199,6 +203,8 @@ const Account = (() => {
     // boards are public to read; writes go through Board, which only writes the signed-in person's own entry
     board(name){ return provider?.board ? provider.board(name) : null; },
     idToken(){ return user && provider?.idToken ? provider.idToken().catch(() => null) : Promise.resolve(null); },
+    stat(day, vid, body){ return provider?.stat ? provider.stat(day, vid, body).then(() => true, () => false) : Promise.resolve(false); },
+    statDays(days){ if(!provider?.statDays) return Promise.reject(Object.assign(new Error("no accounts"), {code: "unavailable"})); return provider.statDays(days); },
     // auctions can be browsed signed out; writes need a user (auction.js checks)
     auctions(){ return provider?.auctions ? provider.auctions() : null; },
     signIn, signOut,

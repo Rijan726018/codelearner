@@ -107,6 +107,7 @@ Not built yet: payments (Stripe Connect with escrow would replace the deal threa
 | `problems.js`, `bootcamp.js`, `paths.js` | The Problems, Bootcamp and Build & Learn, and Career Paths views |
 | `mastery.js` | Warm-up predictions, the problem review queue, concept mastery levels (Your concepts), the hint ladder and debug challenges |
 | `session.js` | Focus sessions: the 50-minute timer, break prompt and session recap |
+| `analytics.js` | Anonymous usage stats and the owner's Insights page |
 | `aibuild.js` | Build anything: Claude designs a Build & Learn project for any idea at the learner's level, verified step by step in the browser judge before it's shown |
 | `launch.js` | The Today page launch area: hero with the next step and a live editor, drifting syntax tokens, the 60-second puzzle, count-up stats and tilting cards |
 | `py-worker.js`, `sql-worker.js` | Run Python (Pyodide) and SQL (sql.js) off the main thread |
@@ -154,6 +155,23 @@ Core curriculum content follows `tools/SCHEMA.md`. Each lesson's videos are list
 - [sql.js](https://github.com/sql-js/sql.js) 1.10.3, MIT License.
 - [CodeMirror 5](https://codemirror.net/5/) 5.65.16, MIT License, loaded from cdnjs; its base CSS is inlined in `index.html`.
 - Fonts: the system font (San Francisco on Apple devices), with Inter and JetBrains Mono from Google Fonts (SIL Open Font License) everywhere else.
+
+## Usage stats and Insights
+
+`analytics.js` counts how the site is used, first-party and anonymously, so decisions can follow what helps people learn.
+Each browser gets a random 16-character id. For each day it's used, one small Firestore document `stats/{day}/v/{id}` records
+which key moments happened (visited, ran code, passed a step, finished a lesson, solved a problem, did a review, warm-up,
+puzzle, debug fix, focus session, AI build, signed in), how many pages were opened, phone or computer, and the day the
+browser was first seen. No name, email, account id, IP address or cookie, and nothing is sent when the browser has Do Not
+Track or Global Privacy Control on, or the visitor turns stats off on their profile. Most moments are worked out from saved
+progress (a newly passed step), so new features are counted without their own hooks; running code, signing in, focus
+sessions, puzzles and AI builds call `Stats.mark()`.
+
+**Insights** (`#/insights`, owners only) shows visitors per day (new and returning), what new visitors get to (ran code,
+passed a step or solved a problem, came back), next-day and one-week return rates, features used, phone share and pages per
+visit, for the last 7, 28 or 90 days. To become an owner: Firebase console → Firestore → Data → collection `config`,
+document `admins`, field `uids` (array) with your account id (the Insights page shows it), and publish the current
+`firestore.rules`. The rules let anyone write only their own day's document with exactly those fields, and only owners read.
 
 ## Tests
 

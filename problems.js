@@ -221,6 +221,7 @@ function viewProblem(el){
   if(warm){ const work=[el.querySelector("#ped"), runB, subB, el.querySelector("[data-lang]")?.parentElement]; work.forEach(x=>x&&x.classList.add("held"));
     warmUp(el.querySelector("#pwarm"), p, L, ()=>{ work.forEach(x=>x&&x.classList.remove("held")); ed.refresh(); ed.focus(); }); }
   async function judge(full){
+    if(typeof Stats!=="undefined") Stats.mark("code");
     if(Runner.busy) return;
     const tests = full ? p.tests : exs;
     runB.disabled=subB.disabled=true;

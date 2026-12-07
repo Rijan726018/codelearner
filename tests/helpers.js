@@ -17,7 +17,7 @@ async function prepare(context, { seed, account, board, lang } = {}){
   await context.addInitScript(({ seed, lang }) => { try{ if(!sessionStorage.__t){ sessionStorage.__t = 1; localStorage.clear();
     if(seed) localStorage.setItem("tenk2-progress", JSON.stringify(seed)); if(lang) localStorage.setItem("cl-lang", lang); } }catch(e){} }, { seed, lang });
   if(account || board){
-    const DB = board || { boards: {}, docs: {} };
+    const DB = board || { boards: {}, docs: {} }; DB.stats = DB.stats || {}; DB.admins = DB.admins || [];
     const rows = n => Object.entries(DB.boards[n] || {}).map(([uid, r]) => ({ uid, ...r }));
     await context.exposeFunction("__db", (op, n, x, y) => {
       if(op === "put"){ (DB.boards[n] = DB.boards[n] || {})[x] = { ...y, updated: Date.now() }; return null; }
@@ -28,6 +28,8 @@ async function prepare(context, { seed, account, board, lang } = {}){
       if(op === "near"){ const s = rows(n).filter(r => r[x] != null).sort((a, b) => b[x] - a[x]); return { above: s.filter(r => r[x] > y).pop() || null, below: s.find(r => r[x] < y) || null }; }
       if(op === "docget") return DB.docs[n] ?? null;
       if(op === "docset"){ DB.docs[n] = x; return null; }
+      if(op === "stat"){ const d = (DB.stats[n] = DB.stats[n] || {}), old = d[x] || {}; d[x] = { ...old, ...y, ev: { ...(old.ev || {}), ...(y.ev || {}) } }; return null; }
+      if(op === "statdays"){ if(!DB.admins.includes(x)) return { denied: true }; return n.map(day => [day, Object.entries(DB.stats[day] || {}).map(([id, v]) => ({ id, ...v }))]); }
     });
     await context.addInitScript(user => {
       window.CL_CLOUD_PROVIDER = {
@@ -36,7 +38,9 @@ async function prepare(context, { seed, account, board, lang } = {}){
         collection(uid){ return { doc: id => ({ async get(){ const d = await window.__db("docget", uid + "/" + id); return { exists: d != null, data: () => d }; }, async set(o){ await window.__db("docset", uid + "/" + id, JSON.parse(JSON.stringify(o))); } }) }; },
         board(name){ return { put: (u, d) => window.__db("put", name, u, d), remove: u => window.__db("remove", name, u), top: (f, n) => window.__db("top", name, f, n),
           rank: (f, v) => window.__db("rank", name, f, v), count: () => window.__db("count", name), near: (f, v) => window.__db("near", name, f, v) }; },
-        auctions(){ return null; }
+        auctions(){ return null; },
+        async stat(day, vid, body){ await window.__db("stat", day, vid, JSON.parse(JSON.stringify(body))); },
+        async statDays(days){ const r = await window.__db("statdays", days, user?.uid); if(r?.denied) throw Object.assign(new Error("denied"), { code: "permission-denied" }); return r; }
       };
     }, account === undefined ? null : account);
     return DB;

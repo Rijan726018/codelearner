@@ -501,6 +501,7 @@ function viewProfile(el){
   <section class="panel"><h2 class="h3">Back up your progress</h2><p class="muted" style="margin:0">Progress lives in this browser${stores.p?" and your account":""}. Download a backup file, or restore one on another device.</p>
     <div class="row"><button class="btn" id="exp">${icon("download")}Download backup</button><label class="btn ghost" style="cursor:pointer">${icon("upload")}Restore from file<input type="file" id="imp" accept="application/json" hidden></label><span id="impmsg" class="muted" style="font-size:.88rem"></span></div></section>`;
   if(typeof Account!=="undefined") Account.wire(el);
+  if(typeof statsPanel==="function") statsPanel(el);
   el.querySelector("#exp").onclick=()=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify({app:"codelearner",v:3,P,S},null,1)],{type:"application/json"})); a.download=`codelearner-backup-${dayKey(today())}.json`; document.body.appendChild(a); a.click(); a.remove(); };
   el.querySelector("#imp").onchange=async e=>{ const f=e.target.files[0]; if(!f) return; try{ const d=JSON.parse(await f.text()); if(d.app!=="codelearner"||!d.P) throw 0; P=normP(d.P); S={cards:d.S?.cards||{}}; save("p"); save("s"); el.querySelector("#impmsg").textContent="Restored."; Game.sync(true); render(); }catch(err){ el.querySelector("#impmsg").textContent="That file isn't a CodeLearner backup."; } };
 }
