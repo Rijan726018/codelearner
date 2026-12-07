@@ -87,5 +87,18 @@ await t("only the owner deletes their entry", () => assertFails(deleteDoc(doc(db
 await t("existing per-user docs still work", () => assertSucceeds(setDoc(doc(db("sam"), "users", "sam", "docs", "v2progress"), { json: "{}", updated: serverTimestamp() })));
 await t("other people's docs still locked", () => assertFails(getDoc(doc(db("eve"), "users", "sam", "docs", "v2progress"))));
 
+// anonymous usage stats: anyone writes their own day doc; only owners read; nothing personal fits
+const sday = "2026-12-07", sv = (over = {}) => ({ f: "2026-12-01", ev: { visit: 1, code: 1 }, pv: 4, dev: "d", upd: serverTimestamp(), ...over });
+await t("stats: a visitor (not signed in) writes their own day doc", () => assertSucceeds(setDoc(doc(db(null), "stats", sday, "v", "abcdefgh12345678"), sv())));
+await t("stats: and updates it later that day", () => assertSucceeds(setDoc(doc(db(null), "stats", sday, "v", "abcdefgh12345678"), sv({ ev: { visit: 1, code: 1, solve: 1 }, pv: 9 }))));
+await t("stats: no extra fields (like an email)", () => assertFails(setDoc(doc(db(null), "stats", sday, "v", "abcdefgh12345679"), sv({ email: "a@b.co" }))));
+await t("stats: only known moments", () => assertFails(setDoc(doc(db(null), "stats", sday, "v", "abcdefgh12345679"), sv({ ev: { visit: 1, name: "Ann" } }))));
+await t("stats: first-seen can't be after the day", () => assertFails(setDoc(doc(db(null), "stats", sday, "v", "abcdefgh12345679"), sv({ f: "2027-01-01" }))));
+await t("stats: ids must be the random kind", () => assertFails(setDoc(doc(db(null), "stats", sday, "v", "ann@example.com"), sv())));
+await t("stats: a visitor can't read anyone's stats", () => assertFails(getDocs(collection(db("ann"), "stats", sday, "v"))));
+await admin(async d => setDoc(doc(d, "config", "admins"), { uids: ["owner1"] }));
+await t("stats: an owner can read them", () => assertSucceeds(getDocs(collection(db("owner1"), "stats", sday, "v"))));
+await t("stats: config can't be changed from the site", () => assertFails(setDoc(doc(db("owner1"), "config", "admins"), { uids: ["owner1", "eve"] })));
+await t("stats: a non-owner can't read config", () => assertFails(getDoc(doc(db("eve"), "config", "admins"))));
 console.log(`\n${pass} passed, ${fail} failed`);
 await env.cleanup(); process.exit(fail ? 1 : 0);

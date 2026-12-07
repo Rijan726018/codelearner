@@ -948,6 +948,17 @@ select.sel{border:1px solid var(--line);border-radius:11px;padding:8px 10px;font
 @keyframes aispin{to{transform:rotate(360deg)}}
 .aibmine{display:grid;gap:6px}
 .aibrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}
+/* Insights (analytics.js) */
+.ibars{display:flex;align-items:flex-end;gap:3px;height:160px;padding-top:6px}
+.ibar{flex:1;display:flex;flex-direction:column-reverse;gap:2px;height:100%;min-width:0}
+.ibar i{display:block;background:var(--c);border-radius:3px 3px 0 0;min-height:0}
+.ibar i:first-child{border-radius:0 0 3px 3px}
+.ilegend{display:flex;gap:12px;font-size:.84rem;color:var(--muted)}.ilegend .sw{margin-right:6px}
+.ifunnel{display:grid;gap:8px}
+.ifrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(80px,2fr) 56px 44px;gap:10px;align-items:center;font-size:.92rem}
+.ifrow b{text-align:right;font-variant-numeric:tabular-nums}.ifrow .muted{text-align:right;font-size:.84rem}
+.ifbar{height:10px;border-radius:4px;background:var(--sunk);overflow:hidden}.ifbar i{display:block;height:100%;background:var(--ink);border-radius:4px}
+@media (max-width:560px){.ifrow{grid-template-columns:minmax(0,1fr) 48px 40px}.ifrow .ifbar{grid-column:1/-1;grid-row:2}}
 .hladder{display:grid;gap:8px}
 .hladder .lnote{margin:0;font-size:.9rem;padding:10px 12px;border-radius:12px;background:var(--surface2);border:1px solid var(--line)}
 .rung{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
@@ -1462,6 +1473,7 @@ h1.rising .gt .w>span{background:var(--grad);-webkit-background-clip:text;backgr
 <script src="session.js" charset="utf-8"></script>
 <script src="launch.js" charset="utf-8"></script>
 <script src="aibuild.js" charset="utf-8"></script>
+<script src="analytics.js" charset="utf-8"></script>
 <script src="firebase-config.js" charset="utf-8"></script>
 <script src="cloud.js" charset="utf-8"></script>
 <script src="rewards.js" charset="utf-8"></script>

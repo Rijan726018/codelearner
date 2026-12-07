@@ -46,6 +46,7 @@ function setSync(t,ok){ const el=$("#sync"); el.textContent=t; el.classList.togg
 let gameT=null;
 function save(which, quiet){
   const data = which==="p"?P:S;
+  if(typeof Stats!=="undefined") Stats.sync();   // anonymous usage stats: what grew since the last save
   if(!quiet){ clearTimeout(gameT); gameT=setTimeout(()=>Game.sync(), 60); }
   try{ localStorage.setItem(LKEY[which], JSON.stringify(data)); }catch(e){}
   if(!stores[which]){ setSync("Saved in this browser"); return; }
@@ -74,6 +75,7 @@ async function attachStores(col, label="Saved to your account"){
   setSync("Syncing…");
   const [sp,ss]=await Promise.all([stores.p.get(), stores.s.get()]);
   if(sp.exists) P=normP(mergeDeep(P, sp.data()||{}));
+  if(typeof Stats!=="undefined") Stats.rebase();   // progress from the account isn't something done just now
   if(ss.exists) S={cards:mergeDeep(S.cards||{}, (ss.data()||{}).cards||{})};
   await Promise.all([stores.p.set({...P, updated:new Date().toISOString()}), stores.s.set({...S, updated:new Date().toISOString()})]);
   try{ localStorage.setItem(LKEY.p,JSON.stringify(P)); localStorage.setItem(LKEY.s,JSON.stringify(S)); }catch(e){}
@@ -160,6 +162,7 @@ const TAB_OF = {concepts:"problems", lesson:"map", exam:"map", path:"paths", pro
 const currentTab = () => TAB_OF[route.v] || route.v;
 function render(){
   if(!BOOTED) return;   // boot draws the first page once content has loaded
+  if(typeof Stats!=="undefined") Stats.view();
   UI.syncNav(currentTab());
   updateBadge();
   const v = VIEWS[route.v] || VIEWS.home; v($("#main"));
@@ -647,7 +650,7 @@ document.addEventListener("click",e=>{
   const legacy=(location.hash||"").slice(1);
   route = parseHash() || (VIEWS[legacy]&&!["lesson","exam"].includes(legacy)?{v:legacy}:null) || {v: Object.keys(P.lessons).length||Object.keys(P.solved).length||Object.keys(P.steps).length ? "today" : "home"};
   try{ history.replaceState(null,"",routeHash(route)); }catch(e){}
-  BOOTED=true; Game.sync(true); render();
+  BOOTED=true; if(typeof Stats!=="undefined"){ Stats.rebase(); Stats.mark("visit"); } Game.sync(true); render();
   try{
     if(window.claude?.use){
       const [db,user]=await Promise.all([window.claude.use("db"), window.claude.use("user")]);

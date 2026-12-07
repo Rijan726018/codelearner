@@ -48,6 +48,29 @@ service cloud.firestore {
         && (!('wk' in d) || (d.wk is string && d.wk.matches('w-[0-9]{4}-[0-9]{2}-[0-9]{2}')));
     }
 
+    // ---------- Anonymous usage stats (analytics.js) ----------
+    // stats/{day}/v/{vid}: one small doc per random browser id per day. Anyone may write their own (there is nothing
+    // personal in it, so no sign-in is needed); only accounts listed in config/admins (set in the Firebase console) read.
+    function isOwner() {
+      return request.auth != null && exists(/databases/$(database)/documents/config/admins)
+        && request.auth.uid in get(/databases/$(database)/documents/config/admins).data.uids;
+    }
+    match /stats/{day}/v/{vid} {
+      allow read: if isOwner();
+      allow create, update: if day.matches('20[0-9]{2}-[0-9]{2}-[0-9]{2}') && vid.matches('[a-z0-9]{16}')
+                            && request.resource.data.keys().hasOnly(['f', 'ev', 'pv', 'dev', 'upd'])
+                            && request.resource.data.f is string && request.resource.data.f.matches('20[0-9]{2}-[0-9]{2}-[0-9]{2}') && request.resource.data.f <= day
+                            && request.resource.data.ev is map && request.resource.data.ev.size() <= 12
+                            && request.resource.data.ev.keys().hasOnly(['visit', 'code', 'pass', 'lesson', 'solve', 'review', 'warmup', 'puzzle', 'debug', 'focus', 'aibuild', 'signin'])
+                            && request.resource.data.pv is int && request.resource.data.pv >= 0 && request.resource.data.pv <= 5000
+                            && request.resource.data.dev in ['m', 'd']
+                            && request.resource.data.upd == request.time;
+    }
+    match /config/{doc} {
+      allow read: if isOwner();
+      allow write: if false;   // edited in the Firebase console only
+    }
+
     // ---------- Code Auction ----------
     // auctions/{id}: one lot, readable by anyone. The seller creates it together with its private vault (the project files).
     // Bids are written by the bidder in one batch with the lot's top-bid fields, so these rules can check that every

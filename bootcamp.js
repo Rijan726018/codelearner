@@ -134,6 +134,7 @@ function stepWorkspace(el, c, o){
   if(visual) pv.show(s.starter);
   let fails=0;
   async function check(){
+    if(typeof Stats!=="undefined") Stats.mark("code");
     const btn=el.querySelector("#check"); btn.disabled=true;
     const code=ed.value; let r;
     if(lang==="html"){ await pv.show(code); let doc=null, win=null; try{ doc=pv.frame.contentDocument; win=pv.frame.contentWindow; if(!doc||!doc.body) throw 0; }catch(e){ doc=new DOMParser().parseFromString(code,"text/html"); win=null; } r=await Judge.step(s,"html",code,{doc,win}); }

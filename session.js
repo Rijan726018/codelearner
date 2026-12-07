@@ -16,7 +16,7 @@ const Focus = (() => {
       debugged: Object.keys(P.debugged || {}), lessons: Object.keys(P.lessons || {}).length, steps: Object.keys(P.steps || {}).length,
       cards: Object.values(S.cards || {}).filter(c => c.b >= 1).length};
   }
-  function start(min = FOCUS_MIN){ const now = Date.now(); st = {phase: "focus", start: now, end: now + min*60000, began: st?.began || now, snap: st?.snap || snap()}; prompted = false; write(st); tick(); UI.toast(`Focus session: ${min} minutes`, "Notifications stay on this page. You'll get a break prompt at the end.", "clock"); }
+  function start(min = FOCUS_MIN){ if(typeof Stats !== "undefined") Stats.mark("focus"); const now = Date.now(); st = {phase: "focus", start: now, end: now + min*60000, began: st?.began || now, snap: st?.snap || snap()}; prompted = false; write(st); tick(); UI.toast(`Focus session: ${min} minutes`, "Notifications stay on this page. You'll get a break prompt at the end.", "clock"); }
   function rest(min = BREAK_MIN){ const now = Date.now(); st = {...st, phase: "break", start: now, end: now + min*60000}; prompted = false; write(st); tick(); }
   function stop(){ st = null; write(null); pill()?.remove(); document.title = document.title.replace(/^\(\d+:\d\d\) /, ""); }
   const left = () => st ? Math.max(0, st.end - Date.now()) : 0;

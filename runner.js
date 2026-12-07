@@ -274,6 +274,7 @@ function mountEditor(host, {lang, code, draftKey=null, resetTo=code, compact=fal
   const unsub=Runner.on(()=>{ if(!host.isConnected){ unsub(); return; } status(); if(!onRun) runB.textContent = host.dataset.running ? "Stop ■" : runLabel; });
   async function doRun(){
     if(host.dataset.running){ Runner.stop(); return; }
+    if(typeof Stats!=="undefined") Stats.mark("code");
     document.querySelectorAll(".ed[data-running]").forEach(x=>delete x.dataset.running);
     host.dataset.running="1"; out.hidden=false; pre.textContent=""; ms.textContent=""; runB.textContent="Stop ■"; status();
     let n=0; const lines=inTa.value.replace(/\r/g,"").split("\n"); if(lines.length && lines[lines.length-1]==="") lines.pop();

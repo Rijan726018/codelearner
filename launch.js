@@ -101,6 +101,7 @@ const Launch = (() => {
       <div id="pzres" aria-live="polite"></div>`;
     const inp = host.querySelector("#pzin"), res = host.querySelector("#pzres"), out = c[L + "_out"];
     const done = ok => {
+      if(typeof Stats !== "undefined") Stats.mark("puzzle");
       P.learned = P.learned || {}; if(!P.learned[c.id]) { P.learned[c.id] = today(); save("p", true); }
       if(ok){ solved++; try{ sessionStorage.setItem("cl-puz", solved); }catch(e){} host.classList.remove("pzok"); void host.offsetWidth; host.classList.add("pzok"); if(!still()) UI.confetti(70); }
       res.innerHTML = `<div class="wfb ${ok ? "ok" : "no"}">${ok ? `<b>${icon("checkc","sm")} Exactly right.</b> ${solved > 1 ? `That's ${solved} today.` : "Your brain just ran code."}` : `<b>It prints:</b><pre class="cout">${esc(out)}</pre>`}<span class="muted" style="font-size:.88rem">${md(c.kid)}</span></div>`;
