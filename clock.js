@@ -133,7 +133,7 @@ function viewClock(el){
     <div class="stat">${icon("chart")}<b>${fmtDur(c.perDay)}</b><span>a day, recent average</span></div>
     <div class="stat">${icon("flame")}<b>${c.goalStreak}</b><span>days in a row at goal</span></div>
   </div>
-  <div class="grid2">
+  <div class="grid2">${typeof rankPanel==="function"?rankPanel():""}
     <section class="panel"><h2 class="h3">Daily goal</h2>
       <div class="lvcardx">${clockRing(c)}<div style="display:grid;gap:8px"><span class="muted">${fmtDur(c.today)} of ${fmtDur(c.goalMin*60)} today${c.today >= c.goalMin*60 ? " · goal met" : ""}</span>
         <div class="seg" role="group" aria-label="Daily goal">${[15,30,60,90,120,180].map(m => `<button type="button" data-goal="${m}" aria-pressed="${c.goalMin===m}">${m < 60 ? m+" min" : m/60+" h"}</button>`).join("")}</div></div></div></section>

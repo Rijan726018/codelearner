@@ -116,6 +116,7 @@
       "id": "qHrm9pR-p_s",
       "title": "Web accessibility tutorials 01: Landmarks & semantic HTML elements"
      },
+     "simple": "HTML is the skeleton of a web page. Using the right tags, like \"this is a heading\" or \"this is the main part\", helps screen readers, search engines and other people understand the page, not just how it looks.",
      "why": "Semantic HTML makes pages usable with a keyboard and screen reader for free, helps search engines and keeps your CSS and JavaScript simpler.",
      "terms": [
       {
@@ -270,6 +271,7 @@
       "id": "yMEjLBKyvEg",
       "title": "The fundamentals of CSS layout (Kevin Powell)"
      },
+     "simple": "CSS is the page's clothing and furniture. Every element is a box with padding inside and margin outside. Flexbox and grid are ways to arrange boxes in rows, columns and neat layouts.",
      "why": "Layout bugs are mostly box-model surprises. Knowing how size is computed, and when to use flexbox or grid, makes CSS predictable instead of trial and error.",
      "terms": [
       {
@@ -421,6 +423,7 @@
       "id": "beZfCfiuIkA",
       "title": "Learn JavaScript closures in 10 minutes"
      },
+     "simple": "JavaScript is the language web pages speak. It looks a bit like Python but has its own quirks, like two different kinds of \"equals\". Learn the quirks and it all feels familiar.",
      "why": "JavaScript looks like Python until it doesn't. Knowing exactly where equality, scope and `this` differ prevents the bugs that catch Python programmers out.",
      "terms": [
       {
@@ -564,6 +567,7 @@
       "id": "aZ3JWv0ofuA",
       "title": "Event Delegation in JavaScript, Simplified"
      },
+     "simple": "The DOM is the page turned into a tree of objects your code can change. Events are things the user does, like clicks. Your code listens for an event and changes the page in response.",
      "why": "Every interactive page reads and changes the DOM in response to events. A state-then-render habit keeps the page in sync as it grows.",
      "terms": [
       {
@@ -700,6 +704,7 @@
       "id": "8aGhZQkoFbQ",
       "title": "What the heck is the event loop anyway? (Philip Roberts, JSConf EU)"
      },
+     "simple": "Some jobs take time, like fetching data from the internet. JavaScript doesn't stand still waiting. It takes a ticket (a promise) and carries on, then comes back when the data has arrived.",
      "why": "Every network request, timer and file read in JavaScript is asynchronous. Predicting the order code runs in, and handling failures, is essential for any web app.",
      "terms": [
       {
@@ -958,6 +963,7 @@
       "id": "4EcR6o17PEU",
       "title": "TypeScript Advanced - Generics, Utility Types, Narrowing"
      },
+     "simple": "TypeScript is JavaScript with labels on everything, like \"this box only holds numbers\". The labels catch mistakes before the code ever runs, like a spell-checker for your program.",
      "why": "TypeScript catches whole classes of bugs before you run anything and makes large codebases navigable. Most modern frontend and Node projects use it.",
      "terms": [
       {
@@ -1101,6 +1107,7 @@
       "id": "tMc_VSt6Cco",
       "title": "React Components & Props"
      },
+     "simple": "React builds web pages out of small reusable pieces called components, like Lego bricks. You pass information into a brick (props) and it shows the right thing.",
      "why": "Components are how every React app is built. Clean props and stable keys keep the UI predictable as data changes.",
      "terms": [
       {
@@ -1247,6 +1254,7 @@
       "id": "uC9-bXdnHDk",
       "title": "You might not need an effect (React)"
      },
+     "simple": "State is a component's memory, like a counter that remembers how many times you clicked. When state changes, React redraws that part of the page. Effects are for jobs that happen outside, like fetching data.",
      "why": "State and effects are where most React bugs come from. Understanding render snapshots and when not to use an effect avoids stale values and loops.",
      "terms": [
       {
@@ -1388,6 +1396,7 @@
       "id": "SYs5E4yrtpY",
       "title": "Be Cautious of React.useEffect Race Condition Bugs"
      },
+     "simple": "Getting data from a server takes time and can fail, so a page needs to show \"loading\", \"here it is\" or \"something went wrong\". Forms collect what the user types and check it makes sense before sending it.",
      "why": "Almost every app loads data and accepts input. Handling loading, errors, out-of-order responses and validation is what separates a demo from something usable.",
      "terms": [
       {
@@ -1531,6 +1540,7 @@
       "id": "uqKoqcO08ho",
       "title": "How to Folder Structure Your React App"
      },
+     "simple": "As an app grows, you have to decide where each piece of information lives and who's allowed to change it. Good structure is like a tidy house: everyone knows where things go.",
      "why": "As apps grow, the hard part is knowing where state lives and where code goes. A few rules keep features easy to find and change.",
      "terms": [
       {
@@ -1785,6 +1795,7 @@
       "id": "iYM2zFP3Zn0",
       "title": "HTTP Crash Course & Exploration"
      },
+     "simple": "HTTP is the language browsers and servers use. A request says what you want, like \"GET me this page\", and the response says how it went, with a number like 200 (OK) or 404 (not found).",
      "why": "Every API you build or call speaks HTTP. Choosing the right method, status code and cache headers makes APIs predictable, fast and safe to retry.",
      "terms": [
       {
@@ -1930,6 +1941,7 @@
       "id": "OTz2mlLYeWU",
       "title": "Create a CRUD REST API with Node.js, Express and MySQL"
      },
+     "simple": "An API is a menu other programs can order from. With Express you write the kitchen: when someone orders \"GET /books\", you send back the list of books.",
      "why": "A REST API with clear routes and layers is the backbone of most web apps. Express shows the middleware pattern you'll see in nearly every web framework.",
      "terms": [
       {
@@ -2066,6 +2078,7 @@
       "id": "O0OkcpfkflQ",
       "title": "Zod Input Validation in Node.js (Beginner Tutorial)"
      },
+     "simple": "Never trust what comes in. Check every request at the door, like a bouncer checking tickets. When something's wrong, send back a clear, polite message saying what to fix.",
      "why": "Unvalidated input causes crashes, data corruption and security holes. Validating at the boundary and returning consistent errors makes an API robust and easy to use.",
      "terms": [
       {
@@ -2201,6 +2214,7 @@
       "id": "7fIOSZtU3EE",
       "title": "Session vs Token Authentication"
      },
+     "simple": "Authentication means proving who you are, like showing ID. Passwords are never stored as they are, only as a scrambled fingerprint. After login, you get a wristband (a session or a token) so you don't have to log in again for every page.",
      "why": "Authentication bugs expose every user at once. Hashing passwords correctly and understanding sessions versus tokens is basic professional practice.",
      "terms": [
       {
@@ -2351,6 +2365,7 @@
       "id": "eJEbe6byDZk",
       "title": "OWASP Top 10 - Broken Access Control"
      },
+     "simple": "Authorization is deciding what you're allowed to do once we know who you are. Logged in doesn't mean you can read other people's messages. Every single request has to check.",
      "why": "Broken access control is the most common serious web vulnerability. Checking permissions on the server, on every request, protects every user's data.",
      "terms": [
       {
@@ -2616,6 +2631,7 @@
       "id": "h0nxCDiD-zg",
       "title": "SQL Tutorial for Beginners (Kevin Stratvert)"
      },
+     "simple": "A relational database stores data in tables, like spreadsheets with strict rules. SQL is how you ask it questions, like \"show me every customer from Paris\".",
      "why": "Most applications keep their important data in a relational database. Solid SQL basics, including NULL handling, let you get exactly the data you need.",
      "terms": [
       {
@@ -2751,6 +2767,7 @@
       "id": "aY7z4HcHm5M",
       "title": "SQL Joins Basics (Visually Explained)"
      },
+     "simple": "A join puts two tables side by side, matching rows that belong together, like customers next to their orders. Aggregation squashes many rows into a summary, like \"total spent per customer\".",
      "why": "Real questions span tables: orders per customer, revenue by month. Joins and aggregation answer them, and avoiding double counting keeps the numbers right.",
      "terms": [
       {
@@ -2890,6 +2907,7 @@
       "id": "YZSHpDn7GP4",
       "title": "PostgreSQL Indexes and B-Trees (and an introduction to EXPLAIN)"
      },
+     "simple": "An index is the index at the back of a book: instead of reading every page, you jump straight to the right one. EXPLAIN shows you how the database plans to find your answer.",
      "why": "The difference between a 2 ms and a 2 s query is usually an index. Reading query plans lets you fix slow pages with evidence instead of guesses.",
      "terms": [
       {
@@ -3038,6 +3056,7 @@
       "id": "iD_Yk5AhNGc",
       "title": "ACID: Isolation, Transactions and what can go wrong with your data"
      },
+     "simple": "A transaction is \"all or nothing\", like a bank transfer: the money leaves one account and arrives in the other, or neither happens. Isolation stops two people's changes from tripping over each other.",
      "why": "Concurrent requests can silently corrupt data, like overselling the last item. Transactions and the right fix keep data correct under load.",
      "terms": [
       {
@@ -3177,6 +3196,7 @@
       "id": "GFQaEYEc8_8",
       "title": "Learn Database Normalization - 1NF, 2NF, 3NF, 4NF, 5NF"
      },
+     "simple": "Designing a schema means deciding which tables you need and how they link, so each fact is written down in one place only. Migrations are the step-by-step instructions for changing it safely later.",
      "why": "Schemas outlive the code that first used them. Good design and safe migrations let you change a live product without downtime or data loss.",
      "terms": [
       {
@@ -3431,6 +3451,7 @@
       "id": "VO0Qbl-wzOQ",
       "title": "Testing Pyramid - Unit Test, Integration Test, and E2E Test"
      },
+     "simple": "Tests are robots that check your code still works. Unit tests check one small piece, integration tests check pieces working together, and end-to-end tests click through the whole app like a real user.",
      "why": "Tests let you change code without fear. Choosing the right level means fast feedback for most bugs and a few slow tests for the journeys that matter most.",
      "terms": [
       {
@@ -3575,6 +3596,7 @@
       "id": "pzLJ1cMhnc8",
       "title": "Test Driven Development in Node - Write a Bug Fix Unit-Test First"
      },
+     "simple": "When someone finds a bug, first write a test that shows the bug happening. Then fix it until the test passes. The test stays forever, so the bug can't sneak back in.",
      "why": "A bug with a test is a bug that can't come back. Writing the failing test first also proves you've understood the bug before you fix it.",
      "terms": [
       {
@@ -3714,6 +3736,7 @@
       "id": "XcoTYFdq_L0",
       "title": "Test Doubles - Designing for and using Stubs, Fakes, Mocks, and Spies"
      },
+     "simple": "Some things are hard to test, like the internet, the clock or dice rolls. A mock is a stand-in actor that plays that part and behaves exactly how the test asks it to.",
      "why": "Tests that hit real networks, clocks and randomness are slow and flaky. Replacing just those boundaries keeps tests fast without making them meaningless.",
      "terms": [
       {
@@ -3857,6 +3880,7 @@
       "id": "r5L1XRZaCR0",
       "title": "Testing Express REST API With Jest & Supertest"
      },
+     "simple": "To test a web API, a test sends it real requests and checks the answers, like a mystery shopper ordering from the menu and checking the food is right.",
      "why": "API tests catch the bugs users actually hit: wrong status codes, missing auth checks, constraint violations. They're the best value tests for a backend.",
      "terms": [
       {
@@ -4001,6 +4025,7 @@
       "id": "9KVCxMrshIk",
       "title": "Running NodeJS Tests/CI with GitHub Actions"
      },
+     "simple": "CI is a robot that runs all your tests every time someone pushes code. If anything breaks, it puts up a red light before the change reaches real users.",
      "why": "CI runs your tests on every change, on a clean machine, before it merges. It's the safety net that lets teams move fast without breaking main.",
      "terms": [
       {
@@ -4263,6 +4288,7 @@
       "id": "fgaFm_GyEUo",
       "title": "Secure SSH Key Setup"
      },
+     "simple": "A server is just a computer somewhere else that's always on. SSH lets you type commands into it from your own computer, using a secret key instead of a password.",
      "why": "Most production software runs on Linux servers you reach over SSH. Basic hardening and systemd keep your app running and your server safe.",
      "terms": [
       {
@@ -4403,6 +4429,7 @@
       "id": "gAkwW2tuIqE",
       "title": "Learn Docker in 7 Easy Steps - Full Beginner's Tutorial"
      },
+     "simple": "Docker packs your app and everything it needs into a box called a container. The box runs the same way on your laptop, your friend's laptop and the server, so \"it works on my machine\" stops being a problem.",
      "why": "Containers make 'works on my machine' work everywhere. Docker is the standard way to package and run services in development and production.",
      "terms": [
       {
@@ -4538,6 +4565,7 @@
       "id": "QBSKSihFt-I",
       "title": "Principles every developer should know (The Twelve-Factor App)"
      },
+     "simple": "Settings like passwords and addresses shouldn't be written into your code. They're passed in from outside as environment variables, like a sealed envelope handed to the app when it starts.",
      "why": "Leaked secrets are one of the most common causes of breaches. Validated, environment-based config makes deploys repeatable and secrets easy to rotate.",
      "terms": [
       {
@@ -4682,6 +4710,7 @@
       "id": "hGYNW8-_c3U",
       "title": "Deploy to Production - Node, Postgres, Redis, React - with Render"
      },
+     "simple": "Deploying means putting your app on the internet for real. Once it's live, you keep an eye on it with logs and health checks, like a nurse checking a patient's pulse.",
      "why": "Shipping is only half the job; knowing it's working is the other half. Health checks, structured logs and alerts tell you about problems before users do.",
      "terms": [
       {
@@ -4832,6 +4861,7 @@
       "id": "Jzr0Jdnq_EI",
       "title": "OWASP Top 10 2025: Your complete guide to securing your applications"
      },
+     "simple": "Hackers try sneaky tricks, like typing code into a form box so your database runs it. Learn the common tricks so you can lock those doors in your own apps.",
      "why": "A handful of mistakes cause most web breaches. Knowing the defences for injection, XSS and CSRF protects your users with small, reliable habits.",
      "terms": [
       {

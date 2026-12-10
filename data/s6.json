@@ -123,6 +123,7 @@
       "id": "JG2ESDGwHHY",
       "title": "The Eight Fallacies of Distributed Computing (Stephen Asbury)"
      },
+     "simple": "Sometimes one computer isn't enough, so you use many working together. But networks aren't perfect: messages get lost, slow down, or arrive late. Pretending they're perfect is the classic mistake.",
      "why": "Distribution buys scale and resilience at the cost of new failure modes. Knowing the fallacies lets you predict outages before they happen.",
      "terms": [
       {
@@ -266,6 +267,7 @@
       "id": "UbjUETifVac",
       "title": "Better Retries with Exponential Backoff and Jitter"
      },
+     "simple": "When a friend doesn't reply, you can't tell if they're busy, asleep or their phone died. Computers have the same problem. A timeout is \"if no reply in 2 seconds, assume something's wrong\", but you never know for sure.",
      "why": "Timeouts and retries are on every remote call you'll write. Getting them wrong turns a small slowdown into a retry storm that takes the whole system down.",
      "terms": [
       {
@@ -463,6 +465,7 @@
       "id": "UqY1tF3zxjc",
       "title": "CSE138 Distributed Systems L3: partial orders, Lamport clocks, vector clocks"
      },
+     "simple": "Computers' clocks never agree exactly. So instead of trusting the time, you can number events in order: \"this happened after that\". Lamport and vector clocks are ways of keeping that score.",
      "why": "Ordering events across machines is impossible with wall clocks alone. Logical clocks let you say which event could have caused which.",
      "terms": [
       {
@@ -603,6 +606,7 @@
       "id": "jfHBrweuKRA",
       "title": "What Is Idempotency? Idempotency Keys, Deduplication & Retries Explained"
      },
+     "simple": "Calling another computer is like posting a letter: did it get lost, or was only the reply lost? If you resend, it might happen twice. Idempotent means doing it twice is the same as doing it once, so resending is safe.",
      "why": "Retries are necessary, and without idempotency they double-charge customers. Idempotency keys are how payment APIs make retries safe.",
      "terms": [
       {
@@ -748,6 +752,7 @@
       "id": "cQP8WApzIQQ",
       "title": "MIT 6.824 Distributed Systems, Lecture 1: Introduction (MapReduce)"
      },
+     "simple": "MapReduce splits a huge job among many computers. Each one counts its own pile (map), the results are sorted into buckets, then each bucket is added up (reduce). Like counting votes in many rooms at once.",
      "why": "MapReduce introduced the patterns behind most batch processing: split the work, shuffle by key, and handle failures by re-running tasks.",
      "terms": [
       {
@@ -996,6 +1001,7 @@
       "id": "tLYgGaY1MYo",
       "title": "LSM Tree vs B-Tree"
      },
+     "simple": "Databases store data on disk in clever shapes. A B-tree is a neat, sorted filing cabinet you update in place. An LSM tree jots everything quickly in a notebook first and tidies it into files later.",
      "why": "Every database is built on one of these two engines. Knowing their trade-offs lets you predict performance and choose the right store for a workload.",
      "terms": [
       {
@@ -1145,6 +1151,7 @@
       "id": "mh5L6PI65uI",
       "title": "Write-Ahead Logging in Databases"
      },
+     "simple": "Before changing anything, a database writes in its diary what it's about to do. If the power goes out, it reads the diary when it starts up and finishes or undoes the half-done work.",
      "why": "Crash safety is what makes a database a database. The write-ahead log is how almost every durable system survives power cuts.",
      "terms": [
       {
@@ -1299,6 +1306,7 @@
       "id": "BywIOD_Y3CE",
       "title": "The Need for Protocol Buffers"
      },
+     "simple": "When programs send data to each other they must agree on a format, like agreeing on a language. Schema evolution means you can add new fields later without breaking older programs.",
      "why": "Services and stored data outlive any single deploy. Compatible schema evolution lets old and new code run side by side during rollouts.",
      "terms": [
       {
@@ -1443,6 +1451,7 @@
       "id": "3SSDXcOFvoE",
       "title": "System Design: Database Replication - Multi Leader, Single Leader, Leaderless"
      },
+     "simple": "Replication keeps copies of data on several computers. One leader can take all the writes, several can, or none can be in charge. Each choice trades speed against keeping the copies in agreement.",
      "why": "Replication keeps data available and close to users, but lag creates anomalies users notice. Each topology makes a different trade-off.",
      "terms": [
       {
@@ -1578,6 +1587,7 @@
       "id": "zaRkONvyGr8",
       "title": "What is Consistent Hashing and Where is it used? (ByteByteGo)"
      },
+     "simple": "When data is too big for one computer, you split it up, like sorting post by postcode into different bags. Consistent hashing is a way of choosing bags so adding a new bag moves very little post.",
      "why": "Data outgrows one machine. How you partition decides whether adding a node moves 20% of your data or 80%, and whether one hot key melts a server.",
      "terms": [
       {
@@ -1862,6 +1872,7 @@
       "id": "WfZ33lhvvx4",
       "title": "Strong Consistency & Linearizability Explained"
      },
+     "simple": "Consistency is about what readers are promised to see. The strongest promise is \"everyone sees changes in one clear order, straight away\". Eventual consistency is \"you'll all agree in the end\".",
      "why": "'Consistent' means different things in different systems. Knowing the models precisely tells you what a database actually promises.",
      "terms": [
       {
@@ -1996,6 +2007,7 @@
       "id": "dWjiUqikRx0",
       "title": "CAP & PACELC theorems explained"
      },
+     "simple": "CAP says that when the network breaks into pieces, a system has to choose: keep answering (possibly with stale data), or stop answering until it can be sure. PACELC adds that even when nothing's broken, you trade speed against agreement.",
      "why": "CAP is quoted constantly and often wrongly. Stating it precisely, and using PACELC for normal operation, lets you describe real databases honestly.",
      "terms": [
       {
@@ -2151,6 +2163,7 @@
       "id": "AiYvR8yBMaU",
       "title": "Transactions, ACID, and Isolation levels (Designing Data-Intensive Applications ch. 7)"
      },
+     "simple": "When many people change data at once, strange things can happen, like reading half of someone's change. Isolation levels are rules about which of these surprises the database allows.",
      "why": "Isolation anomalies cause real money and safety bugs that only appear under concurrency. Recognising each one tells you the cheapest correct fix.",
      "terms": [
       {
@@ -2295,6 +2308,7 @@
       "id": "eltn4x788UM",
       "title": "Distributed Transactions are Hard (How Two-Phase Commit works)"
      },
+     "simple": "Two-phase commit is a wedding: the officiant asks everyone \"do you agree?\" first, and only if all say yes does it announce \"it's done\". If the officiant faints halfway, everyone is stuck waiting.",
      "why": "Atomic commit across machines is a recurring need. Knowing exactly why 2PC blocks explains why many systems use sagas or consensus instead.",
      "terms": [
       {
@@ -2435,6 +2449,7 @@
       "id": "no5Im1daS-o",
       "title": "USENIX ATC '14 - In Search of an Understandable Consensus Algorithm (Raft, Diego Ongaro)"
      },
+     "simple": "Raft lets a group of computers agree on one shared list. They vote for a leader, the leader adds entries, and an entry counts once most of the group has a copy. If the leader dies, they vote again.",
      "why": "Raft keeps the configuration and metadata of systems like etcd, Consul and Kubernetes consistent. Understanding it demystifies consensus.",
      "terms": [
       {
@@ -2704,6 +2719,7 @@
       "id": "MzLZhAShgs0",
       "title": "epoll: How Linux Handles 10,000 Connections"
      },
+     "simple": "Instead of one waiter per table, an event loop is one waiter who keeps asking \"is anyone ready?\" and only serves the tables that are. That's how one program can handle thousands of connections.",
      "why": "Event loops let one thread serve thousands of connections. They power nginx, Redis, Node.js and Python's asyncio, and one blocking call stalls them all.",
      "terms": [
       {
@@ -2853,6 +2869,7 @@
       "id": "6vDnlXWkAtY",
       "title": "Backpressure in Stream Processing: Keeping Fast Producers from Breaking Slow Consumers"
      },
+     "simple": "When work arrives faster than you can finish it, the queue grows and grows. Back-pressure means telling the sender \"slow down\" instead of letting the pile topple over.",
      "why": "Queues hide overload until they explode. Little's law and deliberate overload policies keep latency bounded when traffic spikes.",
      "terms": [
       {
@@ -2990,6 +3007,7 @@
       "id": "6picL_46kQ8",
       "title": "Caching Strategies Explained: Cache-Aside, Write-Through & Write-Back"
      },
+     "simple": "A cache keeps a copy of popular answers close by, like a fridge next to the sofa. The hard part is knowing when the copy is out of date and needs throwing away.",
      "why": "Caches make systems fast and cheap, and stale or stampeding caches cause some of the most confusing outages. Choosing the pattern and invalidation strategy matters.",
      "terms": [
       {
@@ -3125,6 +3143,7 @@
       "id": "uGB53fnW6XQ",
       "title": "Load Balancers L4 vs L7 Explained"
      },
+     "simple": "A load balancer is a host at a restaurant spreading guests across waiters so nobody's swamped. It can take turns, pick the least busy waiter, or always send the same guest to the same waiter.",
      "why": "Load balancers decide which server handles each request. The algorithm and health checks determine whether one slow backend degrades everything.",
      "terms": [
       {
@@ -3268,6 +3287,7 @@
       "id": "co2LZv0n4U4",
       "title": "Latency is a distribution, not a number: p99, fan-out and the tail at scale"
      },
+     "simple": "If a page needs answers from 100 servers, it has to wait for the slowest one. So even rare slow responses become common slow pages. That's why engineers watch the slowest 1% (the p99), not the average.",
      "why": "At scale, the rare slow request becomes the common case for users. Tail latency, not average latency, is what people feel.",
      "terms": [
       {
@@ -3526,6 +3546,7 @@
       "id": "AsJJGe5vxFM",
       "title": "System Design Basics: Back Of The Envelope Estimation"
      },
+     "simple": "Before designing a system, ask what it must do and how big it'll get. Quick sums on the back of an envelope, like users times requests per day, tell you if you need one server or a thousand.",
      "why": "A repeatable design method and quick estimates turn vague requirements into defensible designs, in interviews and in real design reviews.",
      "terms": [
       {
@@ -3665,6 +3686,7 @@
       "id": "qSJAvd5Mgio",
       "title": "Design a URL Shortener (Bitly) - System Design Interview"
      },
+     "simple": "A URL shortener turns a long link into a short one and sends people to the long link when they visit. Designing it means choosing how to make the short codes, where to store them, and how to answer quickly.",
      "why": "A URL shortener is small enough to design fully and touches every core decision: IDs, storage, caching and HTTP semantics.",
      "terms": [
       {
@@ -3800,6 +3822,7 @@
       "id": "IbwgUJcGMnA",
       "title": "Design Facebook Messenger/WhatsApp"
      },
+     "simple": "A chat app has to deliver messages in the right order, even to people who are offline. A news feed has to gather posts from everyone you follow. Both are mostly about clever storage and delivery.",
      "why": "Chat and feeds are classic large-scale designs. The fan-out trade-off shows how estimates drive architecture.",
      "terms": [
       {
@@ -3954,6 +3977,7 @@
       "id": "ywNR71uGvHI",
       "title": "SRE Fundamentals: SLIs, SLOs & Error Budgets"
      },
+     "simple": "An SLO is a promise, like \"99.9% of requests work\". The error budget is the 0.1% you're allowed to get wrong. Spend it on shipping new things; when it runs out, focus on reliability.",
      "why": "SLOs turn 'reliable enough' into a number, and error budgets make the trade-off between shipping and stability explicit.",
      "terms": [
       {
@@ -4097,6 +4121,7 @@
       "id": "qgHWzQ2zcqQ",
       "title": "Postmortem Culture at Google"
      },
+     "simple": "Reliable systems keep spare parts, so one broken piece doesn't stop everything. When something does fail, they keep doing the most important jobs, and afterwards the team writes down what happened without blaming anyone.",
      "why": "Reliability comes from redundancy, planned degradation and learning from incidents. Availability maths tells you where redundancy pays.",
      "terms": [
       {

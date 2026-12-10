@@ -124,6 +124,7 @@
       "id": "a1zDuOPkMSw",
       "title": "Richard Hamming, \"You and Your Research\" (1995)"
      },
+     "simple": "Some problems matter more than others. Make a list of the important ones in your field, score them, and spend real time on the ones where your effort could make a big difference.",
      "why": "Skill applied to unimportant problems produces unimportant results. Deliberately choosing important, tractable problems is what separates great careers from good ones.",
      "terms": [
       {
@@ -267,6 +268,7 @@
       "id": "XS5avLncLMo",
       "title": "Design Doc: Forgotten Art of Thinking Before Building"
      },
+     "simple": "A design doc is a plan written before building: what we're trying to do, what we're not doing, which options we considered and why we chose this one. It lets people disagree on paper, which is cheap, instead of in code.",
      "why": "A design doc finds flaws while they're cheap: an hour of review instead of a month of rework. It's also how senior engineers align teams without meetings.",
      "terms": [
       {
@@ -405,6 +407,7 @@
       "id": "KClAPipnKqw",
       "title": "Technical leadership and glue work - Tanya Reilly"
      },
+     "simple": "You can lead people who don't report to you by being useful, clear and trustworthy. Map who cares about the change, listen first, and bring everyone along with you.",
      "why": "Senior engineers rarely have authority over the people they need. Influence through credibility, relationships and clarity is how cross-team change happens.",
      "terms": [
       {
@@ -547,6 +550,7 @@
       "id": "JMzNiE0sdKo",
       "title": "Open Source Thursdays: Maintaining an Open Source Project"
      },
+     "simple": "When people depend on your code, you owe them a little care: clear version numbers that show when something might break, a changelog, and a kind but firm way of handling requests.",
      "why": "Code others depend on is a promise. Versioning, deprecation and security handling protect your users and keep maintenance sustainable.",
      "terms": [
       {
@@ -700,6 +704,7 @@
       "id": "OS6gzabM0pI",
       "title": "Why Software Estimations Are Always Wrong (Dave Farley)"
      },
+     "simple": "Nobody knows exactly how long big projects take. Give a range (\"4 to 8 weeks\"), say how confident you are, and keep a list of what could go wrong so you can deal with it early.",
      "why": "Large projects fail from unmanaged risk more than from slow coding. Honest estimates and retiring the biggest risk first keep them on track.",
      "terms": [
       {
@@ -959,6 +964,7 @@
       "id": "lkHNv3_Nw3U",
       "title": "Mentoring Junior Developers Into Productive Team Members - Daniel Mallott"
      },
+     "simple": "Good teaching depends on who's learning. Beginners need step-by-step examples; experts need hard problems and room to explore. Watch for which one your learner needs.",
      "why": "Teaching multiplies your impact and deepens your own understanding. Adapting to the learner's level is what makes it work.",
      "terms": [
       {
@@ -1097,6 +1103,7 @@
       "id": "vtIzMaLkCaM",
       "title": "The Craft of Writing Effectively - Larry McEnerney, University of Chicago"
      },
+     "simple": "A good talk or post has one main idea. Everything else is there to support it. Tell a story, show real examples, and cut anything that doesn't help the main idea.",
      "why": "Good work that nobody hears about has limited impact. Clear writing and talks spread your ideas and open doors.",
      "terms": [
       {
@@ -1217,6 +1224,7 @@
       "id": "IMHneaMO-dg",
       "title": "How to become a \"T-shaped\" software engineer"
      },
+     "simple": "Learning a neighbouring subject, like maths, hardware or product thinking, can make you much better at your main one. Pick the one that would help your work most.",
      "why": "Many breakthroughs come from importing ideas across fields. A deliberate adjacent field, learned by building, extends what you can do.",
      "terms": [
       {
@@ -1337,6 +1345,7 @@
       "id": "cUrXRHYK6Ws",
       "title": "How to go from novice to expert with deliberate practice (Peak, book summary)"
      },
+     "simple": "A plateau is when practice stops making you better, usually because you only do what's already easy. Find the hard part and practise exactly that, with honest feedback.",
      "why": "Years of experience don't guarantee improvement. Once a skill is automatic, only deliberate practice with honest feedback moves it further.",
      "terms": [
       {
@@ -1476,6 +1485,7 @@
       "id": "DFjTD8v7xuw",
       "title": "Be Rare & Valuable: So Good They Can't Ignore You (Cal Newport)"
      },
+     "simple": "A five-year plan isn't a fixed map, it's a compass. Pick a direction, make a few bets, and decide in advance what would make you change course.",
      "why": "The next five years are roughly another 10,000 hours. A plan with directions, bets and review points makes those hours compound instead of drift.",
      "terms": [
       {

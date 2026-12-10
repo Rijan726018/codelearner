@@ -137,6 +137,7 @@
       "id": "v4cd1O4zkGw",
       "title": "Big O Notation (HackerRank, Gayle Laakmann McDowell)"
      },
+     "simple": "Big-O tells you how much slower your code gets as the pile of work grows. Finding the first item stays instant. Checking every item grows with the pile. Checking every pair of items gets very slow very quickly.",
      "why": "Big-O lets you predict whether code will finish before you run it. It's the first question in every interview and every design review about performance.",
      "terms": [
       {
@@ -293,6 +294,7 @@
       "id": "2R8_ABfiQcc",
       "title": "Time Complexity of Nested Loops (Dependent Loops)"
      },
+     "simple": "To guess how slow code is, count how many times the innermost line runs. A loop inside a loop usually means \"times itself\". A loop that halves the work each time is very fast, because halving gets to 1 quickly.",
      "why": "Real code rarely has two neat nested loops. Counting the innermost line, and knowing which built-ins hide loops, catches the O(n²) code that looks O(n).",
      "terms": [
       {
@@ -429,6 +431,7 @@
       "id": "wlumpKWvuys",
       "title": "Space Complexity Explained"
      },
+     "simple": "Code uses memory as well as time. Space complexity asks how much extra memory your code needs as the input grows. Calls waiting inside calls take memory too, like plates stacking up in a sink.",
      "why": "Memory is a budget too. Knowing the extra space your code uses, including the recursion stack, prevents crashes and lets you trade memory for speed on purpose.",
      "terms": [
       {
@@ -639,6 +642,7 @@
       "id": "PMlYYNrciJ8",
       "title": "Coding Interview Pattern: Two Pointers"
      },
+     "simple": "Two pointers is like two people walking toward each other along a sorted line. Depending on what they see, one of them takes a step. They meet in the middle after checking everything just once.",
      "why": "Two pointers turns many 'check every pair' problems from O(n²) into one O(n) pass with no extra memory. It's one of the most common interview patterns.",
      "terms": [
       {
@@ -778,6 +782,7 @@
       "id": "a8GvJ2Ckttk",
       "title": "Sliding Window Technique Explained - Algorithm Tutorial for Beginners"
      },
+     "simple": "A sliding window is a frame you slide along a row of numbers. Instead of adding everything up again for each spot, you add the number that comes in and take away the one that leaves.",
      "why": "Contiguous-range questions (best streak, longest substring, smallest subarray) come up constantly in data processing and interviews. Sliding a window makes them O(n).",
      "terms": [
       {
@@ -1031,6 +1036,7 @@
       "id": "shs0KM3wKv8",
       "title": "Data Structures: Hash Tables (HackerRank)"
      },
+     "simple": "A hash map is a coat check. You hand over your coat and get a ticket number, so it goes straight to one hook and can be found straight away. Sometimes two coats land on the same hook, and the map has a plan for that.",
      "why": "Dicts and sets are the most-used data structures in Python. Knowing how hashing works explains why they're fast, when they're not, and why keys must be immutable.",
      "terms": [
       {
@@ -1255,6 +1261,7 @@
       "id": "-Q6ySZY6Pvc",
       "title": "LeetCode 1: Two Sum Visualized"
      },
+     "simple": "Counting things with a dictionary, like \"apples: 3, pears: 2\", replaces checking every pair of items. A set answers \"have I seen this before?\" instantly, which turns a slow double loop into one quick pass.",
      "why": "'Have I seen this?' and 'how many of each?' replace whole nested loops. These two habits alone fix a large share of slow beginner code.",
      "terms": [
       {
@@ -1392,6 +1399,7 @@
       "id": "Dq_ObZwTY_Q",
       "title": "Monotonic Stack Data Structure Explained"
      },
+     "simple": "A stack is a pile of plates: you add and remove from the top only. It's perfect for matching brackets. A monotonic stack keeps its plates in order, which helps you find \"the next bigger number\" quickly.",
      "why": "Stacks handle anything nested, from brackets to undo history. The monotonic stack answers 'next greater element' questions in one pass that would otherwise be O(n²).",
      "terms": [
       {
@@ -1542,6 +1550,7 @@
       "id": "wjI1WNcIntg",
       "title": "Data Structures: Stacks and Queues (HackerRank)"
      },
+     "simple": "A queue is a line at a shop: first in, first served. Python's deque lets you add or remove from either end quickly, while a normal list is slow to remove from the front.",
      "why": "Processing things in arrival order is everywhere: BFS, job queues, rate limiters. Using the right structure keeps a queue O(1) per operation instead of O(n).",
      "terms": [
       {
@@ -1684,6 +1693,7 @@
       "id": "njTh_OwMljA",
       "title": "Data Structures: Linked Lists (HackerRank)"
      },
+     "simple": "A linked list is a treasure hunt: each clue says where the next clue is. To reverse it you carefully turn each arrow round without losing your place. A clue that points back to an earlier one makes a loop.",
      "why": "Linked lists teach pointer manipulation, which you'll need for trees, graphs and low-level code, and they're a staple of interviews.",
      "terms": [
       {
@@ -2043,6 +2053,7 @@
       "id": "P3YID7liBug",
       "title": "Algorithms: Binary Search (HackerRank)"
      },
+     "simple": "Binary search is guessing a number when someone says \"higher\" or \"lower\": always guess the middle. Each guess throws away half the options, so even a million items takes about 20 guesses. It only works if the list is sorted.",
      "why": "Binary search turns a million-item search into 20 comparisons, and its lower-bound form underpins sorted lookups, databases and many harder problems.",
      "terms": [
       {
@@ -2182,6 +2193,7 @@
       "id": "12Z40cCDAT4",
       "title": "Koko Eating Bananas - LeetCode 875 - Binary Search on Answer"
      },
+     "simple": "Sometimes you can binary search on the answer itself. Ask \"could the answer be 50?\", check, then try a bigger or smaller guess. It works whenever \"yes\" answers all sit on one side and \"no\" answers on the other.",
      "why": "Many optimisation problems have no array to search, but their answers do. Binary searching the answer turns 'find the best value' into a sequence of yes/no checks.",
      "terms": [
       {
@@ -2345,6 +2357,7 @@
       "id": "KF2j-9iSf4Q",
       "title": "Algorithms: Merge Sort (HackerRank)"
      },
+     "simple": "Merge sort splits a pile of cards in half again and again until each pile has one card. Then it merges pairs of piles back together in order. It's always fast, whatever order the cards started in.",
      "why": "Merge sort is the cleanest example of divide and conquer, and reading its recurrence teaches you to analyse any recursive algorithm.",
      "terms": [
       {
@@ -2484,6 +2497,7 @@
       "id": "SLauY6PpjW4",
       "title": "Algorithms: Quicksort (HackerRank)"
      },
+     "simple": "Quicksort picks one card (the pivot), puts smaller cards on the left and bigger ones on the right, then sorts each side the same way. It's usually very fast, but a really unlucky pivot makes it slow.",
      "why": "Quicksort is fast in practice and its partition step is a tool in its own right, giving you the k-th smallest element in linear average time.",
      "terms": [
       {
@@ -2619,6 +2633,7 @@
       "id": "SzzSwvQfKyk",
       "title": "Algorithms: Sort An Array with Comparator (HackerRank)"
      },
+     "simple": "Sorting first can make a hard problem easy, like putting books in order before looking for duplicates. You can also sort by more than one thing, like by age and then by name.",
      "why": "Sorting first is often the shortest path to a correct, fast solution. Multi-key sorting with `key=` is also everyday code for reports and leaderboards.",
      "terms": [
       {
@@ -2885,6 +2900,7 @@
       "id": "6jfKWLGWU34",
       "title": "Binary Tree Traversal (In order, Pre order, Post order, and level order traversal)"
      },
+     "simple": "A tree is like a family tree: each person can have children below them. Traversal means visiting every person in a set order, either going deep down one branch first or going level by level.",
      "why": "Trees are everywhere: file systems, HTML, JSON, ASTs, databases. Most tree problems become short once you see them as 'solve the children, combine at the node'.",
      "terms": [
       {
@@ -3021,6 +3037,7 @@
       "id": "oSWTXtMglKE",
       "title": "Data Structures: Trees (HackerRank)"
      },
+     "simple": "A binary search tree keeps smaller things on the left and bigger things on the right at every step. Finding something is like a guessing game going down the branches. If the tree grows lopsided it gets slow.",
      "why": "BSTs explain how ordered maps and database indexes keep data searchable and sorted at the same time, and why balance matters.",
      "terms": [
       {
@@ -3157,6 +3174,7 @@
       "id": "t0Cq6tVNRBA",
       "title": "Data Structures: Heaps (HackerRank)"
      },
+     "simple": "A heap is a to-do list that always keeps the most urgent job on top. Adding a job or taking the top one is quick, even though the rest of the list is only loosely in order.",
      "why": "Whenever you need 'the next most urgent thing' (schedulers, Dijkstra, merging streams), a heap gives it to you in O(log n) instead of re-sorting.",
      "terms": [
       {
@@ -3306,6 +3324,7 @@
       "id": "YPTqKIgVk-k",
       "title": "Top K Frequent Elements - Bucket Sort - Leetcode 347 (NeetCode)"
      },
+     "simple": "Top-k means \"find the k biggest\", like the 3 tallest kids in a school. You don't need to sort everyone: keep a small group of the 3 tallest so far and swap people in as you go.",
      "why": "'Top k' questions (best sellers, nearest points, trending tags) come up constantly. Choosing the right method is the difference between O(n log n) and O(n log k).",
      "terms": [
       {
@@ -3445,6 +3464,7 @@
       "id": "zIjfhVPRZCg",
       "title": "Data Structures: Tries (HackerRank)"
      },
+     "simple": "A trie is a tree of letters, like a word game where each step adds one letter. Words that start the same share the same path, so finding every word that starts with \"ca\" is quick.",
      "why": "Autocomplete, spell-checkers and routing tables all ask prefix questions. A trie answers them in time proportional to the prefix, not the number of words.",
      "terms": [
       {
@@ -3715,6 +3735,7 @@
       "id": "g7VAuxFeAD0",
       "title": "Graph Representations Explained: Edge Lists, Adjacency Lists & Adjacency Matrices"
      },
+     "simple": "A graph is dots joined by lines, like cities joined by roads or friends joined by friendships. You can store it as a list of each dot's neighbours. Many problems turn out to be graphs in disguise.",
      "why": "Maps, networks, dependencies and social connections are graphs. Spotting the graph and choosing a representation is usually the hardest part of the problem.",
      "terms": [
       {
@@ -3854,6 +3875,7 @@
       "id": "zaBhtODEL0w",
       "title": "Algorithms: Graph Search, DFS and BFS (HackerRank)"
      },
+     "simple": "Breadth-first search explores like ripples in a pond: first everything one step away, then two steps, and so on. That's why the first time it reaches a place, it found the shortest way there.",
      "why": "BFS gives shortest paths whenever every step costs the same: mazes, word ladders, fewest moves, degrees of separation.",
      "terms": [
       {
@@ -3990,6 +4012,7 @@
       "id": "ibjEGG7ylHk",
       "title": "Union Find Introduction (William Fiset)"
      },
+     "simple": "Depth-first search follows one path as far as it goes before backing up, like exploring a maze. Union-find is a quick way to keep track of which dots belong to the same group, like clubs merging.",
      "why": "'Which things are connected?' is a basic question in networks, images and clustering. DFS answers it once; union-find answers it as connections keep arriving.",
      "terms": [
       {
@@ -4129,6 +4152,7 @@
       "id": "ZW3tb6sY5PI",
       "title": "Topological Sorting Explained: Kahn's Algorithm & DFS"
      },
+     "simple": "Topological sort puts tasks in an order where everything comes after the things it needs, like socks before shoes. If tasks need each other in a circle, there's no possible order.",
      "why": "Build systems, package managers, course planners and spreadsheets all need to run things in dependency order and detect impossible cycles.",
      "terms": [
       {
@@ -4283,6 +4307,7 @@
       "id": "GazC3A4OQTE",
       "title": "Dijkstra's Algorithm - Computerphile"
      },
+     "simple": "Dijkstra finds the cheapest route on a map where roads have different lengths. It always visits the closest unvisited place next, a bit like water spreading out from the start. Roads can't have negative lengths.",
      "why": "Route planners, network routing and game AI need cheapest paths when steps cost different amounts. Dijkstra is the standard tool.",
      "terms": [
       {
@@ -4539,6 +4564,7 @@
       "id": "P8Xa2BitN3I",
       "title": "Algorithms: Memoization and Dynamic Programming (HackerRank)"
      },
+     "simple": "Dynamic programming means \"don't solve the same small problem twice\". Write the answers down as you go (a memo), then reuse them. The next step is filling a table from the smallest problems up.",
      "why": "Dynamic programming turns exponential brute force into polynomial time. The recurse–memoize–tabulate sequence makes it a method instead of a trick.",
      "terms": [
       {
@@ -4704,6 +4730,7 @@
       "id": "4ClOkX0SWW4",
       "title": "Longest Common Subsequence Problem Visually Explained"
      },
+     "simple": "Some problems fit in a grid, like counting paths across a chessboard or comparing two words letter by letter. Each square's answer is built from the squares next to it, so you fill the grid one square at a time.",
      "why": "Diff tools, spell-checkers and DNA alignment all use 2D DP over two strings. The same table technique solves grid path problems.",
      "terms": [
       {
@@ -4839,6 +4866,7 @@
       "id": "9zso22POLEg",
       "title": "Greedy Algorithms 2 - Devising a Greedy Scheduling Algorithm"
      },
+     "simple": "A greedy algorithm always grabs what looks best right now, like taking the biggest coin first when giving change. Sometimes that works perfectly and sometimes it doesn't, so you try hard to break it with a small example.",
      "why": "Greedy algorithms are short and fast, but plausible greedy rules are often wrong. Testing and proving them is what separates a lucky answer from a correct one.",
      "terms": [
       {
@@ -4974,6 +5002,7 @@
       "id": "REOH22Xwdkk",
       "title": "Subsets - Backtracking - Leetcode 78 (NeetCode)"
      },
+     "simple": "Backtracking tries every choice the way you'd try every path in a maze. Make a choice, explore, and if it's a dead end, undo it and try the next one. It's how you list every possible group or order.",
      "why": "Puzzles, scheduling, configuration and search problems often require trying combinations. Backtracking explores them systematically and prunes the hopeless ones early.",
      "terms": [
       {
@@ -5117,6 +5146,7 @@
       "id": "Q4C3ZRJLnac",
       "title": "How to Solve ANY Coding Interview Question in 6 Steps"
      },
+     "simple": "When you meet a new problem, follow the same steps every time: understand it, try small examples, write a slow solution that works, make it faster, write the code and test it. A routine beats panic.",
      "why": "Under pressure, a process beats inspiration. Running the same six steps every time makes unseen problems approachable and your interviews predictable.",
      "terms": [
       {

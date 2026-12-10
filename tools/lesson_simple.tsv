@@ -1,0 +1,218 @@
+# "Simply put": the like-you're-five explanation shown first in every lesson. One line per lesson: lessonId <tab> text.
+# Rules: no jargon a ten-year-old wouldn't know, one everyday picture, 2-4 short sentences, and nothing that contradicts the lesson.
+# Merged into data/sN.json as "simple" by python3 tools/merge_lessons.py.
+s0m1l1	A program is a recipe written for a very literal cook. The computer can't read Python itself, so a helper program called the interpreter reads your recipe and does each step from the top down. If the recipe has a spelling mistake, the cook refuses to start. If a step is impossible, the cook stops right there.
+s0m1l2	The terminal is a way to talk to your computer by typing instead of clicking. Your files live in folders inside folders, like boxes inside boxes. Commands like `cd` walk you into a box, `ls` shows what's inside, and `mkdir` makes a new box.
+s0m1l3	VS Code is a notebook made for writing code. You open a folder, write your instructions in a file, save it, and press run. The bottom of the screen shows what your program said back.
+s0m1l4	Some files are just plain letters, like a note on paper. Others, like Word documents, hide lots of extra formatting inside. Code must be plain text, and the end of a file's name (like `.py`) tells the computer what kind of file it is.
+s0m1l5	Installing a tool is like getting a new app, but by typing. Homebrew is a helper that fetches tools for your Mac, and pip fetches add-ons for Python. Sometimes there are two copies of Python, so you ask the computer which one it will use.
+s0m2l1	Git is a time machine for your project folder. You pick which changes to keep (that's the staging area), then take a snapshot (a commit). Later you can look at, or go back to, any snapshot you took.
+s0m2l2	A commit is a photo of your project with a short note saying what changed. `git log` is the photo album. `git diff` circles exactly what's different between two photos.
+s0m2l3	GitHub is a website that keeps a copy of your Git time machine safe online. Pushing sends your newest snapshots up there. Now your work survives even if your laptop doesn't, and other people can see it.
+s0m2l4	Your brain remembers things better when it has to work a little to pull them back out. So test yourself instead of re-reading, spread practice over several days, and struggle for a while before asking for help. That bit of effort is what makes it stick.
+s0m2l5	A learning log is a diary of what you practised and what confused you. Writing a little every day, and looking back once a week, shows you what's working. It turns "I think I'm learning" into "here's the proof".
+s1m1l1	Your first program is like teaching a parrot to talk. `print()` tells the computer to say whatever is inside the brackets. Words have to sit inside quotes, so if you forget one, the computer gets confused and complains.
+s1m1l2	Everything in Python is a certain kind of thing. Whole numbers, numbers with a dot, words and yes/no answers are all different kinds, called types. `"5"` in quotes is a word that only looks like a number, so you have to turn it into a real number before you can do maths with it.
+s1m1l3	A variable is a box with a name label on it. You put a value in the box and use the name to get it back later. `input()` asks the person at the keyboard a question and puts their answer in a box for you.
+s1m1l4	Python is a calculator that follows the same order as maths class: brackets first, then times and divide, then plus and minus. `/` gives an exact answer, `//` gives only the whole part, and `%` gives what's left over, like sharing sweets and counting the spares.
+s1m1l5	A string is a row of letters, like beads on a necklace. Each bead has a number, starting at 0, and you can count from the end with -1. An f-string is a sentence with blanks that Python fills in with your variables.
+s1m2l1	A comparison is a question with a yes or no answer, like "is 5 bigger than 3?". You can join questions: "and" needs both to be yes, "or" needs at least one, and "not" flips the answer.
+s1m2l2	`if` is a fork in the road. The program checks each sign in order and takes the first road whose answer is yes. `else` is the road it takes when none of the signs said yes.
+s1m2l3	A while loop says "keep going while this is true", like "keep stirring while the soup is lumpy". Something inside the loop has to change, or it never stops. `break` is the emergency exit.
+s1m2l4	A for loop does the same thing once for each item, like handing a sweet to every child in a line. `range(5)` makes the line 0, 1, 2, 3, 4. It stops just before the number you give it.
+s1m2l5	Most loops do one of a few jobs: add things up, count things, find the biggest, or look for one thing. A loop inside a loop is like a clock: the minute hand goes all the way round for every single tick of the hour hand.
+s1m3l1	A function is a recipe card with a name. You write the recipe once with `def`, then use it whenever you want by calling its name. You can hand it different ingredients each time.
+s1m3l2	Ingredients go into a function (parameters), and the finished dish comes out (the return value). `print` just shows something on the screen. `return` hands the answer back so the rest of your program can use it.
+s1m3l3	Names made inside a function live only inside that function, like toys that stay in one room. Outside the room, nobody can see them. That stops one part of your program from messing up another.
+s1m3l4	Big problems are scary, so cut them into small pieces you can name. "Make breakfast" becomes "boil water", "toast bread" and "pour juice". Each small piece becomes its own small function.
+s1m3l5	A docstring is a label on your function saying what it does. `assert` is a quick check: "I promise this is true". If the promise breaks, Python shouts, so you find the bug straight away.
+s1m4l1	A list is a numbered row of lockers holding values. You can look in any locker by its number (starting at 0), swap what's inside, or add a new locker at the end with `append()`.
+s1m4l2	Slicing cuts out a piece of a list, like taking slices 2 to 5 of a loaf. You can also put items in, take them out, and sort the whole row. Strings can be sliced the same way.
+s1m4l3	A dictionary is like a real dictionary: you look up a word (the key) to find its meaning (the value). It's much quicker than checking every page. `get()` lets you ask nicely without crashing if the word isn't there.
+s1m4l4	A set is a bag that never holds two of the same thing, so it's great for removing repeats. A tuple is a list that's glued shut, so it can't change. Choose the container that fits the job.
+s1m4l5	Two names can point at the very same list, like two people holding the strings of one balloon. If one pops it, the other's balloon is popped too. To get your own balloon, make a copy. Comprehensions are a short way to build a new list from an old one.
+s1m5l1	Your program forgets everything when it stops, so it can write notes into files and read them back next time. `with open()` opens the notebook and closes it for you when you're done, even if something goes wrong.
+s1m5l2	JSON and CSV are two common ways to write data down so other programs can read it. CSV looks like a spreadsheet, with one row per line. JSON looks like Python's lists and dictionaries written out as text.
+s1m5l3	Sometimes things go wrong, like a file that isn't there. `try` says "have a go at this", and `except` says "if this goes wrong, do that instead", so the program doesn't crash.
+s1m5l4	When Python crashes it leaves a note called a traceback. Read it from the bottom up: the last line says what went wrong, and the lines above say where. Then make a guess, test it, and repeat until you've found the bug.
+s1m5l5	A module is a toolbox of code someone already wrote, and `import` opens it. pip downloads new toolboxes from the internet. A virtual environment gives each project its own shelf, so their toolboxes don't get mixed up.
+s1m6l1	A class is a cookie cutter, and each object is a cookie made with it. Every cookie has its own sprinkles (its data) but the same shape. Methods are things a cookie knows how to do.
+s1m6l2	Not everything needs a class. If you just have some data and a few jobs to do on it, plain lists, dictionaries and functions are often simpler. Use a class when data and the actions on it truly belong together.
+s1m6l3	Recursion is a function that calls a smaller copy of itself, like Russian dolls, one inside another. It needs a smallest doll (the base case) where it stops. The computer keeps a stack of the calls that are still waiting for an answer.
+s1m6l4	Anything you can do with Russian dolls (recursion) you can also do by walking in a loop. Loops are usually lighter for the computer. Recursion is often easier to read when the problem is shaped like a tree.
+s1m6l5	Before building a big project, draw the plan, like an architect drawing a house before building it. Decide what it does, what data it keeps, which files it has and what you'll build first.
+s2m1l1	Big-O tells you how much slower your code gets as the pile of work grows. Finding the first item stays instant. Checking every item grows with the pile. Checking every pair of items gets very slow very quickly.
+s2m1l2	To guess how slow code is, count how many times the innermost line runs. A loop inside a loop usually means "times itself". A loop that halves the work each time is very fast, because halving gets to 1 quickly.
+s2m1l3	Code uses memory as well as time. Space complexity asks how much extra memory your code needs as the input grows. Calls waiting inside calls take memory too, like plates stacking up in a sink.
+s2m1l4	Two pointers is like two people walking toward each other along a sorted line. Depending on what they see, one of them takes a step. They meet in the middle after checking everything just once.
+s2m1l5	A sliding window is a frame you slide along a row of numbers. Instead of adding everything up again for each spot, you add the number that comes in and take away the one that leaves.
+s2m2l1	A hash map is a coat check. You hand over your coat and get a ticket number, so it goes straight to one hook and can be found straight away. Sometimes two coats land on the same hook, and the map has a plan for that.
+s2m2l2	Counting things with a dictionary, like "apples: 3, pears: 2", replaces checking every pair of items. A set answers "have I seen this before?" instantly, which turns a slow double loop into one quick pass.
+s2m2l3	A stack is a pile of plates: you add and remove from the top only. It's perfect for matching brackets. A monotonic stack keeps its plates in order, which helps you find "the next bigger number" quickly.
+s2m2l4	A queue is a line at a shop: first in, first served. Python's deque lets you add or remove from either end quickly, while a normal list is slow to remove from the front.
+s2m2l5	A linked list is a treasure hunt: each clue says where the next clue is. To reverse it you carefully turn each arrow round without losing your place. A clue that points back to an earlier one makes a loop.
+s2m3l1	Binary search is guessing a number when someone says "higher" or "lower": always guess the middle. Each guess throws away half the options, so even a million items takes about 20 guesses. It only works if the list is sorted.
+s2m3l2	Sometimes you can binary search on the answer itself. Ask "could the answer be 50?", check, then try a bigger or smaller guess. It works whenever "yes" answers all sit on one side and "no" answers on the other.
+s2m3l3	Merge sort splits a pile of cards in half again and again until each pile has one card. Then it merges pairs of piles back together in order. It's always fast, whatever order the cards started in.
+s2m3l4	Quicksort picks one card (the pivot), puts smaller cards on the left and bigger ones on the right, then sorts each side the same way. It's usually very fast, but a really unlucky pivot makes it slow.
+s2m3l5	Sorting first can make a hard problem easy, like putting books in order before looking for duplicates. You can also sort by more than one thing, like by age and then by name.
+s2m4l1	A tree is like a family tree: each person can have children below them. Traversal means visiting every person in a set order, either going deep down one branch first or going level by level.
+s2m4l2	A binary search tree keeps smaller things on the left and bigger things on the right at every step. Finding something is like a guessing game going down the branches. If the tree grows lopsided it gets slow.
+s2m4l3	A heap is a to-do list that always keeps the most urgent job on top. Adding a job or taking the top one is quick, even though the rest of the list is only loosely in order.
+s2m4l4	Top-k means "find the k biggest", like the 3 tallest kids in a school. You don't need to sort everyone: keep a small group of the 3 tallest so far and swap people in as you go.
+s2m4l5	A trie is a tree of letters, like a word game where each step adds one letter. Words that start the same share the same path, so finding every word that starts with "ca" is quick.
+s2m5l1	A graph is dots joined by lines, like cities joined by roads or friends joined by friendships. You can store it as a list of each dot's neighbours. Many problems turn out to be graphs in disguise.
+s2m5l2	Breadth-first search explores like ripples in a pond: first everything one step away, then two steps, and so on. That's why the first time it reaches a place, it found the shortest way there.
+s2m5l3	Depth-first search follows one path as far as it goes before backing up, like exploring a maze. Union-find is a quick way to keep track of which dots belong to the same group, like clubs merging.
+s2m5l4	Topological sort puts tasks in an order where everything comes after the things it needs, like socks before shoes. If tasks need each other in a circle, there's no possible order.
+s2m5l5	Dijkstra finds the cheapest route on a map where roads have different lengths. It always visits the closest unvisited place next, a bit like water spreading out from the start. Roads can't have negative lengths.
+s2m6l1	Dynamic programming means "don't solve the same small problem twice". Write the answers down as you go (a memo), then reuse them. The next step is filling a table from the smallest problems up.
+s2m6l2	Some problems fit in a grid, like counting paths across a chessboard or comparing two words letter by letter. Each square's answer is built from the squares next to it, so you fill the grid one square at a time.
+s2m6l3	A greedy algorithm always grabs what looks best right now, like taking the biggest coin first when giving change. Sometimes that works perfectly and sometimes it doesn't, so you try hard to break it with a small example.
+s2m6l4	Backtracking tries every choice the way you'd try every path in a maze. Make a choice, explore, and if it's a dead end, undo it and try the next one. It's how you list every possible group or order.
+s2m6l5	When you meet a new problem, follow the same steps every time: understand it, try small examples, write a slow solution that works, make it faster, write the code and test it. A routine beats panic.
+s3m1l1	Your C code goes through a factory line before it runs: first it's tidied up, then translated, then turned into machine code, then glued together with other code. Each station can find a different kind of mistake.
+s3m1l2	In C, every number lives in a box of a fixed size. If you add too much, it spills over and wraps round, like a car's mileage counter rolling back to zero. Knowing the box sizes keeps you out of trouble.
+s3m1l3	Memory is a long street of houses, each with an address. A pointer is a note with an address written on it. Follow the note and you can read, or change, what's in that house.
+s3m1l4	A struct is a lunchbox with labelled compartments. The heap is a storage unit you rent when you need more space, and you must give it back with `free` when you're done, or the space is lost.
+s3m1l5	When a C program crashes, tools like gdb let you freeze it at the crash and look around: where it was, and what each variable held. Other tools watch memory and shout when you touch something you shouldn't.
+s3m2l1	Computers count with only two fingers: 0 and 1. That's binary. Hex is a shorter way to write the same thing. Negative numbers use a clever trick called two's complement so that adding still just works.
+s3m2l2	Each bit is a light switch. Bitwise operators let you flip, turn on, turn off or check single switches. A mask is a stencil that picks out exactly the switches you care about.
+s3m2l3	Computers store decimals in binary, and some numbers like 0.1 can't be written exactly, just as 1/3 can't be written exactly as a decimal. So 0.1 + 0.2 comes out as 0.30000000000000004. Compare decimals with a small margin, not with `==`.
+s3m2l4	Every chip is built from tiny switches. With just one kind of gate, called NAND, you can build all the others, then an adder for maths, then the part of the CPU that calculates. It's Lego all the way down.
+s3m2l5	A CPU runs a loop forever: fetch the next instruction, work out what it means, do it. Assembly is what your code looks like at that level: tiny steps like "move this", "add that", "jump there".
+s3m3l1	A running program gets its own map of memory. The stack is a neat pile of notes for the functions running right now, cleared away automatically. The heap is a big storeroom you manage yourself.
+s3m3l2	A cache is a small, fast drawer beside the CPU that keeps things it used recently. Reaching into the drawer is quick; going to main memory is a long walk. Code that uses things that sit near each other stays fast.
+s3m3l3	Each program thinks it has a whole house of memory to itself. Virtual memory is a translator that maps each program's pretend room numbers to real rooms in memory, a page at a time.
+s3m3l4	Translating every address would be slow, so the CPU keeps a tiny cheat sheet of recent translations called the TLB. When the answer is on the sheet, it's fast. When it isn't, it has to look it up the slow way.
+s3m3l5	`malloc` is a storeroom manager. It keeps a list of free shelves, hands one out when you ask, and takes it back when you free it. Writing a simple one shows you how it all works.
+s3m4l1	A process is a program that's running. `fork` makes a copy of the running program, `exec` swaps the copy for a different program, and `wait` lets the parent wait until the child finishes. That's how a shell starts commands.
+s3m4l2	Your program isn't allowed to touch hardware directly. To read a file or talk to the network, it rings the kernel's doorbell with a system call, and the kernel does the job on its behalf.
+s3m4l3	There are many programs and only a few CPUs, so the operating system takes turns, like a teacher deciding who speaks next. Different rules for turn-taking make different programs wait longer or shorter.
+s3m4l4	When you open a file, the kernel gives you a ticket number called a file descriptor. Behind the scenes, that ticket points through a few tables to the file's real record on disk, called an inode.
+s3m4l5	A pipe is a tube that connects one program's output straight into another's input, which is what `a | b` does. A signal is a tap on the shoulder, like "please stop" when you press Ctrl+C.
+s3m5l1	Threads are several workers sharing one kitchen. They can cook at the same time and share the fridge, which is fast but means they can bump into each other.
+s3m5l2	If two workers both read "5 cookies", both add one and both write "6", one cookie gets lost. That's a race condition: the result depends on who happens to go first.
+s3m5l3	A mutex is a bathroom key: only the person holding it can go in, so shared things are changed one at a time. A condition variable lets a worker nap until someone says "it's ready now".
+s3m5l4	Deadlock is two people each holding one chopstick and waiting forever for the other one. A simple rule, like "always pick up the left chopstick first", stops it from happening.
+s3m5l5	Atomic operations happen all in one go, so nobody can sneak in halfway through. Memory ordering rules decide which changes other workers are guaranteed to see, and in which order.
+s3m6l1	Sending data across the internet is like posting a letter inside several envelopes. Each layer adds its own envelope: one for the street address (IP), one for which flat in the building (the port), and so on. TCP checks every letter arrives; UDP just sends and hopes.
+s3m6l2	TCP starts with a handshake: "hello?", "hello, I hear you", "great, let's talk". Then it numbers every packet and resends anything that doesn't get a thank-you note back.
+s3m6l3	DNS is the internet's phone book. It turns a name like example.com into a number computers can use. Your computer asks a series of servers, each pointing it closer to the one that knows the answer.
+s3m6l4	A socket is a phone line between two programs. The server sets up a phone and waits for calls, the client dials it, and then they can talk back and forth.
+s3m6l5	When you type a web address, your computer looks up the number, opens a connection, asks for the page in a language called HTTP, gets it back, and the browser draws it. Lots of small steps, very fast.
+s4m1l1	HTML is the skeleton of a web page. Using the right tags, like "this is a heading" or "this is the main part", helps screen readers, search engines and other people understand the page, not just how it looks.
+s4m1l2	CSS is the page's clothing and furniture. Every element is a box with padding inside and margin outside. Flexbox and grid are ways to arrange boxes in rows, columns and neat layouts.
+s4m1l3	JavaScript is the language web pages speak. It looks a bit like Python but has its own quirks, like two different kinds of "equals". Learn the quirks and it all feels familiar.
+s4m1l4	The DOM is the page turned into a tree of objects your code can change. Events are things the user does, like clicks. Your code listens for an event and changes the page in response.
+s4m1l5	Some jobs take time, like fetching data from the internet. JavaScript doesn't stand still waiting. It takes a ticket (a promise) and carries on, then comes back when the data has arrived.
+s4m2l1	TypeScript is JavaScript with labels on everything, like "this box only holds numbers". The labels catch mistakes before the code ever runs, like a spell-checker for your program.
+s4m2l2	React builds web pages out of small reusable pieces called components, like Lego bricks. You pass information into a brick (props) and it shows the right thing.
+s4m2l3	State is a component's memory, like a counter that remembers how many times you clicked. When state changes, React redraws that part of the page. Effects are for jobs that happen outside, like fetching data.
+s4m2l4	Getting data from a server takes time and can fail, so a page needs to show "loading", "here it is" or "something went wrong". Forms collect what the user types and check it makes sense before sending it.
+s4m2l5	As an app grows, you have to decide where each piece of information lives and who's allowed to change it. Good structure is like a tidy house: everyone knows where things go.
+s4m3l1	HTTP is the language browsers and servers use. A request says what you want, like "GET me this page", and the response says how it went, with a number like 200 (OK) or 404 (not found).
+s4m3l2	An API is a menu other programs can order from. With Express you write the kitchen: when someone orders "GET /books", you send back the list of books.
+s4m3l3	Never trust what comes in. Check every request at the door, like a bouncer checking tickets. When something's wrong, send back a clear, polite message saying what to fix.
+s4m3l4	Authentication means proving who you are, like showing ID. Passwords are never stored as they are, only as a scrambled fingerprint. After login, you get a wristband (a session or a token) so you don't have to log in again for every page.
+s4m3l5	Authorization is deciding what you're allowed to do once we know who you are. Logged in doesn't mean you can read other people's messages. Every single request has to check.
+s4m4l1	A relational database stores data in tables, like spreadsheets with strict rules. SQL is how you ask it questions, like "show me every customer from Paris".
+s4m4l2	A join puts two tables side by side, matching rows that belong together, like customers next to their orders. Aggregation squashes many rows into a summary, like "total spent per customer".
+s4m4l3	An index is the index at the back of a book: instead of reading every page, you jump straight to the right one. EXPLAIN shows you how the database plans to find your answer.
+s4m4l4	A transaction is "all or nothing", like a bank transfer: the money leaves one account and arrives in the other, or neither happens. Isolation stops two people's changes from tripping over each other.
+s4m4l5	Designing a schema means deciding which tables you need and how they link, so each fact is written down in one place only. Migrations are the step-by-step instructions for changing it safely later.
+s4m5l1	Tests are robots that check your code still works. Unit tests check one small piece, integration tests check pieces working together, and end-to-end tests click through the whole app like a real user.
+s4m5l2	When someone finds a bug, first write a test that shows the bug happening. Then fix it until the test passes. The test stays forever, so the bug can't sneak back in.
+s4m5l3	Some things are hard to test, like the internet, the clock or dice rolls. A mock is a stand-in actor that plays that part and behaves exactly how the test asks it to.
+s4m5l4	To test a web API, a test sends it real requests and checks the answers, like a mystery shopper ordering from the menu and checking the food is right.
+s4m5l5	CI is a robot that runs all your tests every time someone pushes code. If anything breaks, it puts up a red light before the change reaches real users.
+s4m6l1	A server is just a computer somewhere else that's always on. SSH lets you type commands into it from your own computer, using a secret key instead of a password.
+s4m6l2	Docker packs your app and everything it needs into a box called a container. The box runs the same way on your laptop, your friend's laptop and the server, so "it works on my machine" stops being a problem.
+s4m6l3	Settings like passwords and addresses shouldn't be written into your code. They're passed in from outside as environment variables, like a sealed envelope handed to the app when it starts.
+s4m6l4	Deploying means putting your app on the internet for real. Once it's live, you keep an eye on it with logs and health checks, like a nurse checking a patient's pulse.
+s4m6l5	Hackers try sneaky tricks, like typing code into a form box so your database runs it. Learn the common tricks so you can lock those doors in your own apps.
+s5m1l1	Complex code is code where a small change means touching lots of places, where you need to remember too much at once, or where it's unclear what to change. Good design makes all three smaller.
+s5m1l2	A deep module is like a car: a simple steering wheel hides a huge, clever engine. A shallow module makes you learn lots of buttons for very little help. Aim for simple outsides and powerful insides.
+s5m1l3	Each part of a program should keep its own secrets. If two parts both need to know how something works inside, changing it means changing both. That's a leak.
+s5m1l4	Good names are like good labels on jars: you know what's inside without opening it. Say exactly what a thing is, use the same word for the same idea, and include units, like `timeout_seconds`.
+s5m1l5	Code already says what it does. Good comments say why: why this odd choice, what you must know before using it. A comment that just repeats the code is noise.
+s5m2l1	Code smells are hints that something's off, like a function that's far too long or code copied in three places. Each smell has a known fix. Start with the one that hurts the most.
+s5m2l2	Refactoring is tidying the code without changing what it does. Take tiny steps and run the tests after each one, like moving furniture one piece at a time and checking nothing broke.
+s5m2l3	Old code with no tests is scary to change. First write tests that record what it does today, even the weird bits. Now you'll notice if any change alters its behaviour.
+s5m2l4	When one function does too much, pull a chunk out and give it a name. When one class holds too much, split it into two. Each piece gets one clear job.
+s5m2l5	Not all messy code is worth cleaning. If nobody ever touches it and it works, leave it. Tidy the code you change often, where mess actually slows you down.
+s5m3l1	A big codebase is a giant city you've never visited. Don't read it all. Search for a word you can see on screen, follow the trail, and draw yourself a small map as you go.
+s5m3l2	Famous projects like Python itself are written by people just like you. Pick something you already use, find where it's built, and read that one piece slowly.
+s5m3l3	Contributing to open source follows a set routine: pick an issue, make your own copy, make a branch, change it, test it, and send a pull request asking them to accept it.
+s5m3l4	A commit message is a note to your future self: a short title saying what changed, then why. A pull request description tells reviewers what you did and how to check it.
+s5m3l5	Code review is a friendly second pair of eyes. When reviewing, start with the big things and be kind and specific. When being reviewed, remember they're judging the code, not you.
+s5m4l1	A pure function is a vending machine: the same coins in always give the same snack out, and nothing else changes. Map, filter and reduce change a list, pick from it and squash it into one answer.
+s5m4l2	In Rust, every value has exactly one owner, like a library book with one borrower. Others can borrow it to look, but only one can scribble in it at a time. The compiler checks all this before the program runs.
+s5m4l3	Goroutines are lots of tiny workers in Go. Channels are pipes they pass messages through. A worker pool is a fixed team taking jobs from one shared pipe.
+s5m4l4	Languages handle mistakes differently. Some throw an alarm (exceptions), Go hands back a "here's what went wrong" value, and Rust gives you a box that holds either the answer or the error. Each has trade-offs.
+s5m4l5	Types can stop impossible situations from even being written. Instead of five yes/no flags that could clash, make one type with only the valid choices. Then the mistake can't happen.
+s5m5l1	Debug like a scientist. Make a guess about the cause, predict what you'd see if it's true, run a test, and write down the result. No more random poking around.
+s5m5l2	When something used to work and now doesn't, `git bisect` does a guessing game through your history: "is it broken here? here?", halving the commits each time until it finds the one that broke it.
+s5m5l3	Profiling shows where your program actually spends its time, which is often not where you'd guess. A flame graph draws it as a picture: the wider the bar, the more time spent there.
+s5m5l4	Timing code is surprisingly easy to get wrong: the first run is slower, the computer is busy with other things, results wobble. Run it many times, warm it up first, and compare fairly.
+s5m5l5	Observability means your app tells you how it's doing: logs say what happened, metrics count how often and how fast, and a request ID lets you follow one visitor's journey through everything.
+s6m1l1	Sometimes one computer isn't enough, so you use many working together. But networks aren't perfect: messages get lost, slow down, or arrive late. Pretending they're perfect is the classic mistake.
+s6m1l2	When a friend doesn't reply, you can't tell if they're busy, asleep or their phone died. Computers have the same problem. A timeout is "if no reply in 2 seconds, assume something's wrong", but you never know for sure.
+s6m1l3	Computers' clocks never agree exactly. So instead of trusting the time, you can number events in order: "this happened after that". Lamport and vector clocks are ways of keeping that score.
+s6m1l4	Calling another computer is like posting a letter: did it get lost, or was only the reply lost? If you resend, it might happen twice. Idempotent means doing it twice is the same as doing it once, so resending is safe.
+s6m1l5	MapReduce splits a huge job among many computers. Each one counts its own pile (map), the results are sorted into buckets, then each bucket is added up (reduce). Like counting votes in many rooms at once.
+s6m2l1	Databases store data on disk in clever shapes. A B-tree is a neat, sorted filing cabinet you update in place. An LSM tree jots everything quickly in a notebook first and tidies it into files later.
+s6m2l2	Before changing anything, a database writes in its diary what it's about to do. If the power goes out, it reads the diary when it starts up and finishes or undoes the half-done work.
+s6m2l3	When programs send data to each other they must agree on a format, like agreeing on a language. Schema evolution means you can add new fields later without breaking older programs.
+s6m2l4	Replication keeps copies of data on several computers. One leader can take all the writes, several can, or none can be in charge. Each choice trades speed against keeping the copies in agreement.
+s6m2l5	When data is too big for one computer, you split it up, like sorting post by postcode into different bags. Consistent hashing is a way of choosing bags so adding a new bag moves very little post.
+s6m3l1	Consistency is about what readers are promised to see. The strongest promise is "everyone sees changes in one clear order, straight away". Eventual consistency is "you'll all agree in the end".
+s6m3l2	CAP says that when the network breaks into pieces, a system has to choose: keep answering (possibly with stale data), or stop answering until it can be sure. PACELC adds that even when nothing's broken, you trade speed against agreement.
+s6m3l3	When many people change data at once, strange things can happen, like reading half of someone's change. Isolation levels are rules about which of these surprises the database allows.
+s6m3l4	Two-phase commit is a wedding: the officiant asks everyone "do you agree?" first, and only if all say yes does it announce "it's done". If the officiant faints halfway, everyone is stuck waiting.
+s6m3l5	Raft lets a group of computers agree on one shared list. They vote for a leader, the leader adds entries, and an entry counts once most of the group has a copy. If the leader dies, they vote again.
+s6m4l1	Instead of one waiter per table, an event loop is one waiter who keeps asking "is anyone ready?" and only serves the tables that are. That's how one program can handle thousands of connections.
+s6m4l2	When work arrives faster than you can finish it, the queue grows and grows. Back-pressure means telling the sender "slow down" instead of letting the pile topple over.
+s6m4l3	A cache keeps a copy of popular answers close by, like a fridge next to the sofa. The hard part is knowing when the copy is out of date and needs throwing away.
+s6m4l4	A load balancer is a host at a restaurant spreading guests across waiters so nobody's swamped. It can take turns, pick the least busy waiter, or always send the same guest to the same waiter.
+s6m4l5	If a page needs answers from 100 servers, it has to wait for the slowest one. So even rare slow responses become common slow pages. That's why engineers watch the slowest 1% (the p99), not the average.
+s6m5l1	Before designing a system, ask what it must do and how big it'll get. Quick sums on the back of an envelope, like users times requests per day, tell you if you need one server or a thousand.
+s6m5l2	A URL shortener turns a long link into a short one and sends people to the long link when they visit. Designing it means choosing how to make the short codes, where to store them, and how to answer quickly.
+s6m5l3	A chat app has to deliver messages in the right order, even to people who are offline. A news feed has to gather posts from everyone you follow. Both are mostly about clever storage and delivery.
+s6m5l4	An SLO is a promise, like "99.9% of requests work". The error budget is the 0.1% you're allowed to get wrong. Spend it on shipping new things; when it runs out, focus on reliability.
+s6m5l5	Reliable systems keep spare parts, so one broken piece doesn't stop everything. When something does fail, they keep doing the most important jobs, and afterwards the team writes down what happened without blaming anyone.
+s7m1l1	Choosing a specialty means finding where three circles overlap: what you enjoy, where your skills matter most, and what people will pay for. Score a few options honestly before you pick.
+s7m1l2	Reading a research paper isn't like reading a story. Skim it first to see if it's worth your time, read it properly the second time, and only rebuild it in detail the third time if you really need to.
+s7m1l3	Deliberate practice means working on exactly what you're bad at, with quick feedback telling you how you did. It's like a musician practising the tricky bar again and again, not just playing the whole song.
+s7m1l4	A mentor is someone a few steps ahead who can point the way. Find people through communities, show what you've already tried, and ask one specific question rather than "will you mentor me?".
+s7m1l5	Writing about what you just learned shows you what you don't really understand yet. A short, honest blog post also helps the next person stuck on the same thing.
+s7m2l1	A lexer reads code letter by letter and groups the letters into words, called tokens, like "number 42", "plus sign" or "name x". It's the first step in understanding any language.
+s7m2l2	A parser takes the tokens and works out the sentence structure, like grammar class: which bits belong together, and which operations happen first. The result is a tree.
+s7m2l3	An AST is a tree that shows what the code means. A tree-walking interpreter runs a program by visiting the tree's branches and working out each part's value.
+s7m2l4	Instead of walking the tree every time, a compiler can turn it into a simple list of instructions called bytecode. A small virtual machine then runs those instructions very quickly, using a stack.
+s7m2l5	A closure is a function that remembers the variables around it when it was made, like a backpack it carries along. Garbage collection finds memory nobody can reach any more and cleans it up.
+s7m3l1	A tensor is a grid of numbers, which can be a list, a table or a cube. A gradient tells you which way to nudge each number to make the result better, like a slope telling you which way is downhill.
+s7m3l2	Backpropagation works out how much each number in the calculation was to blame for the final answer, going backwards one step at a time. It's the chain rule from maths, done carefully.
+s7m3l3	Training a model is a loop: make a guess, measure how wrong it was (the loss), work out which way to adjust, nudge the numbers, and repeat thousands of times.
+s7m3l4	A bigram model guesses the next letter by looking only at the one before it. A neural network can look at several letters and learn patterns, so its guesses get much better.
+s7m3l5	Attention lets each word in a sentence look at every other word and decide which ones matter for it, like "it" working out which noun it means. Transformers stack lots of these layers.
+s7m4l1	Threat modelling means thinking like a burglar before they turn up: what are we building, what could go wrong, what will we do about it, and did we do a good job?
+s7m4l2	A buffer overflow is pouring too much water into a glass: it spills onto whatever's next to it. Attackers spill on purpose to change what the program does next. Modern defences make that much harder.
+s7m4l3	Web attacks trick a server into doing something it shouldn't: running typed-in text as code, fetching a secret internal page for the attacker, or forgetting to check who's asking.
+s7m4l4	Encryption is extremely easy to get subtly wrong. Use well-tested tools that both hide and protect data, and look after your keys carefully, instead of inventing your own.
+s7m4l5	CTFs are hacking puzzles you're allowed to solve. Practise with a routine: take notes, try ideas one by one, and write up how you solved it so you remember the trick next time.
+s7m5l1	Don't guess why code is slow, measure it. Tools like perf count exactly what the CPU did, such as how often it had to wait for memory.
+s7m5l2	The CPU's caches are fast but small, so how you lay out data matters a lot. Keeping things you use together side by side in memory can make code many times faster.
+s7m5l3	SIMD lets one instruction work on several numbers at once, like a stamp that prints four letters in one press instead of one. Compilers can sometimes do this for you.
+s7m5l4	A database can answer a query one row at a time, passing each row down a chain like a bucket brigade, or in big batches. Batches are usually much faster on modern CPUs.
+s7m5l5	A buffer pool keeps recently used pages from disk in memory, like books left out on a desk. Locking rules make sure two people editing the same data at once don't make a mess.
+s8m1l1	Some problems matter more than others. Make a list of the important ones in your field, score them, and spend real time on the ones where your effort could make a big difference.
+s8m1l2	A design doc is a plan written before building: what we're trying to do, what we're not doing, which options we considered and why we chose this one. It lets people disagree on paper, which is cheap, instead of in code.
+s8m1l3	You can lead people who don't report to you by being useful, clear and trustworthy. Map who cares about the change, listen first, and bring everyone along with you.
+s8m1l4	When people depend on your code, you owe them a little care: clear version numbers that show when something might break, a changelog, and a kind but firm way of handling requests.
+s8m1l5	Nobody knows exactly how long big projects take. Give a range ("4 to 8 weeks"), say how confident you are, and keep a list of what could go wrong so you can deal with it early.
+s8m2l1	Good teaching depends on who's learning. Beginners need step-by-step examples; experts need hard problems and room to explore. Watch for which one your learner needs.
+s8m2l2	A good talk or post has one main idea. Everything else is there to support it. Tell a story, show real examples, and cut anything that doesn't help the main idea.
+s8m2l3	Learning a neighbouring subject, like maths, hardware or product thinking, can make you much better at your main one. Pick the one that would help your work most.
+s8m2l4	A plateau is when practice stops making you better, usually because you only do what's already easy. Find the hard part and practise exactly that, with honest feedback.
+s8m2l5	A five-year plan isn't a fixed map, it's a compass. Pick a direction, make a few bets, and decide in advance what would make you change course.
