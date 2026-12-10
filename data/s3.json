@@ -114,6 +114,7 @@
       "id": "FR6HwszKKVo",
       "title": "How does GCC compile C code to an executable"
      },
+     "simple": "Your C code goes through a factory line before it runs: first it's tidied up, then translated, then turned into machine code, then glued together with other code. Each station can find a different kind of mistake.",
      "why": "When a C or C++ build fails, knowing which stage produced the error tells you where to look. The same pipeline sits under Rust, Go and every native library Python uses.",
      "terms": [
       {
@@ -265,6 +266,7 @@
       "id": "Yyr2K9ZZ0ZA",
       "title": "Understanding Signed vs Unsigned Integers in C"
      },
+     "simple": "In C, every number lives in a box of a fixed size. If you add too much, it spills over and wraps round, like a car's mileage counter rolling back to zero. Knowing the box sizes keeps you out of trouble.",
      "why": "Fixed-size integers cause real security bugs and wrong answers. Predicting wraparound, promotion and signed/unsigned comparisons is basic C literacy.",
      "terms": [
       {
@@ -397,6 +399,7 @@
       "id": "MIL2BK02X8A",
       "title": "Pointers in C for Absolute Beginners"
      },
+     "simple": "Memory is a long street of houses, each with an address. A pointer is a note with an address written on it. Follow the note and you can read, or change, what's in that house.",
      "why": "Pointers are how C passes data around, builds data structures and talks to hardware. Drawing memory diagrams is the reliable way to reason about them.",
      "terms": [
       {
@@ -533,6 +536,7 @@
       "id": "lQP4X3odvHE",
       "title": "How to manage memory with malloc, calloc, realloc, and free in C"
      },
+     "simple": "A struct is a lunchbox with labelled compartments. The heap is a storage unit you rent when you need more space, and you must give it back with `free` when you're done, or the space is lost.",
      "why": "Strings, structs and heap memory are where most C bugs and security holes live. Knowing their layout and lifetimes prevents overflows, leaks and use-after-free.",
      "terms": [
       {
@@ -677,6 +681,7 @@
       "id": "kXqq50_e2_M",
       "title": "Find Memory Leaks and Buffer Overrun Using Valgrind and AddressSanitizer (ASAN)"
      },
+     "simple": "When a C program crashes, tools like gdb let you freeze it at the crash and look around: where it was, and what each variable held. Other tools watch memory and shout when you touch something you shouldn't.",
      "why": "Crashes and silent memory corruption are inevitable in C. A debugger and sanitizers turn a mysterious segfault into the exact line and variable in minutes.",
      "terms": [
       {
@@ -948,6 +953,7 @@
       "id": "lKTsv6iVxV4",
       "title": "Binary: Plusses & Minuses (Why We Use Two's Complement) - Computerphile"
      },
+     "simple": "Computers count with only two fingers: 0 and 1. That's binary. Hex is a shorter way to write the same thing. Negative numbers use a clever trick called two's complement so that adding still just works.",
      "why": "Memory dumps, network packets, colours and permissions are written in hex and binary. Two's complement explains why integers overflow the way they do.",
      "terms": [
       {
@@ -1098,6 +1104,7 @@
       "id": "4JgtUf5ThqY",
       "title": "Bit Shifting, Bit Masking, and Bit Manipulation"
      },
+     "simple": "Each bit is a light switch. Bitwise operators let you flip, turn on, turn off or check single switches. A mask is a stencil that picks out exactly the switches you care about.",
      "why": "Flags, permissions, network headers and compact data structures all pack information into bits. Reading and writing masks is a daily skill in systems code.",
      "terms": [
       {
@@ -1229,6 +1236,7 @@
       "id": "PZRI1IfStY0",
       "title": "Floating Point Numbers - Computerphile"
      },
+     "simple": "Computers store decimals in binary, and some numbers like 0.1 can't be written exactly, just as 1/3 can't be written exactly as a decimal. So 0.1 + 0.2 comes out as 0.30000000000000004. Compare decimals with a small margin, not with `==`.",
      "why": "Every program that handles money, measurements or graphics uses floats. Knowing why they're inexact prevents broken comparisons and drifting totals.",
      "terms": [
       {
@@ -1372,6 +1380,7 @@
       "id": "hExfiB_UFzA",
       "title": "Binary Addition, Half-Adder, Full-Adder Logic Gate Circuits Clearly Explained"
      },
+     "simple": "Every chip is built from tiny switches. With just one kind of gate, called NAND, you can build all the others, then an adder for maths, then the part of the CPU that calculates. It's Lego all the way down.",
      "why": "Seeing an adder built from NAND gates removes the last bit of magic between your code and the hardware.",
      "terms": [
       {
@@ -1520,6 +1529,7 @@
       "id": "jFDMZpkUWCw",
       "title": "Fetch Decode Execute Cycle in more detail"
      },
+     "simple": "A CPU runs a loop forever: fetch the next instruction, work out what it means, do it. Assembly is what your code looks like at that level: tiny steps like \"move this\", \"add that\", \"jump there\".",
      "why": "Reading compiler output tells you what your code really costs and is the starting point for performance work, debugging optimised builds and security analysis.",
      "terms": [
       {
@@ -1789,6 +1799,7 @@
       "id": "bfcOdn8qrck",
       "title": "Stack vs Heap - Memory Management"
      },
+     "simple": "A running program gets its own map of memory. The stack is a neat pile of notes for the functions running right now, cleared away automatically. The heap is a big storeroom you manage yourself.",
      "why": "Knowing where each variable lives explains stack overflows, dangling pointers and why some allocations are cheap and others aren't.",
      "terms": [
       {
@@ -1947,6 +1958,7 @@
       "id": "tSAcFKW9lM8",
       "title": "L1, L2, L3 Cache: CPU Cache Hierarchy Explained (TLBs, MMU, Page Tables)"
      },
+     "simple": "A cache is a small, fast drawer beside the CPU that keeps things it used recently. Reaching into the drawer is quick; going to main memory is a long walk. Code that uses things that sit near each other stays fast.",
      "why": "Memory access, not arithmetic, usually decides how fast code runs. Locality explains why the same algorithm can be ten times faster with a different loop order.",
      "terms": [
       {
@@ -2082,6 +2094,7 @@
       "id": "4e18yybPo1E",
       "title": "What is Virtual Memory? MMU, Page Tables, and more"
      },
+     "simple": "Each program thinks it has a whole house of memory to itself. Virtual memory is a translator that maps each program's pretend room numbers to real rooms in memory, a page at a time.",
      "why": "Virtual memory explains segfaults, why `malloc` is cheap until you touch the memory, how processes are isolated, and what swapping is.",
      "terms": [
       {
@@ -2225,6 +2238,7 @@
       "id": "MGVQiIWk-4o",
       "title": "Pages, Page Tables, MMU & TLB & Address Translation Explained"
      },
+     "simple": "Translating every address would be slow, so the CPU keeps a tiny cheat sheet of recent translations called the TLB. When the answer is on the sheet, it's fast. When it isn't, it has to look it up the slow way.",
      "why": "Large-memory programs can spend much of their time on address translation. Understanding the TLB explains when huge pages and better locality pay off.",
      "terms": [
       {
@@ -2364,6 +2378,7 @@
       "id": "pQK6V8NoDe0",
       "title": "Coding a Memory Allocator From Scratch"
      },
+     "simple": "`malloc` is a storeroom manager. It keeps a list of free shelves, hands one out when you ask, and takes it back when you free it. Writing a simple one shows you how it all works.",
      "why": "Writing an allocator shows exactly what `malloc` and `free` cost, why fragmentation happens and why memory bugs corrupt the heap so badly.",
      "terms": [
       {
@@ -2642,6 +2657,7 @@
       "id": "eoXM5FXLE7g",
       "title": "fork(), exec(), wait() - How UNIX Really Creates Processes"
      },
+     "simple": "A process is a program that's running. `fork` makes a copy of the running program, `exec` swaps the copy for a different program, and `wait` lets the parent wait until the child finishes. That's how a shell starts commands.",
      "why": "Every shell, server and build tool starts programs this way. `fork`, `exec` and `wait` are the core of how Unix runs anything.",
      "terms": [
       {
@@ -2781,6 +2797,7 @@
       "id": "2beOYY4S0B8",
       "title": "How Operating Systems Actually Work (kernel mode vs. user mode)"
      },
+     "simple": "Your program isn't allowed to touch hardware directly. To read a file or talk to the network, it rings the kernel's doorbell with a system call, and the kernel does the job on its behalf.",
      "why": "Every file, network and process operation goes through system calls. Knowing their cost and error rules explains performance and robustness of real programs.",
      "terms": [
       {
@@ -2936,6 +2953,7 @@
       "id": "EVEP17ux8gA",
       "title": "CPU Scheduling Algorithms: FCFS, SJF, Round Robin, Priority"
      },
+     "simple": "There are many programs and only a few CPUs, so the operating system takes turns, like a teacher deciding who speaks next. Different rules for turn-taking make different programs wait longer or shorter.",
      "why": "Schedulers decide what runs when, which is why your UI stays responsive while a compile runs. The trade-offs carry over to job queues and load balancers.",
      "terms": [
       {
@@ -3075,6 +3093,7 @@
       "id": "bNzMz6rb_3Y",
       "title": "Linux Files: What Happens When a File Is Opened (File Descriptors)"
      },
+     "simple": "When you open a file, the kernel gives you a ticket number called a file descriptor. Behind the scenes, that ticket points through a few tables to the file's real record on disk, called an inode.",
      "why": "File descriptors underlie files, pipes, sockets and terminals. Understanding them explains redirection, why deleting an open file doesn't free space, and how links work.",
      "terms": [
       {
@@ -3214,6 +3233,7 @@
       "id": "TfFLKfU9KJ8",
       "title": "Pipes and Named Pipes in C"
      },
+     "simple": "A pipe is a tube that connects one program's output straight into another's input, which is what `a | b` does. A signal is a tap on the shoulder, like \"please stop\" when you press Ctrl+C.",
      "why": "Pipes are how Unix tools combine, and signals are how processes are stopped, notified and cleaned up. Both appear in every long-running service.",
      "terms": [
       {
@@ -3486,6 +3506,7 @@
       "id": "ldJ8WGZVXZk",
       "title": "Introduction To Threads (pthreads)"
      },
+     "simple": "Threads are several workers sharing one kitchen. They can cook at the same time and share the fridge, which is fast but means they can bump into each other.",
      "why": "Threads let one program use many cores and stay responsive while waiting. They also introduce the hardest bugs you'll meet, so start with what is shared.",
      "terms": [
       {
@@ -3652,6 +3673,7 @@
       "id": "Lu6EghdDO5A",
       "title": "Race Conditions - What is required and a Detailed Example"
      },
+     "simple": "If two workers both read \"5 cookies\", both add one and both write \"6\", one cookie gets lost. That's a race condition: the result depends on who happens to go first.",
      "why": "Race conditions cause bugs that appear once in a million runs and vanish under the debugger. Recognising the patterns is the only reliable defence.",
      "terms": [
       {
@@ -3794,6 +3816,7 @@
       "id": "nxw2y27z0V4",
       "title": "Synchronization: The Producer/Consumer Problem"
      },
+     "simple": "A mutex is a bathroom key: only the person holding it can go in, so shared things are changed one at a time. A condition variable lets a worker nap until someone says \"it's ready now\".",
      "why": "Mutexes and condition variables are the basic tools for safe shared state and for threads that wait on each other, as in every work queue.",
      "terms": [
       {
@@ -3933,6 +3956,7 @@
       "id": "MWuc27pv9wk",
       "title": "Deadlock: The Most Frustrating Problem in Computer Science"
      },
+     "simple": "Deadlock is two people each holding one chopstick and waiting forever for the other one. A simple rule, like \"always pick up the left chopstick first\", stops it from happening.",
      "why": "Deadlocks freeze servers without any error message. Knowing the four conditions tells you exactly which one to break.",
      "terms": [
       {
@@ -4068,6 +4092,7 @@
       "id": "OyNG4qiWnmU",
       "title": "The C++ memory model: an intuition (Arvid Norberg)"
      },
+     "simple": "Atomic operations happen all in one go, so nobody can sneak in halfway through. Memory ordering rules decide which changes other workers are guaranteed to see, and in which order.",
      "why": "Atomics power lock-free counters, reference counts and the internals of every mutex. Memory ordering explains why 'obviously correct' flag code fails on ARM.",
      "terms": [
       {
@@ -4338,6 +4363,7 @@
       "id": "2QGgEk20RXM",
       "title": "TCP/IP Model Explained"
      },
+     "simple": "Sending data across the internet is like posting a letter inside several envelopes. Each layer adds its own envelope: one for the street address (IP), one for which flat in the building (the port), and so on. TCP checks every letter arrives; UDP just sends and hopes.",
      "why": "Every web request, database connection and video call rides on these layers. Knowing what each adds tells you where a problem can be and which protocol fits.",
      "terms": [
       {
@@ -4481,6 +4507,7 @@
       "id": "xMtP5ZB3wSk",
       "title": "TCP - Three-way handshake in detail"
      },
+     "simple": "TCP starts with a handshake: \"hello?\", \"hello, I hear you\", \"great, let's talk\". Then it numbers every packet and resends anything that doesn't get a thank-you note back.",
      "why": "TCP behaviour explains slow page loads, stalled downloads and why connection reuse matters. Counting round trips is how you estimate network latency.",
      "terms": [
       {
@@ -4620,6 +4647,7 @@
       "id": "mpQZVYPuDGU",
       "title": "How a DNS Server (Domain Name System) works"
      },
+     "simple": "DNS is the internet's phone book. It turns a name like example.com into a number computers can use. Your computer asks a series of servers, each pointing it closer to the one that knows the answer.",
      "why": "'It's always DNS' is a running joke because so many outages start there. Tracing a lookup is the first step in debugging any 'can't connect' problem.",
      "terms": [
       {
@@ -4764,6 +4792,7 @@
       "id": "set7R_bHG_k",
       "title": "C Programming: TCP Server"
      },
+     "simple": "A socket is a phone line between two programs. The server sets up a phone and waits for calls, the client dials it, and then they can talk back and forth.",
      "why": "Every networked program, from web servers to databases, is built on sockets. Handling byte order and partial reads correctly is what makes them reliable.",
      "terms": [
       {
@@ -4907,6 +4936,7 @@
       "id": "AlkDbnbv7dk",
       "title": "What happens when you type a URL into your browser? (ByteByteGo)"
      },
+     "simple": "When you type a web address, your computer looks up the number, opens a connection, asks for the page in a language called HTTP, gets it back, and the browser draws it. Lots of small steps, very fast.",
      "why": "'What happens when you type a URL?' ties together everything in this stage: DNS, TCP, TLS, HTTP and rendering. It's also a favourite interview question.",
      "terms": [
       {

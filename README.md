@@ -109,6 +109,7 @@ Not built yet: payments (Stripe Connect with escrow would replace the deal threa
 | `session.js` | Focus sessions: the 50-minute timer, break prompt and session recap |
 | `analytics.js` | Anonymous usage stats and the owner's Insights page |
 | `aibuild.js` | Build anything: Claude designs a Build & Learn project for any idea at the learner's level, verified step by step in the browser judge before it's shown |
+| `explain.js` | Learn it twice: the **Simply put** box that opens every lesson before the engineer's version; the **walkthrough** player that plays a worked example or a step-through diagram like a short video (the code types itself, a subtitle per step, variables as they change, play/pause, scrubber, speed, optional read-aloud, then *Run it for real*); **Words**, the glossary built from every lesson's key terms, with terms in lesson text turned into tap-to-define buttons and a searchable `#/words` page; and the **practice rank** (Seedling, Explorer, Apprentice, Builder, Engineer, Pro at 0/5/25/75/200/500 practice-clock hours) on the Today page and the clock, with how long the next rank takes at your recent pace |
 | `launch.js` | The Today page launch area: hero with the next step and a live editor, drifting syntax tokens, the 60-second puzzle, count-up stats and tilting cards |
 | `py-worker.js`, `sql-worker.js` | Run Python (Pyodide) and SQL (sql.js) off the main thread |
 | `data/s0.json` … `data/s8.json`, `data/research.json` | Core curriculum content and the learning-science summary |
@@ -126,7 +127,7 @@ python3 tools/build_bootcamp.py && python3 tools/build_projects.py
 node tools/check_bootcamp.mjs                                         # Python/JS steps of courses and projects
 python3 -m http.server 8765 & NODE_PATH=$(npm root -g) node tools/check_in_browser.cjs   # HTML, web-app and SQL steps, in Chromium
 python3 tools/build_paths.py                                         # validates ids, icons, links and core-module references
-python3 tools/merge_lessons.py                                       # merges lesson videos and why/terms/mistakes/takeaways into data/sN.json
+python3 tools/merge_lessons.py                                       # merges lesson videos, Simply put and why/terms/mistakes/takeaways into data/sN.json
 python3 tools/merge_extras.py                                        # merges project and pattern videos, project and problem mistakes and takeaways
 python3 tools/validate.py data/s*.json                               # core curriculum schema
 ```
@@ -147,7 +148,7 @@ python3 tools/validate.py data/s*.json                               # core curr
 
 **Bootcamp and project steps.** Each step is `{id, title, body, task, solution, tests}` plus optional `example`, `starter`, `hint`, `ref` and `concept`. On the page, the **Concept** panel comes first and the task follows. The panel shows `concept` if the step has one (a list of paragraphs or a single string, with the same inline Markdown as `body`), otherwise `body`, then the `example`. Every step builder takes it, for example `py("p9", "True or False", body, task, code, tests, concept=["A comparison asks a yes-or-no question…"])`; in projects pass `concept=[...]` to `step()`.
 
-Core curriculum content follows `tools/SCHEMA.md`. Each lesson's videos are listed in `tools/lesson_videos.tsv` and its why/terms/mistakes/takeaways live in `tools/lesson_extra/sN.py`; edit those, then run `merge_lessons.py`. Projects and problems work the same way: `tools/project_videos.tsv`, `tools/project_extra.py`, `tools/problem_videos.tsv` (one video per pattern) and `tools/problem_extra.py`, merged by `merge_extras.py`; `build_projects.py` and `build_problems.py` apply them too, so a rebuild keeps them. Videos load only when played, from youtube-nocookie.com.
+Core curriculum content follows `tools/SCHEMA.md`. Each lesson's videos are listed in `tools/lesson_videos.tsv`, its like-you're-five **Simply put** explanation in `tools/lesson_simple.tsv` (one line per lesson; `validate.py` requires one for every lesson), and its why/terms/mistakes/takeaways live in `tools/lesson_extra/sN.py`; edit those, then run `merge_lessons.py`. Projects and problems work the same way: `tools/project_videos.tsv`, `tools/project_extra.py`, `tools/problem_videos.tsv` (one video per pattern) and `tools/problem_extra.py`, merged by `merge_extras.py`; `build_projects.py` and `build_problems.py` apply them too, so a rebuild keeps them. Videos load only when played, from youtube-nocookie.com.
 
 ## Third-party code
 

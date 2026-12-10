@@ -107,6 +107,7 @@
       "id": "YYXdXT2l-Gg",
       "title": "Python Tutorial for Beginners 1: Install and Setup for Mac and Windows (Corey Schafer)"
      },
+     "simple": "Your first program is like teaching a parrot to talk. `print()` tells the computer to say whatever is inside the brackets. Words have to sit inside quotes, so if you forget one, the computer gets confused and complains.",
      "why": "Running a file and reading its output is the loop every program you ever write goes through. Getting comfortable with it on day one makes everything else faster.",
      "terms": [
       {
@@ -253,6 +254,7 @@
       "id": "KrAldCnF2oM",
       "title": "Python Tutorial: Basic Data Types - Integer, Float, String, Boolean, NoneType"
      },
+     "simple": "Everything in Python is a certain kind of thing. Whole numbers, numbers with a dot, words and yes/no answers are all different kinds, called types. `\"5\"` in quotes is a word that only looks like a number, so you have to turn it into a real number before you can do maths with it.",
      "why": "Most beginner crashes are type mix-ups. Knowing the type of every value tells you which operations are allowed before you run the code.",
      "terms": [
       {
@@ -412,6 +414,7 @@
       "id": "8T14Q1LDDwk",
       "title": "Input & Type Conversion - Python for Beginners"
      },
+     "simple": "A variable is a box with a name label on it. You put a value in the box and use the name to get it back later. `input()` asks the person at the keyboard a question and puts their answer in a box for you.",
      "why": "Variables let a program remember and update things, and `input()` lets it react to a person. Together they turn a script into a tool.",
      "terms": [
       {
@@ -562,6 +565,7 @@
       "id": "khKv-8q7YmY",
       "title": "Python Tutorial for Beginners 3: Integers and Floats - Working with Numeric Data (Corey Schafer)"
      },
+     "simple": "Python is a calculator that follows the same order as maths class: brackets first, then times and divide, then plus and minus. `/` gives an exact answer, `//` gives only the whole part, and `%` gives what's left over, like sharing sweets and counting the spares.",
      "why": "Arithmetic shows up everywhere: prices, times, sizes, indexes. Choosing the right division operator and respecting precedence avoids silent wrong answers.",
      "terms": [
       {
@@ -705,6 +709,7 @@
       "id": "k9TUPpGqYTo",
       "title": "Python Tutorial for Beginners 2: Strings - Working with Textual Data (Corey Schafer)"
      },
+     "simple": "A string is a row of letters, like beads on a necklace. Each bead has a number, starting at 0, and you can count from the end with -1. An f-string is a sentence with blanks that Python fills in with your variables.",
      "why": "Almost every program cleans, slices or formats text. Indexing, string methods and f-strings are the tools you'll reach for daily.",
      "terms": [
       {
@@ -959,6 +964,7 @@
       "id": "DZwmZ8Usvnk",
       "title": "Python Tutorial for Beginners 6: Conditionals and Booleans - If, Else, and Elif Statements (Corey Schafer)"
      },
+     "simple": "A comparison is a question with a yes or no answer, like \"is 5 bigger than 3?\". You can join questions: \"and\" needs both to be yes, \"or\" needs at least one, and \"not\" flips the answer.",
      "why": "Every decision a program makes comes down to a boolean. Writing conditions that say exactly what you mean prevents the subtle bugs that only show up on edge cases.",
      "terms": [
       {
@@ -1113,6 +1119,7 @@
       "id": "yZ5LdU7EsqM",
       "title": "Conditional Statements in Python (if/else/elif)"
      },
+     "simple": "`if` is a fork in the road. The program checks each sign in order and takes the first road whose answer is yes. `else` is the road it takes when none of the signs said yes.",
      "why": "Branching is how programs respond differently to different inputs. Getting the order and structure of a chain right is the difference between correct and almost-correct logic.",
      "terms": [
       {
@@ -1314,6 +1321,7 @@
       "id": "_Izc-544tS4",
       "title": "While Loop, Break - Python for Beginners"
      },
+     "simple": "A while loop says \"keep going while this is true\", like \"keep stirring while the soup is lumpy\". Something inside the loop has to change, or it never stops. `break` is the emergency exit.",
      "why": "Some tasks repeat an unknown number of times: retrying input, searching, simulating. A `while` loop with a correct update handles them without freezing your program.",
      "terms": [
       {
@@ -1525,6 +1533,7 @@
       "id": "6iF8Xb7Z3wQ",
       "title": "Python Tutorial for Beginners 7: Loops and Iterations - For/While Loops (Corey Schafer)"
      },
+     "simple": "A for loop does the same thing once for each item, like handing a sweet to every child in a line. `range(5)` makes the line 0, 1, 2, 3, 4. It stops just before the number you give it.",
      "why": "Walking through a sequence is the most common loop there is. `for` and `range()` do it without counters to manage, which removes a whole category of bugs.",
      "terms": [
       {
@@ -1729,6 +1738,7 @@
       "id": "9Z_vxBDDyos",
       "title": "Beginner Python Tutorial: Nested Loops"
      },
+     "simple": "Most loops do one of a few jobs: add things up, count things, find the biggest, or look for one thing. A loop inside a loop is like a clock: the minute hand goes all the way round for every single tick of the hour hand.",
      "why": "Most loops are one of four patterns. Recognising them means you only decide the start value, the update and the report, instead of inventing each loop from scratch.",
      "terms": [
       {
@@ -2000,6 +2010,7 @@
       "id": "9Os0o3wzS_I",
       "title": "Python Tutorial for Beginners 8: Functions (Corey Schafer)"
      },
+     "simple": "A function is a recipe card with a name. You write the recipe once with `def`, then use it whenever you want by calling its name. You can hand it different ingredients each time.",
      "why": "Functions are how you stop repeating yourself and start naming ideas. Every larger program is built out of them.",
      "terms": [
       {
@@ -2160,6 +2171,7 @@
       "id": "al3ChgHDmVE",
       "title": "Print vs Return - Python (What's the Difference?)"
      },
+     "simple": "Ingredients go into a function (parameters), and the finished dish comes out (the return value). `print` just shows something on the screen. `return` hands the answer back so the rest of your program can use it.",
      "why": "Functions that return values can be combined, stored and tested. Confusing `print` with `return` is the most common reason a beginner's function 'works' but can't be used.",
      "terms": [
       {
@@ -2329,6 +2341,7 @@
       "id": "4_ZpPjfdQpI",
       "title": "Variable Scope: the LEGB rule, global and nonlocal"
      },
+     "simple": "Names made inside a function live only inside that function, like toys that stay in one room. Outside the room, nobody can see them. That stops one part of your program from messing up another.",
      "why": "Knowing where a name lives explains a whole family of confusing bugs and pushes you toward functions that are easy to test.",
      "terms": [
       {
@@ -2473,6 +2486,7 @@
       "id": "YSozY8AmTSY",
       "title": "Mastering Programming Part 1: Decomposing Simple Tasks"
      },
+     "simple": "Big problems are scary, so cut them into small pieces you can name. \"Make breakfast\" becomes \"boil water\", \"toast bread\" and \"pour juice\". Each small piece becomes its own small function.",
      "why": "Real programs are too big to write in one go. Decomposition lets you solve one small, clear problem at a time and still end up with the whole.",
      "terms": [
       {
@@ -2609,6 +2623,7 @@
       "id": "jjUgWvNxHys",
       "title": "Starting With Python's assert Statement"
      },
+     "simple": "A docstring is a label on your function saying what it does. `assert` is a quick check: \"I promise this is true\". If the promise breaks, Python shouts, so you find the bug straight away.",
      "why": "Tests catch bugs minutes after you write them instead of weeks later, and docstrings tell callers how to use a function without reading it.",
      "terms": [
       {
@@ -2939,6 +2954,7 @@
       "id": "W8KRzm-HUcc",
       "title": "Python Tutorial for Beginners 4: Lists, Tuples, and Sets (Corey Schafer)"
      },
+     "simple": "A list is a numbered row of lockers holding values. You can look in any locker by its number (starting at 0), swap what's inside, or add a new locker at the end with `append()`.",
      "why": "Real programs handle many values at once: scores, names, rows, events. Lists are the first and most-used way to keep them in order.",
      "terms": [
       {
@@ -3090,6 +3106,7 @@
       "id": "ajrtAuDg3yw",
       "title": "Python Tutorial: Slicing Lists and Strings (Corey Schafer)"
      },
+     "simple": "Slicing cuts out a piece of a list, like taking slices 2 to 5 of a loaf. You can also put items in, take them out, and sort the whole row. Strings can be sliced the same way.",
      "why": "Slicing, sorting and splitting are how you reshape data, from taking the top five results to turning a line of text into fields.",
      "terms": [
       {
@@ -3278,6 +3295,7 @@
       "id": "daefaLgNkw0",
       "title": "Python Tutorial for Beginners 5: Dictionaries - Working with Key-Value Pairs (Corey Schafer)"
      },
+     "simple": "A dictionary is like a real dictionary: you look up a word (the key) to find its meaning (the value). It's much quicker than checking every page. `get()` lets you ask nicely without crashing if the word isn't there.",
      "why": "Looking things up by name instead of position is everywhere: settings, word counts, user records, JSON from APIs. Dictionaries make those lookups fast and readable.",
      "terms": [
       {
@@ -3435,6 +3453,7 @@
       "id": "W8KRzm-HUcc",
       "title": "Python Tutorial for Beginners 4: Lists, Tuples, and Sets (Corey Schafer)"
      },
+     "simple": "A set is a bag that never holds two of the same thing, so it's great for removing repeats. A tuple is a list that's glued shut, so it can't change. Choose the container that fits the job.",
      "why": "Picking the right collection makes code simpler and faster. A set check on a million items is instant where a list check crawls.",
      "terms": [
       {
@@ -3594,6 +3613,7 @@
       "id": "3dt4OGnU5sM",
       "title": "Python Tutorial: Comprehensions - How they work and why you should be using them (Corey Schafer)"
      },
+     "simple": "Two names can point at the very same list, like two people holding the strings of one balloon. If one pops it, the other's balloon is popped too. To get your own balloon, make a copy. Comprehensions are a short way to build a new list from an old one.",
      "why": "Aliasing bugs, where changing one list mysteriously changes another, are among the most confusing in Python. Understanding references makes them predictable.",
      "terms": [
       {
@@ -3848,6 +3868,7 @@
       "id": "Uh2ebFW8OYM",
       "title": "Python Tutorial: File Objects - Reading and Writing to Files (Corey Schafer)"
      },
+     "simple": "Your program forgets everything when it stops, so it can write notes into files and read them back next time. `with open()` opens the notebook and closes it for you when you're done, even if something goes wrong.",
      "why": "Programs forget everything when they stop unless they save it. Files are the simplest way to make data last between runs.",
      "terms": [
       {
@@ -3980,6 +4001,7 @@
       "id": "9N6a-VLBa2I",
       "title": "Python Tutorial: Working with JSON Data using the json Module (Corey Schafer)"
      },
+     "simple": "JSON and CSV are two common ways to write data down so other programs can read it. CSV looks like a spreadsheet, with one row per line. JSON looks like Python's lists and dictionaries written out as text.",
      "why": "Structured data moves between programs as JSON and between people as spreadsheets. Reading and writing both correctly is a daily job.",
      "terms": [
       {
@@ -4148,6 +4170,7 @@
       "id": "NIWwJbo-9_8",
       "title": "Python Tutorial: Using Try/Except Blocks for Error Handling (Corey Schafer)"
      },
+     "simple": "Sometimes things go wrong, like a file that isn't there. `try` says \"have a go at this\", and `except` says \"if this goes wrong, do that instead\", so the program doesn't crash.",
      "why": "Real input is messy and files go missing. Handling the errors you expect, and only those, keeps a program running without hiding real bugs.",
      "terms": [
       {
@@ -4288,6 +4311,7 @@
       "id": "Qmj5UQRkL4s",
       "title": "Traceback (most recent call last): Python's tracebacks explained"
      },
+     "simple": "When Python crashes it leaves a note called a traceback. Read it from the bottom up: the last line says what went wrong, and the lines above say where. Then make a guess, test it, and repeat until you've found the bug.",
      "why": "You'll spend more time debugging than writing new code. A repeatable process and the ability to read tracebacks turn hours of frustration into minutes.",
      "terms": [
       {
@@ -4423,6 +4447,7 @@
       "id": "CqvZ3vGoGs0",
       "title": "Python Tutorial for Beginners 9: Import Modules and Exploring The Standard Library (Corey Schafer)"
      },
+     "simple": "A module is a toolbox of code someone already wrote, and `import` opens it. pip downloads new toolboxes from the internet. A virtual environment gives each project its own shelf, so their toolboxes don't get mixed up.",
      "why": "No one writes everything from scratch. Importing modules and installing packages cleanly is how you build on other people's work without breaking your machine.",
      "terms": [
       {
@@ -4729,6 +4754,7 @@
       "id": "ZDa-Z5JzLYM",
       "title": "Python OOP Tutorial 1: Classes and Instances (Corey Schafer)"
      },
+     "simple": "A class is a cookie cutter, and each object is a cookie made with it. Every cookie has its own sprinkles (its data) but the same shape. Methods are things a cookie knows how to do.",
      "why": "Classes bundle data with the code that works on it. Most libraries you'll use are built from them, so reading and writing classes is essential.",
      "terms": [
       {
@@ -4865,6 +4891,7 @@
       "id": "JeznW_7DlB0",
       "title": "Python Object Oriented Programming (OOP) - For Beginners"
      },
+     "simple": "Not everything needs a class. If you just have some data and a few jobs to do on it, plain lists, dictionaries and functions are often simpler. Use a class when data and the actions on it truly belong together.",
      "why": "Using a class where a dict would do adds ceremony; skipping one where rules must hold invites bugs. Knowing which to pick is a design skill.",
      "terms": [
       {
@@ -5063,6 +5090,7 @@
       "id": "CfvjW3O-P4E",
       "title": "Recursion, Visually (It's Just a Stack)"
      },
+     "simple": "Recursion is a function that calls a smaller copy of itself, like Russian dolls, one inside another. It needs a smallest doll (the base case) where it stops. The computer keeps a stack of the calls that are still waiting for an answer.",
      "why": "Recursion is the natural way to handle nested data like folders, trees and JSON, and the call stack it relies on explains how every function call works.",
      "terms": [
       {
@@ -5199,6 +5227,7 @@
       "id": "kF656IEsnwQ",
       "title": "Why Recursion Blows Up: Call Stacks, Stack Overflow, and Memoization"
      },
+     "simple": "Anything you can do with Russian dolls (recursion) you can also do by walking in a loop. Loops are usually lighter for the computer. Recursion is often easier to read when the problem is shaped like a tree.",
      "why": "Choosing between a loop and recursion affects clarity and speed. Spotting exponential recursion early saves you from programs that never finish.",
      "terms": [
       {
@@ -5344,6 +5373,7 @@
       "id": "AGWyx96lP8U",
       "title": "How I Plan My Coding Projects - 9 Steps"
      },
+     "simple": "Before building a big project, draw the plan, like an architect drawing a house before building it. Decide what it does, what data it keeps, which files it has and what you'll build first.",
      "why": "Bigger programs fail from losing track of the whole, not from hard lines. A one-page plan keeps 300 lines manageable and shows you what to build first.",
      "terms": [
       {

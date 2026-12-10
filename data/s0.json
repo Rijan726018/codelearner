@@ -96,6 +96,7 @@
       "id": "ZWM-I2rRfP8",
       "title": "Interpreter vs Compiler: What's the Difference?"
      },
+     "simple": "A program is a recipe written for a very literal cook. The computer can't read Python itself, so a helper program called the interpreter reads your recipe and does each step from the top down. If the recipe has a spelling mistake, the cook refuses to start. If a step is impossible, the cook stops right there.",
      "why": "Every hour you spend coding is a loop of predict, run and compare. Knowing what the interpreter does and how to read an error turns that loop from guessing into reasoning.",
      "terms": [
       {
@@ -253,6 +254,7 @@
       "id": "DEq3YNvDlgI",
       "title": "Navigation and Folder Creation in Terminal (cd, ls, mkdir)"
      },
+     "simple": "The terminal is a way to talk to your computer by typing instead of clicking. Your files live in folders inside folders, like boxes inside boxes. Commands like `cd` walk you into a box, `ls` shows what's inside, and `mkdir` makes a new box.",
      "why": "The terminal is how you run code, use Git and talk to servers. Moving around it without thinking frees your attention for the actual problem.",
      "terms": [
       {
@@ -407,6 +409,7 @@
       "id": "06I63_p-2A4",
       "title": "Visual Studio Code (Mac) - Setting up a Python Development Environment and Complete Overview"
      },
+     "simple": "VS Code is a notebook made for writing code. You open a folder, write your instructions in a file, save it, and press run. The bottom of the screen shows what your program said back.",
      "why": "An editor plus a terminal is the workspace you will use every day for years. Getting the save-run loop right now prevents a whole class of confusing 'my change did nothing' moments.",
      "terms": [
       {
@@ -532,6 +535,7 @@
       "id": "OXZ77HvL_Yg",
       "title": "Markdown crash course in 15 mins"
      },
+     "simple": "Some files are just plain letters, like a note on paper. Others, like Word documents, hide lots of extra formatting inside. Code must be plain text, and the end of a file's name (like `.py`) tells the computer what kind of file it is.",
      "why": "Code, configuration and documentation are all plain text. Knowing how files, extensions and hidden files work saves you from mysterious invalid-character errors and lost settings.",
      "terms": [
       {
@@ -661,6 +665,7 @@
       "id": "Kg1Yvry_Ydk",
       "title": "Python Tutorial: VENV (Mac & Linux) - How to Use Virtual Environments with the Built-In venv Module"
      },
+     "simple": "Installing a tool is like getting a new app, but by typing. Homebrew is a helper that fetches tools for your Mac, and pip fetches add-ons for Python. Sometimes there are two copies of Python, so you ask the computer which one it will use.",
      "why": "Every real project depends on tools and libraries. Installing them cleanly, per project, is the difference between 'works on my machine' and a setup you can trust.",
      "terms": [
       {
@@ -931,6 +936,7 @@
       "id": "qmytIzqzK4U",
       "title": "The 3 Areas of Git You MUST Understand (Working Directory, Staging Area, Repository)"
      },
+     "simple": "Git is a time machine for your project folder. You pick which changes to keep (that's the staging area), then take a snapshot (a commit). Later you can look at, or go back to, any snapshot you took.",
      "why": "Git is how every software team keeps history and collaborates. Most Git confusion comes from not knowing which of the three areas a file version is in.",
      "terms": [
       {
@@ -1083,6 +1089,7 @@
       "id": "7PQzEklsyNA",
       "title": "Git Log Explained: A Beginner's Guide to Viewing Commit History"
      },
+     "simple": "A commit is a photo of your project with a short note saying what changed. `git log` is the photo album. `git diff` circles exactly what's different between two photos.",
      "why": "A clean history lets you answer 'what changed and why' in seconds, find when a bug appeared, and undo one mistake without losing a day's work.",
      "terms": [
       {
@@ -1222,6 +1229,7 @@
       "id": "RGOj5yH7evk",
       "title": "Git and GitHub for Beginners - Crash Course (freeCodeCamp)"
      },
+     "simple": "GitHub is a website that keeps a copy of your Git time machine safe online. Pushing sends your newest snapshots up there. Now your work survives even if your laptop doesn't, and other people can see it.",
      "why": "Pushing to GitHub backs up your work, shows it to others and is the starting point for every pull request you will ever open.",
      "terms": [
       {
@@ -1361,6 +1369,7 @@
       "id": "onZk7LRr7Fg",
       "title": "8 evidence-based study tips"
      },
+     "simple": "Your brain remembers things better when it has to work a little to pull them back out. So test yourself instead of re-reading, spread practice over several days, and struggle for a while before asking for help. That bit of effort is what makes it stick.",
      "why": "How you study matters as much as how long. These habits roughly double what you remember from the same hours, which compounds over thousands of them.",
      "terms": [
       {
@@ -1500,6 +1509,7 @@
       "id": "5Hym4A18rqI",
       "title": "Why You Should Keep a Daily Coding Journal"
      },
+     "simple": "A learning log is a diary of what you practised and what confused you. Writing a little every day, and looking back once a week, shows you what's working. It turns \"I think I'm learning\" into \"here's the proof\".",
      "why": "Habits beat motivation. A fixed session shape and a daily log turn learning into a routine you can sustain for years and measure honestly.",
      "terms": [
       {

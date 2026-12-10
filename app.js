@@ -205,7 +205,7 @@ function viewToday(el){
   ${typeof Launch!=="undefined"?Launch.hero(g):""}
   <div class="tgrid">
     <section class="panel tpuzzle" id="tpuzzle"><div class="loading" style="padding:4px 0">Finding you a puzzle…</div></section>
-    <div class="tside">${typeof focusCard==="function"?focusCard():""}${typeof clockCard==="function"?clockCard():""}</div>
+    <div class="tside">${typeof focusCard==="function"?focusCard():""}${typeof clockCard==="function"?clockCard():""}${typeof rankCard==="function"?rankCard():""}</div>
   </div>
   ${cont.length?`<section style="display:grid;gap:12px"><h2 class="h2">Pick up where you left off</h2><div class="cont">${cont.map(c=>`<button type="button" class="ccard glow" ${c.a}><span class="row" style="gap:8px;color:var(--accent)">${icon(c.i)}<span class="eyebrow" style="color:inherit">${esc(c.k)}</span></span><b>${esc(c.t)}</b><span>${esc(c.s)}</span></button>`).join("")}</div></section>`:""}
   ${typeof Rewards!=="undefined"?Rewards.todayCard():""}
@@ -278,7 +278,7 @@ function viewMap(el){
   }
   el.innerHTML = `<div class="ladder" role="tablist" aria-label="Stages">${ladder}</div>
     <section class="stagehead"><span class="eyebrow">Stage ${mapStage} of 8</span><h1 class="h1">${esc(meta.name)}</h1><p class="lede">${esc(meta.goal)} Each numbered tile is one day's lesson. Finish a module's lessons, then pass its exam at ${PASS*100}% to unlock the next. If you already know a module, use <b>Test out</b>.</p>
-    <div class="facts"><span class="pill acc">${esc(meta.span)}</span><span class="pill acc">${esc(meta.hours)} cumulative</span>${st?`<span class="pill">${st.modules.length} modules · ${st.modules.reduce((a,m)=>a+m.lessons.length,0)} lessons</span>`:""}</div></section>
+    <div class="facts"><span class="pill acc">${esc(meta.span)}</span><span class="pill acc">${esc(meta.hours)} cumulative</span>${st?`<span class="pill">${st.modules.length} modules · ${st.modules.reduce((a,m)=>a+m.lessons.length,0)} lessons</span>`:""}<button type="button" class="btn ghost sm" data-act="words">${icon("book","sm")}Words: the glossary</button></div></section>
     ${body}`;
 }
 
@@ -296,11 +296,12 @@ function viewLesson(el){
   const warm = P.lessons[l.id] ? null : (l.questions.find(q=>q.type==="mcq"&&q.level<=2) || l.questions[0]);
   const secs=[]; const sec=(id,title,html)=>secs.push({id,title,html});
   const note=(k,ph,max=600)=>`<textarea class="explain sm" data-note="${esc(k)}" maxlength="${max}" placeholder="${esc(ph)}">${esc(P.notes[k]||"")}</textarea>`;
-  sec("learn","Learn",`<div class="prose">${(l.concept||[]).map(p=>`<p>${md(p)}</p>`).join("")}</div>
-    ${(l.terms||[]).length?`<div class="terms"><span class="eyebrow">Key terms</span><dl>${l.terms.map(t=>`<div><dt>${md(t.t)}</dt><dd>${md(t.d)}</dd></div>`).join("")}</dl></div>`:""}`);
+  if(l.simple && typeof simpleBlock==="function") sec("simple","Simply put",simpleBlock(l));
+  sec("learn",l.simple?"The engineer's version":"Learn",`<div class="prose">${(l.concept||[]).map(p=>`<p>${md(p)}</p>`).join("")}</div>
+    ${(l.terms||[]).length?`<div class="terms"><div class="row" style="justify-content:space-between"><span class="eyebrow">Key terms</span><button type="button" class="btn ghost sm" data-act="words">All words</button></div><dl>${l.terms.map(t=>`<div><dt>${md(t.t)}</dt><dd>${md(t.d)}</dd></div>`).join("")}</dl></div>`:""}`);
   sec("watch","Watch",`${videoBlock(l)}${l.video?`<div class="recall"><span class="eyebrow">After watching · from memory</span><p>Without rewinding, write the one idea from the video you most want to keep, or one thing it showed that the reading didn't.</p>${note(l.id+":v","The video's key idea, in my words…")}</div>`:""}`);
-  if(l.visual) sec("see","See it",visual(l.visual));
-  if(l.example) sec("example","Worked example",`${exLang?`<div class="predict"><span class="eyebrow">Predict first</span><p>Read the code and write what you expect it to print <b>before</b> you press Run. Then run it, compare, and change one thing to test your idea.</p>${note(l.id+":p","I expect it to print…",400)}</div><div id="ex-ed"></div>`:codeBlock(l.example.code)+(l.example.lang&&!["text","markdown","diff"].includes(l.example.lang)?`<p class="muted" style="margin:0;font-size:.85rem">${esc(String(l.example.lang).toUpperCase())} doesn't run in the browser. Predict what it does, then copy it into a file and run it in your terminal.</p>`:"")}<div class="prose"><p>${md(l.example.explain||"")}</p></div>`);
+  if(l.visual) sec("see","See it",(l.visual.type==="trace"?`<div data-wt-trace></div>`:"")+visual(l.visual));
+  if(l.example) sec("example","Worked example",`<div data-wt></div>${exLang?`<div class="predict"><span class="eyebrow">Predict first</span><p>Read the code and write what you expect it to print <b>before</b> you press Run. Then run it, compare, and change one thing to test your idea.</p>${note(l.id+":p","I expect it to print…",400)}</div><div id="ex-ed"></div>`:codeBlock(l.example.code)+(l.example.lang&&!["text","markdown","diff"].includes(l.example.lang)?`<p class="muted" style="margin:0;font-size:.85rem">${esc(String(l.example.lang).toUpperCase())} doesn't run in the browser. Predict what it does, then copy it into a file and run it in your terminal.</p>`:"")}<div class="prose"><p>${md(l.example.explain||"")}</p></div>`);
   if((l.mistakes||[]).length) sec("mistakes","Common mistakes",`<p class="muted" style="margin:0;font-size:.9rem">Beginners often believe these. Read the wrong idea, then why it's wrong.</p><div class="mist">${l.mistakes.map(x=>`<div class="mi"><div class="w"><span class="eyebrow">Myth</span><p>${md(x.wrong)}</p></div><div class="r"><span class="eyebrow">Actually</span><p>${md(x.right)}</p></div></div>`).join("")}</div>`);
   sec("try","Try it yourself",`<div class="tryit"><span class="eyebrow">${tryLang?"Write it below · no peeking":"In your editor · no peeking"}</span><div>${md(l.tryit)}</div></div>${tryLang?`<div id="try-ed"></div><p class="muted" style="margin:0;font-size:.85rem">Your code saves automatically. Stuck for 20 minutes? Ask the hint tutor; it can see this code.</p>`:""}`);
   sec("explain","Explain it back",`<p class="muted" style="margin:0;font-size:.9rem">Write two or three sentences as if teaching a friend. Gaps in your explanation are gaps in your understanding.</p>
@@ -328,6 +329,8 @@ function viewLesson(el){
       <section class="tutor" id="tutor" hidden><span class="eyebrow">Hint tutor</span><p class="muted" style="margin:0;font-size:.84rem">Stuck? Describe what you tried. You get a hint or a question back, never the full answer.</p><textarea id="tq" class="explain" style="min-height:70px" maxlength="1200" placeholder="I tried… and got…"></textarea><button class="btn" id="tbtn">Get a hint</button><div id="tout" class="tout"></div></section></aside>
   </div>`;
   bindVisuals(el); bindVideos(el);
+  if(typeof Walkthrough!=="undefined"){ if(l.example) Walkthrough.mount(el.querySelector("[data-wt]"), l); if(l.visual?.type==="trace") Walkthrough.mount(el.querySelector("[data-wt-trace]"), l, "trace"); }
+  if(typeof Words!=="undefined") Words.link(el.querySelector(".lesson article"), l.id);
   el.querySelector(".onpage").addEventListener("click",e=>{ const b=e.target.closest("[data-jump]"); if(b) document.getElementById("sec-"+b.dataset.jump)?.scrollIntoView({behavior:"smooth", block:"start"}); });
   if(exLang) mountEditor($("#ex-ed"), {lang:exLang, code:l.example.code, label:"Worked example"});
   lessonScratch = tryLang ? mountEditor($("#try-ed"), {lang:tryLang, code:STARTER[tryLang](l), draftKey:l.id, label:"Your scratchpad"}) : null;

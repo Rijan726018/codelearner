@@ -111,6 +111,7 @@
       "id": "bmSAYlu0NcY",
       "title": "A Philosophy of Software Design (John Ousterhout)"
      },
+     "simple": "Complex code is code where a small change means touching lots of places, where you need to remember too much at once, or where it's unclear what to change. Good design makes all three smaller.",
      "why": "Complexity, not features, is what slows teams down over time. Naming its symptoms lets you spot it early and argue for fixing it in concrete terms.",
      "terms": [
       {
@@ -247,6 +248,7 @@
       "id": "bmSAYlu0NcY",
       "title": "A Philosophy of Software Design (John Ousterhout)"
      },
+     "simple": "A deep module is like a car: a simple steering wheel hides a huge, clever engine. A shallow module makes you learn lots of buttons for very little help. Aim for simple outsides and powerful insides.",
      "why": "Deep modules give a lot of power through a small interface, so most of the system can ignore their details. It's the single most useful test of a design.",
      "terms": [
       {
@@ -384,6 +386,7 @@
       "id": "tMg97MoIwgk",
       "title": "SE Radio 520: John Ousterhout on A Philosophy of Software Design"
      },
+     "simple": "Each part of a program should keep its own secrets. If two parts both need to know how something works inside, changing it means changing both. That's a leak.",
      "why": "When a design decision lives in one module, you can change it in one place. Leakage is why small changes turn into multi-file hunts.",
      "terms": [
       {
@@ -534,6 +537,7 @@
       "id": "-J3wNP6u5YU",
       "title": "Naming Things in Code (CodeAesthetic)"
      },
+     "simple": "Good names are like good labels on jars: you know what's inside without opening it. Say exactly what a thing is, use the same word for the same idea, and include units, like `timeout_seconds`.",
      "why": "Names are read every time code is read. Precise, consistent names prevent misuse, and a hard-to-name thing is often a design problem in disguise.",
      "terms": [
       {
@@ -660,6 +664,7 @@
       "id": "Bf7vDBBOBUA",
       "title": "Don't Write Comments (CodeAesthetic)"
      },
+     "simple": "Code already says what it does. Good comments say why: why this odd choice, what you must know before using it. A comment that just repeats the code is noise.",
      "why": "Code shows what happens but not why. Good comments preserve the reasons, constraints and rejected alternatives that would otherwise leave with the author.",
      "terms": [
       {
@@ -934,6 +939,7 @@
       "id": "QlR5ebEJ7F8",
       "title": "Refactoring Chapter 3: Bad Smells in Code"
      },
+     "simple": "Code smells are hints that something's off, like a function that's far too long or code copied in three places. Each smell has a known fix. Start with the one that hurts the most.",
      "why": "Smells point at the parts of a codebase that will cost you most. Combining them with change frequency tells you where refactoring actually pays.",
      "terms": [
       {
@@ -1077,6 +1083,7 @@
       "id": "immGpH8Sgow",
       "title": "Raise Code Quality by Following Martin Fowler's Safe Refactoring Steps"
      },
+     "simple": "Refactoring is tidying the code without changing what it does. Take tiny steps and run the tests after each one, like moving furniture one piece at a time and checking nothing broke.",
      "why": "Small, tested refactoring steps let you improve code continuously without breaking it. Mixing refactors with feature changes is how regressions slip through.",
      "terms": [
       {
@@ -1217,6 +1224,7 @@
       "id": "yzCFUmlRXKk",
       "title": "Characterization Tests"
      },
+     "simple": "Old code with no tests is scary to change. First write tests that record what it does today, even the weird bits. Now you'll notice if any change alters its behaviour.",
      "why": "Most code you'll change in your career has no tests. Characterization tests make it safe to touch without first understanding every line.",
      "terms": [
       {
@@ -1354,6 +1362,7 @@
       "id": "naYIFpHDp_s",
       "title": "How to refactor code the right way - Martin Fowler"
      },
+     "simple": "When one function does too much, pull a chunk out and give it a name. When one class holds too much, split it into two. Each piece gets one clear job.",
      "why": "Extract Function and Extract Class are the refactorings you'll use most. Knowing when the reverse is better keeps you from fragmenting code into shallow pieces.",
      "terms": [
       {
@@ -1512,6 +1521,7 @@
       "id": "8X66Pjei1pY",
       "title": "Modernizing legacy systems with the Strangler Fig pattern"
      },
+     "simple": "Not all messy code is worth cleaning. If nobody ever touches it and it works, leave it. Tidy the code you change often, where mess actually slows you down.",
      "why": "Refactoring costs time now to save time later. Knowing when that trade doesn't pay, and how to replace a system safely, avoids wasted months and failed rewrites.",
      "terms": [
       {
@@ -1773,6 +1783,7 @@
       "id": "JAwUn2-WBEs",
       "title": "Understanding large and unfamiliar codebases - Mike Shah"
      },
+     "simple": "A big codebase is a giant city you've never visited. Don't read it all. Search for a word you can see on screen, follow the trail, and draw yourself a small map as you go.",
      "why": "You'll spend more time reading code than writing it. Finding the right 1% of a large codebase quickly is what makes you productive on a new team.",
      "terms": [
       {
@@ -1906,6 +1917,7 @@
       "id": "sVu6-VNFkTs",
       "title": "A tour of CPython's runtime (VMIL 2024)"
      },
+     "simple": "Famous projects like Python itself are written by people just like you. Pick something you already use, find where it's built, and read that one piece slowly.",
      "why": "Mature open-source C codebases are some of the best-written code you can read. Learning their conventions turns intimidating source into a guided tour.",
      "terms": [
       {
@@ -2054,6 +2066,7 @@
       "id": "XBIVUwmMcwc",
       "title": "Your First GitHub Contribution: Fork to Pull Request"
      },
+     "simple": "Contributing to open source follows a set routine: pick an issue, make your own copy, make a branch, change it, test it, and send a pull request asking them to accept it.",
      "why": "Contributing to open source builds real skill and a public record of your work. Following the workflow and the project's norms is what gets pull requests merged.",
      "terms": [
       {
@@ -2180,6 +2193,7 @@
       "id": "5y4-0CcOpAs",
       "title": "Committing to clarity: The art of writing good git commit messages"
      },
+     "simple": "A commit message is a note to your future self: a short title saying what changed, then why. A pull request description tells reviewers what you did and how to check it.",
      "why": "Commit messages and PR descriptions are read during reviews, outages and archaeology years later. Clear ones save reviewers and future maintainers hours.",
      "terms": [
       {
@@ -2333,6 +2347,7 @@
       "id": "d9_fweNDjKw",
       "title": "Better Code Reviews in 6 Simple Steps (Trisha Gee)"
      },
+     "simple": "Code review is a friendly second pair of eyes. When reviewing, start with the big things and be kind and specific. When being reviewed, remember they're judging the code, not you.",
      "why": "Code review is where teams share knowledge and keep quality up. Reviewing well and receiving review gracefully are skills that shape your reputation.",
      "terms": [
       {
@@ -2647,6 +2662,7 @@
       "id": "rYR0eJdGBmQ",
       "title": "Functional Programming: The Purest Coding Style Explained"
      },
+     "simple": "A pure function is a vending machine: the same coins in always give the same snack out, and nothing else changes. Map, filter and reduce change a list, pick from it and squash it into one answer.",
      "why": "Pure functions and immutable data make code easier to test and reason about in any language, and they remove a whole class of aliasing bugs.",
      "terms": [
       {
@@ -2807,6 +2823,7 @@
       "id": "lQ7XF-6HYGc",
       "title": "Rust Ownership and Borrowing"
      },
+     "simple": "In Rust, every value has exactly one owner, like a library book with one borrower. Others can borrow it to look, but only one can scribble in it at a time. The compiler checks all this before the program runs.",
      "why": "Rust's ownership rules give memory safety without a garbage collector. Learning them changes how you think about who owns data in every language.",
      "terms": [
       {
@@ -2952,6 +2969,7 @@
       "id": "f6kdp27TYZs",
       "title": "Google I/O 2012 - Go Concurrency Patterns (Rob Pike)"
      },
+     "simple": "Goroutines are lots of tiny workers in Go. Channels are pipes they pass messages through. A worker pool is a fixed team taking jobs from one shared pipe.",
      "why": "Go's goroutines and channels make concurrent servers and pipelines straightforward. The worker-pool pattern bounds concurrency in any language.",
      "terms": [
       {
@@ -3102,6 +3120,7 @@
       "id": "8ts7Lf1-R2M",
       "title": "Error handling in Rust: from first principles (Luca Palmieri)"
      },
+     "simple": "Languages handle mistakes differently. Some throw an alarm (exceptions), Go hands back a \"here's what went wrong\" value, and Rust gives you a box that holds either the answer or the error. Each has trade-offs.",
      "why": "How failure travels shapes every API you design. Separating expected failures from bugs and adding context makes errors actionable instead of mysterious.",
      "terms": [
       {
@@ -3238,6 +3257,7 @@
       "id": "KQVy0CaB7ds",
       "title": "Parse, Don't Validate"
      },
+     "simple": "Types can stop impossible situations from even being written. Instead of five yes/no flags that could clash, make one type with only the valid choices. Then the mistake can't happen.",
      "why": "Types that make illegal states unrepresentable remove whole categories of bugs and checks. Parsing at the boundary means the rest of your code can trust its data.",
      "terms": [
       {
@@ -3510,6 +3530,7 @@
       "id": "wfRQagosmTw",
       "title": "Debugging: Scientific Method"
      },
+     "simple": "Debug like a scientist. Make a guess about the cause, predict what you'd see if it's true, run a test, and write down the result. No more random poking around.",
      "why": "Guess-and-check debugging is slow and often leaves the real bug in place. A written hypothesis log finds causes faster and makes hard bugs tractable.",
      "terms": [
       {
@@ -3653,6 +3674,7 @@
       "id": "D7JJnLFOn4A",
       "title": "Git bisect tutorial: how to find a bad commit"
      },
+     "simple": "When something used to work and now doesn't, `git bisect` does a guessing game through your history: \"is it broken here? here?\", halving the commits each time until it finds the one that broke it.",
      "why": "When something used to work, the breaking commit is the fastest route to the cause. Bisect finds it in log₂ of the number of commits.",
      "terms": [
       {
@@ -3803,6 +3825,7 @@
       "id": "D53T1Ejig1Q",
       "title": "USENIX ATC '17: Visualizing Performance with Flame Graphs (Brendan Gregg)"
      },
+     "simple": "Profiling shows where your program actually spends its time, which is often not where you'd guess. A flame graph draws it as a picture: the wider the bar, the more time spent there.",
      "why": "Programmers are bad at guessing where time goes. A profiler tells you the one function worth optimising, so you don't waste days on the wrong one.",
      "terms": [
       {
@@ -3957,6 +3980,7 @@
       "id": "v8DoZJKbZ7o",
       "title": "How to benchmark (poorly) - Philipp Krenn"
      },
+     "simple": "Timing code is surprisingly easy to get wrong: the first run is slower, the computer is busy with other things, results wobble. Run it many times, warm it up first, and compare fairly.",
      "why": "A misleading benchmark can justify the wrong change. Controlling noise and thinking end to end keeps performance work honest.",
      "terms": [
       {
@@ -4092,6 +4116,7 @@
       "id": "umm-MyCl3Q4",
       "title": "Observability Crash Course: Logs, Metrics, Traces Explained"
      },
+     "simple": "Observability means your app tells you how it's doing: logs say what happened, metrics count how often and how fast, and a request ID lets you follow one visitor's journey through everything.",
      "why": "In production you can't attach a debugger. Logs, metrics and traces are how you answer 'what happened to this request?' after the fact.",
      "terms": [
       {

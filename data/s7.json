@@ -116,6 +116,7 @@
       "id": "jCUpMZVkTRY",
       "title": "How To Pick Your Specialization As a Software Engineer"
      },
+     "simple": "Choosing a specialty means finding where three circles overlap: what you enjoy, where your skills matter most, and what people will pay for. Score a few options honestly before you pick.",
      "why": "World-class depth is only possible in a narrow area. Choosing it deliberately, not by accident, decides what your next 5,000 hours compound into.",
      "terms": [
       {
@@ -245,6 +246,7 @@
       "id": "Cq_jg4iQ4lk",
       "title": "How to Read an Academic Paper Using Keshav's Approach"
      },
+     "simple": "Reading a research paper isn't like reading a story. Skim it first to see if it's worth your time, read it properly the second time, and only rebuild it in detail the third time if you really need to.",
      "why": "The frontier appears in papers before it reaches blogs and books. Reading them efficiently is how experts stay current without drowning.",
      "terms": [
       {
@@ -378,6 +380,7 @@
       "id": "8WARK0aNX88",
       "title": "The Expert on Expertise: An Interview with K. Anders Ericsson"
      },
+     "simple": "Deliberate practice means working on exactly what you're bad at, with quick feedback telling you how you did. It's like a musician practising the tricky bar again and again, not just playing the whole song.",
      "why": "Hours alone don't make experts; hours of targeted, feedback-rich practice do. Designing your own loop is how you keep improving after formal teaching ends.",
      "terms": [
       {
@@ -489,6 +492,7 @@
       "id": "-UO7VSqsbOs",
       "title": "Finding Mentors As A Junior Software Engineer - Engineering Manager AMA"
      },
+     "simple": "A mentor is someone a few steps ahead who can point the way. Find people through communities, show what you've already tried, and ask one specific question rather than \"will you mentor me?\".",
      "why": "People ahead of you can compress years of trial and error into one conversation. Communities give you a steady stream of problems, feedback and opportunities.",
      "terms": [
       {
@@ -622,6 +626,7 @@
       "id": "YODPgBadj80",
       "title": "How to write technical blog posts - talk by Quincy Larson"
      },
+     "simple": "Writing about what you just learned shows you what you don't really understand yet. A short, honest blog post also helps the next person stuck on the same thing.",
      "why": "Writing exposes the gaps in your understanding and builds a public record of what you know. Short, honest posts are among the best learning tools there are.",
      "terms": [
       {
@@ -871,6 +876,7 @@
       "id": "5JtqqrJ5PK0",
       "title": "Crafting Interpreters Show & Tell: Scanning"
      },
+     "simple": "A lexer reads code letter by letter and groups the letters into words, called tokens, like \"number 42\", \"plus sign\" or \"name x\". It's the first step in understanding any language.",
      "why": "Every language tool, from compilers to linters to syntax highlighters, starts by turning characters into tokens. A scanner is the first piece of your own interpreter.",
      "terms": [
       {
@@ -1004,6 +1010,7 @@
       "id": "2l1Si4gSb9A",
       "title": "Pratt Parsing"
      },
+     "simple": "A parser takes the tokens and works out the sentence structure, like grammar class: which bits belong together, and which operations happen first. The result is a tree.",
      "why": "Parsing turns flat tokens into structure. Recursive descent and Pratt parsing are the techniques most hand-written production parsers use.",
      "terms": [
       {
@@ -1133,6 +1140,7 @@
       "id": "bEnBLbVwmC4",
       "title": "Tree-Walk Interpreters"
      },
+     "simple": "An AST is a tree that shows what the code means. A tree-walking interpreter runs a program by visiting the tree's branches and working out each part's value.",
      "why": "An AST plus a recursive evaluator is a complete, working interpreter. It's the clearest way to see what a program means.",
      "terms": [
       {
@@ -1287,6 +1295,7 @@
       "id": "DUNkdl0Jhgs",
       "title": "Creating a VM / Compiler Episode 1: Bytecode VM"
      },
+     "simple": "Instead of walking the tree every time, a compiler can turn it into a simple list of instructions called bytecode. A small virtual machine then runs those instructions very quickly, using a stack.",
      "why": "Bytecode VMs run Python, Java, Lua and JavaScript engines. Compiling to a flat instruction list and running it in a loop is far faster than walking a tree.",
      "terms": [
       {
@@ -1412,6 +1421,7 @@
       "id": "c32zXYAK7CI",
       "title": "Garbage Collection (Mark & Sweep) - Computerphile"
      },
+     "simple": "A closure is a function that remembers the variables around it when it was made, like a backpack it carries along. Garbage collection finds memory nobody can reach any more and cleans it up.",
      "why": "Closures and garbage collection are what make high-level languages feel high-level. Implementing them shows exactly what they cost.",
      "terms": [
       {
@@ -1665,6 +1675,7 @@
       "id": "aircAruvnKk",
       "title": "But what is a neural network? (3Blue1Brown)"
      },
+     "simple": "A tensor is a grid of numbers, which can be a list, a table or a cube. A gradient tells you which way to nudge each number to make the result better, like a slope telling you which way is downhill.",
      "why": "Every model, from linear regression to large language models, is tensors and gradients. Understanding both demystifies what 'training' means.",
      "terms": [
       {
@@ -1812,6 +1823,7 @@
       "id": "VMj-3S1tku0",
       "title": "The spelled-out intro to neural networks and backpropagation: building micrograd (Andrej Karpathy)"
      },
+     "simple": "Backpropagation works out how much each number in the calculation was to blame for the final answer, going backwards one step at a time. It's the chain rule from maths, done carefully.",
      "why": "Backpropagation is the algorithm that trains every neural network. Doing it by hand on a tiny graph makes autograd libraries understandable instead of magic.",
      "terms": [
       {
@@ -1945,6 +1957,7 @@
       "id": "Ilg3gGewQ5U",
       "title": "What is backpropagation really doing? (3Blue1Brown)"
      },
+     "simple": "Training a model is a loop: make a guess, measure how wrong it was (the loss), work out which way to adjust, nudge the numbers, and repeat thousands of times.",
      "why": "Every model trains with the same four-step loop. Knowing why each step exists helps you debug training that doesn't converge.",
      "terms": [
       {
@@ -2074,6 +2087,7 @@
       "id": "PaCmpygFfXo",
       "title": "The spelled-out intro to language modeling: building makemore (Andrej Karpathy)"
      },
+     "simple": "A bigram model guesses the next letter by looking only at the one before it. A neural network can look at several letters and learn patterns, so its guesses get much better.",
      "why": "Bigram and MLP character models are the smallest language models that work. They show the step from counting to learning that leads to modern LLMs.",
      "terms": [
       {
@@ -2203,6 +2217,7 @@
       "id": "eMlx5fFNoYc",
       "title": "Attention in transformers, visually explained (3Blue1Brown)"
      },
+     "simple": "Attention lets each word in a sentence look at every other word and decide which ones matter for it, like \"it\" working out which noun it means. Transformers stack lots of these layers.",
      "why": "Attention is the core of transformers, which power modern language models. Seeing it as a weighted lookup makes the architecture understandable.",
      "terms": [
       {
@@ -2470,6 +2485,7 @@
       "id": "-OBgxD_Zhdw",
       "title": "Threat Modeling and The Four Question Framework - Adam Shostack"
      },
+     "simple": "Threat modelling means thinking like a burglar before they turn up: what are we building, what could go wrong, what will we do about it, and did we do a good job?",
      "why": "Most security failures are designed in. Threat modeling finds them on a whiteboard, when fixing them costs an hour instead of an incident.",
      "terms": [
       {
@@ -2595,6 +2611,7 @@
       "id": "ompM0tVESVk",
       "title": "Buffer Overflows Part 3 - Memory Protections"
      },
+     "simple": "A buffer overflow is pouring too much water into a glass: it spills onto whatever's next to it. Attackers spill on purpose to change what the program does next. Modern defences make that much harder.",
      "why": "Memory corruption in C and C++ is behind a large share of serious vulnerabilities. Knowing how overflows work explains why each defence and memory-safe languages matter.",
      "terms": [
       {
@@ -2726,6 +2743,7 @@
       "id": "SUTFSW5EhC8",
       "title": "Examples and Prevention of Server-Side Request Forgery"
      },
+     "simple": "Web attacks trick a server into doing something it shouldn't: running typed-in text as code, fetching a secret internal page for the attacker, or forgetting to check who's asking.",
      "why": "Injection, SSRF and broken authentication are among the most common web vulnerabilities. Each has one primary defence you can apply every time.",
      "terms": [
       {
@@ -2868,6 +2886,7 @@
       "id": "od44W45sCQ4",
       "title": "What Are AEAD Ciphers?"
      },
+     "simple": "Encryption is extremely easy to get subtly wrong. Use well-tested tools that both hide and protect data, and look after your keys carefully, instead of inventing your own.",
      "why": "Cryptography fails in subtle ways that tests don't catch. Using vetted constructions and managing keys properly is what keeps data actually protected.",
      "terms": [
       {
@@ -3001,6 +3020,7 @@
       "id": "iU8d37jHKbI",
       "title": "Introduction to Capture The Flag (CTF) - DUCTF Team, CSECcon 2022"
      },
+     "simple": "CTFs are hacking puzzles you're allowed to solve. Practise with a routine: take notes, try ideas one by one, and write up how you solved it so you remember the trick next time.",
      "why": "Capture the Flag challenges are legal, self-contained practice with immediate feedback. Write-ups turn each challenge into skill you keep and can show.",
      "terms": [
       {
@@ -3253,6 +3273,7 @@
       "id": "M6ldFtwWup0",
       "title": "Introduction to Perf - Linux Performance Analysis"
      },
+     "simple": "Don't guess why code is slow, measure it. Tools like perf count exactly what the CPU did, such as how often it had to wait for memory.",
      "why": "Optimising without measuring usually speeds up the wrong code. perf and hardware counters show not just where time goes but why.",
      "terms": [
       {
@@ -3380,6 +3401,7 @@
       "id": "rX0ItVEVjHc",
       "title": "CppCon 2014: Mike Acton \"Data-Oriented Design and C++\""
      },
+     "simple": "The CPU's caches are fast but small, so how you lay out data matters a lot. Keeping things you use together side by side in memory can make code many times faster.",
      "why": "Memory access dominates the speed of data-heavy code. Data-oriented layouts can make the same algorithm many times faster.",
      "terms": [
       {
@@ -3505,6 +3527,7 @@
       "id": "XvL5j2kYJL4",
       "title": "An introduction to vector programming with portable SIMD - Andrés Quintero"
      },
+     "simple": "SIMD lets one instruction work on several numbers at once, like a stamp that prints four letters in one press instead of one. Compilers can sometimes do this for you.",
      "why": "SIMD lets one instruction work on many values. It's how numeric libraries, codecs and databases get much of their speed.",
      "terms": [
       {
@@ -3634,6 +3657,7 @@
       "id": "7hgZKrFXYNs",
       "title": "CMU Advanced Database Systems - Vectorized Query Execution (Andy Pavlo)"
      },
+     "simple": "A database can answer a query one row at a time, passing each row down a chain like a bucket brigade, or in big batches. Batches are usually much faster on modern CPUs.",
      "why": "How a database executes a plan matters as much as the plan. Vectorised execution is why modern analytics engines are so much faster than row-at-a-time designs.",
      "terms": [
       {
@@ -3776,6 +3800,7 @@
       "id": "Y9H2HaRKOIw",
       "title": "CMU Intro to Database Systems - Memory Management + Buffer Cache (Andy Pavlo)"
      },
+     "simple": "A buffer pool keeps recently used pages from disk in memory, like books left out on a desk. Locking rules make sure two people editing the same data at once don't make a mess.",
      "why": "The buffer pool and concurrency control are the heart of a database engine. They explain its performance and the isolation guarantees you rely on.",
      "terms": [
       {
