@@ -124,7 +124,7 @@ const Walkthrough = (() => {
         frames.push({typed: b, typeFrom: a, cur, sub: sub.join(" ")});
       });
     }
-    const run = normLang(lang), canRun = run && RUNNABLE.has(run) && !/\binput\s*\(|\bprompt\s*\(/.test(code);
+    const run = normLang(lang), canRun = run && RUNNABLE.has(run) && !l.noRun && !/\binput\s*\(|\bprompt\s*\(/.test(code);
     frames.push({typed: lines.length, cur: 0, end: true, out: tr ? tr.steps[tr.steps.length - 1]?.out || "" : null,
       sub: rest.length ? rest.join(" ") : tr ? "That's every step. The output box shows everything it printed." : "That's the whole program.", canRun: !tr && canRun, runLang: run});
     frames.forEach(f => { if(!f.sub){ const p = frames[frames.indexOf(f) - 1]; f.sub = p ? "" : "Let's write it."; } });
@@ -134,7 +134,7 @@ const Walkthrough = (() => {
   function mount(host, l, src = "example"){
     if(!host || (src === "trace" ? l.visual?.type !== "trace" : !l.example || !normCode(l.example.code))) return;
     const W = build(l, src), F = W.frames;
-    host.innerHTML = `<button type="button" class="wtstart"><span class="wtplay" aria-hidden="true"></span><span><b>${src === "trace" ? "Watch it run" : "Watch it step by step"}</b><span class="muted">${F.length} steps · about ${Math.max(1, Math.round(F.reduce((a, f) => a + 2.2 + f.sub.split(" ").length * .33, 0) / 60))} min · ${W.trace ? "see each variable change as it runs" : "code types itself, with subtitles"}</span></span></button>`;
+    host.innerHTML = `<button type="button" class="wtstart"><span class="wtplay" aria-hidden="true"></span><span><b>${l.wtTitle || (src === "trace" ? "Watch it run" : "Watch it step by step")}</b><span class="muted">${F.length} steps · about ${Math.max(1, Math.round(F.reduce((a, f) => a + 2.2 + f.sub.split(" ").length * .33, 0) / 60))} min · ${W.trace ? "see each variable change as it runs" : "code types itself, with subtitles"}</span></span></button>`;
     host.querySelector(".wtstart").onclick = () => open(host, W, l, src);
   }
 

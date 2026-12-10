@@ -1,0 +1,219 @@
+/* ==========================================================================
+   CodeBay design layer: editorial and graphic.
+   Loaded after the base styles in index.html and wins over them. The look: a warm off-white page (charcoal in
+   dark mode), near-black ink, one fresh mint accent, big serif headlines over a clean sans, square-cornered
+   cards and buttons with small uppercase labels, hairline borders, and objects that cast soft shadows. The
+   motion and graphics that go with it (floating code bits, tickers, reveals) live in graphics.js.
+   Fonts are self-hosted and open-licensed (fonts/OFL-*.txt): Instrument Serif for display, Inter Tight for text.
+   ========================================================================== */
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-ext-400-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-tight-latin-wght-normal.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-tight-latin-ext-wght-normal.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter Tight";font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/inter-tight-latin-wght-italic.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter Tight";font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/inter-tight-latin-ext-wght-italic.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* ---------- tokens ---------- */
+:root{
+  --bg:#f7f7f4; --bg2:#efefeb; --surface:#ffffff; --surface2:#fbfbf9; --sunk:#ededea; --ink:#131313; --muted:#5d5c59; --line:#dcdcd7; --line2:#131313;
+  --accent:#131313; --accent-2:#3a3a38; --accent-3:#8a8984; --accent-soft:#c7f6e6; --on-accent:#ffffff;
+  --mint:#72f2c7; --mint-soft:#c7f6e6; --mint-deep:#0d5c44; --on-mint:#0b0b0b;
+  --hot:#131313; --hot-soft:#c7f6e6; --summit:#131313; --summit-soft:#c7f6e6;
+  --ok:#0d7a52; --ok-soft:#dff7ee; --bad:#c4161c; --bad-soft:#fbeeee;
+  --grad:linear-gradient(90deg,#131313,#131313);
+  --grad-soft:linear-gradient(135deg,rgba(114,242,199,.16),rgba(114,242,199,.04));
+  --bar:#131313; --shadow:none; --glass:rgba(247,247,244,.86);
+  --lift:0 30px 50px -28px rgba(19,19,19,.38),0 8px 16px -10px rgba(19,19,19,.12);
+  --serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --display:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --body:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --r:6px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121212; --bg2:#171717; --surface:#1a1a1a; --surface2:#1f1f1f; --sunk:#262626; --ink:#f4f4ef; --muted:#a4a39e; --line:#2f2f2d; --line2:#f4f4ef;
+  --accent:#f4f4ef; --accent-2:#cfcfca; --accent-3:#8d8c87; --accent-soft:#0f3a2d; --on-accent:#121212;
+  --mint-soft:#0f3a2d; --mint-deep:#72f2c7; --hot:#72f2c7; --hot-soft:#0f3a2d; --summit:#f4f4ef; --summit-soft:#0f3a2d;
+  --ok:#72f2c7; --ok-soft:#0f3a2d; --bad:#ff7a70; --bad-soft:#2c1514;
+  --grad:linear-gradient(90deg,#72f2c7,#72f2c7); --grad-soft:linear-gradient(135deg,rgba(114,242,199,.1),rgba(114,242,199,.02));
+  --bar:#72f2c7; --glass:rgba(18,18,18,.82); --lift:0 30px 60px -30px rgba(0,0,0,.9),0 0 0 1px rgba(114,242,199,.18)}}
+:root[data-theme="dark"]{
+  --bg:#121212; --bg2:#171717; --surface:#1a1a1a; --surface2:#1f1f1f; --sunk:#262626; --ink:#f4f4ef; --muted:#a4a39e; --line:#2f2f2d; --line2:#f4f4ef;
+  --accent:#f4f4ef; --accent-2:#cfcfca; --accent-3:#8d8c87; --accent-soft:#0f3a2d; --on-accent:#121212;
+  --mint-soft:#0f3a2d; --mint-deep:#72f2c7; --hot:#72f2c7; --hot-soft:#0f3a2d; --summit:#f4f4ef; --summit-soft:#0f3a2d;
+  --ok:#72f2c7; --ok-soft:#0f3a2d; --bad:#ff7a70; --bad-soft:#2c1514;
+  --grad:linear-gradient(90deg,#72f2c7,#72f2c7); --grad-soft:linear-gradient(135deg,rgba(114,242,199,.1),rgba(114,242,199,.02));
+  --bar:#72f2c7; --glass:rgba(18,18,18,.82); --lift:0 30px 60px -30px rgba(0,0,0,.9),0 0 0 1px rgba(114,242,199,.18)}
+
+/* ---------- base ---------- */
+body{font:16px/1.6 var(--body);letter-spacing:-.003em;-webkit-font-smoothing:antialiased}
+body::before,body::after{display:none}
+::selection{background:var(--mint);color:#0b0b0b}
+a{color:inherit;text-decoration-color:var(--mint);text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+
+/* serif display type: the big headlines and section titles */
+h1,h2,.h1,.h2,.hero h1,.lh,.stagehead h1,.statement p,.sec-h h2{font-family:var(--serif)!important;font-weight:400!important;letter-spacing:-.012em!important}
+.h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:.98}
+.h2{font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.02}
+.h3{font:650 1.08rem/1.25 var(--body);letter-spacing:-.01em}
+.hero h1{font-size:clamp(3rem,6.6vw,5.4rem);line-height:.94}
+.lh{font-size:clamp(2.6rem,6.2vw,5rem)!important;line-height:.95!important;gap:2px!important}
+.lh1{font-style:italic;font-size:.5em!important;color:var(--muted)}
+.lh2{background:none!important;color:var(--ink)!important;animation:none!important}
+.statement p{font-size:clamp(2.2rem,5.4vw,4.4rem)!important;line-height:1.02!important;max-width:22ch}
+.lede{font-size:1.06rem;line-height:1.55}
+.eyebrow{font:650 11px/1.2 var(--body);letter-spacing:.14em}
+/* "gradient text" becomes an italic word with a mint marker stroke under it */
+.gt{background:linear-gradient(var(--mint),var(--mint)) no-repeat 0 88%/100% .26em!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:inherit!important;font-style:italic}
+h1 .gt,.h1 .gt,.h2 .gt{padding:0 .06em}
+b .gt,.counter .gt,.tstat .gt,[data-count].gt,.clockbig .gt,.h2 > .gt:only-child{font-style:normal}
+code{border-radius:3px}
+
+/* ---------- header ---------- */
+.top{background:var(--glass);border-bottom:1px solid var(--line2)}
+.logo{font:400 1.5rem/1 var(--serif)!important;letter-spacing:-.01em}
+.logo b{background:none!important;color:var(--ink)!important;-webkit-background-clip:border-box;background-clip:border-box}
+.logo .mk{border-radius:4px;background:var(--ink)!important;color:var(--mint)}
+.logo .mk svg{stroke:var(--mint)!important}
+.logo small,.brand .by{font:650 9px/1 var(--body);letter-spacing:.18em}
+.tabs button{border-radius:0!important;background:none!important;box-shadow:none!important;font:600 11.5px var(--body)!important;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:9px 10px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-current="page"]{color:var(--ink)}
+.tabs button[aria-current="page"]::after{left:10px!important;right:10px!important;height:3px!important;border-radius:0!important;background:var(--mint)!important}
+.tabs button .ic{width:16px;height:16px}
+.kbtn,.iconbtn,.chipx,.acctbtn:not(.in){border-radius:999px!important;border-color:var(--line)!important}
+.iconbtn{border-radius:50%!important}
+.chipx.xp .lv{background:var(--mint)!important;color:#0b0b0b!important}
+.tabs .badge{background:var(--mint);color:#0b0b0b}
+
+/* ---------- buttons: square, uppercase, and they fill with mint on hover ---------- */
+.btn{border-radius:2px!important;font:650 12px/1.1 var(--body)!important;letter-spacing:.09em;text-transform:uppercase;padding:12px 20px!important;border:1px solid var(--ink)!important;background:transparent;color:var(--ink);
+  background-image:linear-gradient(var(--mint),var(--mint));background-repeat:no-repeat;background-position:0 100%;background-size:100% 0;transition:background-size .35s var(--ease-out,ease),color .2s,border-color .2s,transform .25s!important}
+.btn:hover{background-size:100% 100%;color:#0b0b0b;border-color:var(--ink)!important}
+.btn.primary,.btn.grad,.btn.exam,.btn.lgo,.btn.wtrun{background-color:var(--ink)!important;color:var(--on-accent)!important;border-color:var(--ink)!important;opacity:1!important}
+.btn.primary:hover,.btn.grad:hover,.btn.exam:hover,.btn.lgo:hover{color:#0b0b0b!important;border-color:var(--mint)!important}
+.btn.ghost{border-color:var(--line)!important}
+.btn.ghost:hover{border-color:var(--ink)!important}
+.btn.lg{padding:16px 28px!important;font-size:12.5px!important}
+.btn.sm{padding:8px 13px!important;font-size:10.5px!important}
+.btn[disabled]{background-size:100% 0!important}
+.btn .ic{width:15px;height:15px}
+.seg{border-radius:999px}.seg button{border-radius:999px}
+
+/* ---------- surfaces: hairline borders, square-ish corners, and a lift on hover ---------- */
+.panel,.mod,.fcard,.course,.ccard,.tstat,.counter,.pcard,.lot,.wscard,.wcard,.rsteps li,.ladder button,.terms,.objective,.tryit,.simple,.wtstart,.wtscreen,.trace .box,.vis,.menu,.acctmenu,.toast{border-radius:var(--r)!important}
+.panel{box-shadow:none}
+.fcard,.course,.ccard,.pcard,.lot,.wscard,.tstat,.counter,.mod,.ladder button{transition:transform .55s var(--ease-out,ease),box-shadow .55s var(--ease-out,ease),border-color .25s!important}
+.fcard:hover,.course:hover,.ccard:hover,.pcard:hover,.lot:hover,.wscard:hover,.tstat:hover,.mod:hover,.ladder button:hover{transform:translateY(-5px)!important;box-shadow:var(--lift)!important;border-color:var(--line2)!important}
+.ladder button[aria-current="true"]{border-color:var(--ink)!important;box-shadow:inset 0 -4px 0 var(--mint)!important}
+.fcard .fi{border-radius:50%!important;background:var(--mint-soft)!important;border:0!important;color:var(--ink)!important}
+.fcard h3,.ccard b,.course h3{font:650 1.12rem/1.2 var(--body)!important;letter-spacing:-.01em}
+.fcard .go{text-transform:uppercase;letter-spacing:.1em;font-size:11px!important}
+.pill{border-radius:999px;font:650 10.5px var(--body)!important;letter-spacing:.06em;text-transform:uppercase}
+.pill.acc,.pill.exam,.pill.hot{background:var(--mint-soft)!important;color:var(--ink)!important}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.bar,.minibar,.ladder .t{background:var(--sunk);border-radius:0!important}
+.bar i,.minibar i,.ladder .t i{background:var(--bar)!important;border-radius:0!important}
+.bar i{position:relative;overflow:hidden}
+.bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(114,242,199,.55),transparent);transform:translateX(-100%);animation:barshine 3.2s var(--ease-io,ease-in-out) infinite}
+@keyframes barshine{60%,100%{transform:translateX(100%)}}
+.objective{background:var(--mint-soft)!important;border-color:transparent!important}
+.objective .eyebrow,.terms .eyebrow,.tryit .eyebrow,.simpletext .eyebrow,.wtend .eyebrow{color:var(--ink)!important}
+.tryit{border-color:var(--ink)!important;background:transparent!important}
+.sec h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,2.6vw,2.1rem);letter-spacing:-.01em;line-height:1.05}
+footer{border-top:1px solid var(--line2)}
+
+/* the code windows read as objects on a table: tilted a little, with a long soft shadow */
+.term{border-radius:10px!important;box-shadow:0 60px 80px -40px rgba(0,0,0,.45),0 24px 30px -24px rgba(0,0,0,.3)!important}
+
+/* ---------- hero areas ---------- */
+.hero{padding:clamp(30px,6vw,80px) 0 10px;position:relative;isolation:isolate}
+.badge-line{border-radius:999px;border-color:var(--ink);background:transparent;color:var(--ink)}
+.badge-line b{background:var(--mint)!important;color:#0b0b0b!important}
+.launch{border-radius:var(--r)!important;border:1px solid var(--line)!important;background:radial-gradient(900px 500px at 88% 10%,rgba(114,242,199,.28),transparent 60%),var(--surface)!important}
+:root[data-theme="dark"] .launch{background:radial-gradient(900px 500px at 88% 10%,rgba(114,242,199,.14),transparent 60%),var(--surface)!important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .launch{background:radial-gradient(900px 500px at 88% 10%,rgba(114,242,199,.14),transparent 60%),var(--surface)!important}}
+.launch::before,.launch .lfx{display:none!important}
+.counters{gap:0!important;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.counter{border:0!important;border-right:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;padding:26px 18px!important}
+.counter:last-child{border-right:0!important}
+.counter b{font:400 clamp(2.4rem,4.4vw,3.6rem)/1 var(--serif)!important;letter-spacing:-.01em!important}
+.counter span{text-transform:uppercase;letter-spacing:.1em;font-size:10.5px!important;font-weight:650!important}
+.tstat b,.clockbig b,.rnow b{font-family:var(--serif)!important;font-weight:400!important;font-size:2.4rem!important;letter-spacing:0!important}
+.tstats .tstat{border-color:var(--line)!important}
+
+/* ---------- graphics (graphics.js) ---------- */
+/* floating code "bits": little 3D tablets with a symbol pressed into them, scattered around and casting shadows */
+.bits{position:absolute;inset:0;pointer-events:none;z-index:0;perspective:900px}
+.bit{position:absolute;left:var(--x);top:var(--y);width:var(--s,64px);height:var(--s,64px);display:grid;place-items:center;border-radius:50%;
+  font:800 calc(var(--s,64px)*.34)/1 var(--mono);color:rgba(19,19,19,.62);text-shadow:0 1px 0 rgba(255,255,255,.95),0 -1px 1px rgba(0,0,0,.12);
+  background:radial-gradient(circle at 34% 28%,#ffffff 0%,#f3f3ee 38%,#e2e2da 72%,#cfcfc6 100%);
+  box-shadow:inset 0 -6px 10px rgba(0,0,0,.1),inset 0 4px 6px rgba(255,255,255,.9),0 22px 26px -12px rgba(0,0,0,.4),0 6px 8px -4px rgba(0,0,0,.18);
+  transform:translate3d(calc(var(--px,0)*var(--z,1)*1px),calc(var(--py,0)*var(--z,1)*1px + var(--sy,0)*var(--z,1)*1px),0) rotate(var(--r,0deg));
+  transition:transform .9s var(--ease-out,ease);will-change:transform}
+.bit.pill{border-radius:999px;width:calc(var(--s,64px)*1.6)}
+.bit.mint{background:radial-gradient(circle at 34% 28%,#eafff7 0%,#9ff7d9 40%,#72f2c7 72%,#4fd9ab 100%);color:rgba(6,60,42,.55)}
+.bit.ink{background:radial-gradient(circle at 34% 28%,#5a5a58 0%,#2a2a29 45%,#131313 80%,#0a0a0a 100%);color:rgba(114,242,199,.85);text-shadow:0 0 10px rgba(114,242,199,.35)}
+.bit>span{display:block;animation:bitfloat var(--dur,7s) var(--ease-io,ease-in-out) var(--del,0s) infinite alternate}
+.bit{animation:bitin 1.1s var(--ease-out,ease) both;animation-delay:var(--in,0s)}
+@keyframes bitin{from{opacity:0;scale:.4}}
+@keyframes bitfloat{from{translate:0 -7px;rotate:-6deg}to{translate:0 7px;rotate:7deg}}
+.bits.float .bit{animation:bitin 1.1s var(--ease-out,ease) both,bitbob var(--dur,7s) var(--ease-io,ease-in-out) var(--del,0s) infinite alternate}
+@keyframes bitbob{from{translate:0 -9px}to{translate:0 9px}}
+:root[data-theme="dark"] .bit:not(.mint):not(.ink){background:radial-gradient(circle at 34% 28%,#4a4a47 0%,#2f2f2d 45%,#232322 80%,#1a1a19 100%);color:rgba(244,244,239,.45);text-shadow:0 1px 0 rgba(0,0,0,.6);box-shadow:inset 0 -6px 10px rgba(0,0,0,.4),inset 0 3px 5px rgba(255,255,255,.12),0 22px 26px -12px rgba(0,0,0,.9)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bit:not(.mint):not(.ink){background:radial-gradient(circle at 34% 28%,#4a4a47 0%,#2f2f2d 45%,#232322 80%,#1a1a19 100%);color:rgba(244,244,239,.45);text-shadow:0 1px 0 rgba(0,0,0,.6);box-shadow:inset 0 -6px 10px rgba(0,0,0,.4),inset 0 3px 5px rgba(255,255,255,.12),0 22px 26px -12px rgba(0,0,0,.9)}}
+.hero>*:not(.bits):not(.stamp),.launch .lgrid{position:relative;z-index:1}
+.phead{position:relative}
+.phead>*:not(.bits){position:relative;z-index:1}
+.phead>.lede,.phead>p{max-width:min(680px,64%)}
+
+/* a slowly turning round stamp: "LEARN · BUILD · TRADE" */
+.stamp{position:absolute;width:var(--sz,132px);height:var(--sz,132px);z-index:2;pointer-events:none;color:var(--ink)}
+.stamp svg{width:100%;height:100%;animation:spin 22s linear infinite;overflow:visible}
+.stamp text{font:700 10.5px var(--body);letter-spacing:.32em;text-transform:uppercase;fill:currentColor}
+.stamp .core{position:absolute;inset:28%;border-radius:50%;background:var(--mint);display:grid;place-items:center;color:#0b0b0b;font:400 1.6rem/1 var(--serif);box-shadow:0 14px 24px -12px rgba(0,0,0,.4)}
+@keyframes spin{to{rotate:360deg}}
+
+/* ticker bands */
+.marq{position:relative;overflow:hidden;background:var(--ink);color:var(--bg);border-radius:0;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:16px 0;display:grid;gap:6px;user-select:none}
+.marq .row1,.marq .row2{display:flex;width:max-content;animation:marq var(--t,38s) linear infinite}
+.marq .row2{animation-direction:reverse;animation-duration:calc(var(--t,38s)*1.25)}
+.marq:hover .row1,.marq:hover .row2{animation-play-state:paused}
+.marq span{display:inline-flex;align-items:center;gap:26px;padding-right:26px;white-space:nowrap;font:400 clamp(1.7rem,3.4vw,2.7rem)/1.1 var(--serif)}
+.marq .row2 span{font:650 12px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:color-mix(in oklab,var(--bg) 62%,transparent)}
+.marq i{font-style:normal;color:var(--mint);font-size:.62em}
+.marq em{font-style:italic;color:var(--mint)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* dark feature band, like a reviews strip */
+.band{background:var(--ink);color:var(--bg);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:clamp(40px,7vw,90px) max(16px,env(safe-area-inset-left,0px));display:grid;gap:26px;position:relative;overflow:hidden;isolation:isolate}
+.band .h2{color:var(--bg)}
+.band .eyebrow{color:var(--mint)}
+.band .lede{color:color-mix(in oklab,var(--bg) 72%,transparent)}
+.band .bits{z-index:-1;opacity:.95}
+
+/* progress line at the very top while scrolling */
+#scrollbar{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--mint);transform-origin:0 50%;transform:scaleX(var(--p,0));z-index:60;pointer-events:none}
+
+/* everything a page adds rises in as it scrolls into view (graphics.js tags it) */
+.anim .rise{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease-out,ease),transform .9s var(--ease-out,ease);transition-delay:var(--d,0s)}
+.anim .rise.in{opacity:1;transform:none}
+/* serif headlines wipe in */
+.anim .wipe{clip-path:inset(0 100% 0 0);transition:clip-path 1.1s var(--ease-out,ease)}
+.anim .wipe.in{clip-path:inset(0 0 0 0)}
+
+/* magnetic primary buttons get a little shine sweep */
+.btn.lgo,.btn.grad.lg,.btn.primary.lg{position:relative;overflow:hidden}
+.btn.lgo::after,.btn.grad.lg::after,.btn.primary.lg::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);animation:sweep 4.5s var(--ease-io,ease-in-out) 1.2s infinite}
+@keyframes sweep{30%,100%{left:130%}}
+
+@media (max-width:760px){.stamp{--sz:96px!important}.bit{--s:44px!important}.counters{grid-template-columns:repeat(2,minmax(0,1fr))!important}.counter:nth-child(2n){border-right:0!important}.counter{border-bottom:1px solid var(--line)!important}}
+@media (prefers-reduced-motion: reduce){
+  .bit,.bit>span,.bits.float .bit,.stamp svg,.marq .row1,.marq .row2,.bar i::after,.btn::after{animation:none!important}
+  .bit{transform:rotate(var(--r,0deg))!important;transition:none}
+  .anim .rise,.anim .wipe{opacity:1;transform:none;clip-path:none}
+}
+.band.statement p span{color:var(--bg)!important}
+.band.statement{padding-top:clamp(60px,10vw,130px)!important;padding-bottom:clamp(60px,10vw,130px)!important}

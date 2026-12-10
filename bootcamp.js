@@ -107,14 +107,16 @@ function stepWorkspace(el, c, o){
       <span class="eyebrow" style="color:var(--accent)">${ms?`Milestone ${s.ms+1}: ${esc(ms.title)} · `:""}Step ${i+1}</span>
       <h1 class="h2">${esc(s.title)}</h1>
       ${ms&&c.steps.findIndex(x=>x.ms===s.ms)===i&&ms.goal?`<div class="objective"><span class="eyebrow">This milestone</span>${md(ms.goal)}</div>`:""}
+      ${s.simple&&typeof simpleBlock==="function"?`<section class="bcsimple" aria-label="Simply put">${simpleBlock(s)}</section>`:""}
       <section class="concept" aria-label="Concept"><span class="eyebrow">${icon("bulb","sm")} Concept</span>
         <div class="prose">${[].concat(s.concept||s.body||[]).map(p=>`<p>${md(p)}</p>`).join("")}</div>
-        ${s.example?`<div class="cex"><span class="eyebrow">Example</span>${codeBlock(s.example)}</div>`:""}</section>
+        ${s.example?`<div class="cex"><span class="eyebrow">Example</span>${codeBlock(s.example)}<div data-wt-ex></div></div>`:""}</section>
       <div class="task"><span class="eyebrow" style="color:var(--accent)">${icon("target","sm")} Your task</span><div>${md(s.task)}</div></div>
       <div><span class="eyebrow">Checks</span><ul class="checks" id="checks" style="margin-top:8px">${(s.tests||[]).map(t=>`<li><span class="m">·</span><span>${md(t.msg)}</span></li>`).join("")}</ul></div>
       ${s.hint?`<details class="hint"><summary>${icon("bulb","sm")}Hint</summary><div>${md(s.hint)}</div></details>`:""}
       ${mod||s.ref?`<div class="links">${mod?`<a href="#/map" data-act="map" data-stage-go="${mod.si}">${icon("map","sm")}<span>Go deeper in the core curriculum: <b>${esc(mod.title)}</b></span></a>`:""}${s.ref?`<a href="${esc(s.ref[1])}" target="_blank" rel="noopener">${icon("ext","sm")}<span>${esc(s.ref[0])}</span></a>`:""}</div>`:""}
       <div id="sol"></div>
+      <div id="wtsol"></div>
       <div id="stepres"></div>
     </section>
     <section style="display:grid;gap:14px;min-width:0">
@@ -132,6 +134,14 @@ function stepWorkspace(el, c, o){
     onRun: visual ? ()=>check() : null, runLabel: visual?"Check ▶":"Run ▶", onChange: visual ? v=>pv.show(v) : null, tall:true,
     carried: s.carried ? String(s.starter||"").replace(/\s+$/,"").split("\n").length : 0});
   if(visual) pv.show(s.starter);
+  // Bootcamp steps reuse the lesson helpers: tap-a-word in the text, a walkthrough of the example, and once you've
+  // passed (or asked for the answer) a walkthrough of a working solution.
+  const wtLang = lang==="web"?"html":lang, wtText=[].concat(s.concept||s.body||[]).join(" ");
+  const wtOf = (code, title) => ({example:{code, lang:wtLang, explain:wtText}, wtTitle:title, noRun:lang==="sql"});
+  if(typeof Walkthrough!=="undefined" && s.example) Walkthrough.mount(el.querySelector("[data-wt-ex]"), wtOf(s.example, "Watch the example step by step"));
+  const solWT = () => { const h=el.querySelector("#wtsol"); if(typeof Walkthrough!=="undefined" && s.solution && h && !h.firstChild) Walkthrough.mount(h, wtOf(s.solution, "Walk through a working answer")); };
+  if(passed) solWT();
+  if(typeof Words!=="undefined") Words.link(el.querySelector(".ws .desc"), null);
   let fails=0;
   async function check(){
     if(typeof Stats!=="undefined") Stats.mark("code");
@@ -151,6 +161,7 @@ function stepWorkspace(el, c, o){
       el.querySelector("#stepres").innerHTML=`<div class="fb r"><b>${allNow&&last?(c.milestones?"Project complete!":"Course complete!"):msDone?`Milestone ${s.ms+1} complete!`:"Step passed!"}</b><p>${first?`+${XPV.step} XP. `:""}${allNow&&last?o.done:msDone?`<b>${esc(ms.title)}</b> works. On to milestone ${s.ms+2}: ${esc(c.milestones[s.ms+1]?.title||"")}.`:(c.milestones?"Nice work. Your app carries over to the next step.":"Nice work. The next step starts with whatever earlier code it needs.")}</p>${outBox}
         <div class="row">${!last?`<button class="btn primary" data-goto2="${i+1}">Next step ${icon("arrow","sm")}</button>`:`<button class="btn primary" data-act="${o.back}">${esc(o.backLabel)}</button>${o.after||`<button class="btn" data-act="map">Continue to the core curriculum</button>`}`}</div></div>`;
       el.querySelector("[data-goto2]")?.addEventListener("click",()=>{ route.step=i+1; render(); window.scrollTo({top:0}); });
+      solWT();
       if(first && allNow){ UI.confetti(220); } else if(first) UI.confetti(msDone?120:60);
       if(first){ const sb=el.querySelector(`[data-goto="${i}"]`); sb?.classList.add("done"); const nb=el.querySelector(`[data-goto="${i+1}"]`); if(nb) nb.disabled=false; }
     } else {
@@ -158,7 +169,7 @@ function stepWorkspace(el, c, o){
       const firstBad=r.checks.find(x=>!x.ok);
       el.querySelector("#stepres").innerHTML=`<div class="fb w"><b>Not yet</b><p>${firstBad?`Check: ${md(firstBad.msg)}`:"Something's off."} ${firstBad?.hint?esc(firstBad.hint):""}</p>${outBox}</div>`;
       if(fails>=2 && s.solution!=null && !el.querySelector("#showsol")) el.querySelector("#sol").innerHTML=`<button class="btn ghost sm" id="showsol">${icon("eye","sm")}Show a working solution</button>`;
-      el.querySelector("#showsol")?.addEventListener("click",()=>{ el.querySelector("#sol").innerHTML=`<span class="eyebrow">One working solution</span>${codeBlock(s.solution)}<p class="muted" style="font-size:.85rem;margin:6px 0 0">Type it yourself rather than pasting. Your fingers learn too.</p>`; });
+      el.querySelector("#showsol")?.addEventListener("click",()=>{ el.querySelector("#sol").innerHTML=`<span class="eyebrow">One working solution</span>${codeBlock(s.solution)}<p class="muted" style="font-size:.85rem;margin:6px 0 0">Type it yourself rather than pasting. Your fingers learn too.</p>`; solWT(); });
     }
     el.querySelector("#stepres").scrollIntoView({behavior:"smooth", block:"nearest"});
   }
