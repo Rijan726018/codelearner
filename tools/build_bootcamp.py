@@ -25,6 +25,15 @@ for c in C:
                     t["rows"] = rows
                     if s.get("ordered"): t["ordered"] = True
             s.pop("ref"); s.pop("ordered", None)
+# "Like you're five" explanations, one per step (tools/bootcamp_simple.tsv: step id, tab, text)
+SIMPLE = dict(l.rstrip("\n").split("\t", 1) for l in open(os.path.join(os.path.dirname(__file__), "bootcamp_simple.tsv"), encoding="utf-8") if l.strip())
+unknown = set(SIMPLE) - ids
+assert not unknown, f"bootcamp_simple.tsv has unknown step ids: {sorted(unknown)}"
+for c in C:
+    for s in c["steps"]:
+        assert s["id"] in SIMPLE, f"bootcamp_simple.tsv is missing step {s['id']}"
+        assert 15 <= len(SIMPLE[s["id"]].split()) <= 80, f"simple text for {s['id']} should be 15-80 words"
+        s["simple"] = SIMPLE[s["id"]]
 # each step starts with only the earlier code it needs (tools/trim_context.py; proven by tools/check_bootcamp.mjs)
 from trim_context import trim
 totals = {"trimmed": 0, "full": 0, "fresh": 0}

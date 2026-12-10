@@ -1,0 +1,198 @@
+w1	A web page is made of labelled boxes. `<h1>` is a label that says "this is the big title". You open the box with `<h1>`, put your words inside, and close it with `</h1>`.
+w2	A paragraph is just a chunk of normal text, like one paragraph in a school essay. Wrap it in `<p>` and `</p>` and the browser gives it a little breathing room above and below.
+w3	Headings are like the chapter titles and section titles in a book. `<h1>` is the book's title, `<h2>` is a chapter, `<h3>` is a smaller part of that chapter. Bigger number, smaller heading.
+w4	When you talk, you sometimes say a word louder to make it matter. `<strong>` is how a page says a word louder (bold), and `<em>` is how it leans on a word (italics).
+w5	A list on a page works like a shopping list. `<ul>` is the piece of paper, and each `<li>` is one thing written on it. Use `<ol>` when the order matters, like steps in a recipe.
+w6	A link is a door to another page. `<a>` is the door, and `href` is the address written on it, so the browser knows where you go when you click.
+w7	`<img>` hangs a picture on your page. `src` tells the browser where to find the picture, and `alt` is a short description for anyone who can't see it, like a caption read out loud.
+w8	Think of a house with rooms: a hallway, a kitchen, a bedroom. `<header>`, `<main>` and `<footer>` are the room names of your page, so browsers and people know what each part is for.
+w9	Every proper web page has the same skeleton. The `<head>` holds facts about the page, like its name on the tab. The `<body>` holds everything you actually see.
+w10	HTML is the furniture and CSS is the paint. A CSS rule says "find these things, then paint them like this": for example, make every `<h1>` tomato red.
+w11	If you set the style on `body`, the whole page gets it, the same way a family's surname is passed down to the kids. Set the font and background once and everything inside follows.
+w12	A class is a name tag you stick on chosen elements, like `class="card"`. Then CSS can say "style everything wearing this name tag". Every element is also a box with padding inside and margin outside.
+w13	`max-width` stops your card getting too wide on a big screen. Margins set to `auto` on both sides share the leftover space equally, so the card sits right in the middle.
+w14	`:hover` is a style for "while the mouse is touching it". Changing a link's colour when you point at it tells people "yes, you can click this".
+w15	Normally boxes stack like plates, one on top of another. `display: flex` lines them up side by side like books on a shelf, and `gap` puts space between them.
+w16	A footer is the bottom of the page, where credits and contact details go, like the back cover of a book. Add one and your first web page is finished.
+l1	Flexbox is like telling a row of kids to stand side by side. You give the instruction to the container (the teacher), with `display: flex`, not to each kid.
+l2	`gap` puts the same space between every item, like spacing chairs evenly in a row, without adding extra space at the very ends.
+l3	`flex: 1` tells every item "share the leftover space equally". It's like cutting the rest of a cake into equal slices so each card grows the same amount.
+l4	Grid turns your page into a table of invisible boxes, rows and columns. `repeat(3, 1fr)` makes three columns that each get one equal share of the width.
+l5	In a grid, `gap` is the space between the rows and columns, like the grout lines between bathroom tiles.
+l6	`grid-column: span 2` lets one item take up two columns, like a big photo that stretches across two spots in a photo album.
+l7	A media query is an "if" for screen size: if the screen is narrower than 600 pixels, use these styles. That way the same page looks good on a phone and on a laptop.
+l8	A sticky header scrolls normally until it reaches the top of the window, then it sticks there like a fridge magnet while the rest of the page slides underneath.
+l9	A custom property is a labelled paint pot. You fill `--brand` with a colour once, then use `var(--brand)` everywhere. Change the pot and every place using it changes.
+l10	A transition makes a change happen smoothly instead of all at once, like a door swinging open rather than vanishing. Pair it with `:hover` so a card gently lifts.
+ax1	Accessibility means making a page everyone can use. Telling the browser the page's language with `lang` helps screen readers pronounce the words correctly, like giving a reader the right accent.
+ax2	Landmarks are signposts. Someone who can't see the page can jump straight to "navigation" or "main content" because `<nav>` and `<main>` tell them where those parts are.
+ax3	A skip link is a "skip the queue" button for keyboard users. It's the first thing they reach, and it jumps them past the menu straight to the content.
+ax4	Headings are the page's table of contents. Screen-reader users jump from heading to heading, so they need to go in order: `<h1>`, then `<h2>`, then `<h3>`, without skipping.
+ax5	`alt` text describes a picture for people who can't see it. If the picture tells you something, describe it. If it's only decoration, leave `alt` empty so it's quietly skipped.
+ax6	A label is the name written next to a box on a form. Connecting it to its input means screen readers read it out, and clicking the label also puts you in the box.
+ax7	The right `type` and `autocomplete` are small helpers. An email box shows the `@` key on phones, and the browser can fill in your name and address for you.
+ax8	A hint under a field is useless if a screen reader never reads it. `aria-describedby` ties the hint to the field, so it's read out when someone lands there.
+ax9	A real `<button>` comes with everything for free: you can Tab to it, press Enter or Space, and screen readers say "button". A clickable `<div>` only looks like one.
+ax10	In a table, `<th>` marks the headers. Screen readers then say "Book: Kindred" instead of just "Kindred", so listeners know which column each value belongs to.
+d1	JavaScript can only change a page that already exists, so first we build the calculator's parts in HTML: a box for the bill, tip buttons, and a place for the answer.
+d2	Before adding brains, we make it look tidy: a card that doesn't stretch too wide, with labels stacked neatly above their boxes.
+d3	The DOM is the browser's live copy of your page. `querySelector` is like pointing at one thing on the page and saying "that one", so your code can read it or change its text.
+d4	An event listener is a doorbell. You tell the box "every time someone types in you, ring this function". Then the answer updates as you type.
+d5	Whatever you type in a box arrives as text, even numbers. `Number()` turns that text into a real number so you can do maths, and `toFixed(2)` shows money with two decimal places.
+d6	Splitting a bill: add the tip to the bill, then divide by the number of people. The same `update` function listens to both boxes, so changing either one recalculates.
+d7	`data-tip="20"` is a little sticky note on a button that your code can read. Each tip button carries its own percentage, so one function can handle all of them.
+d8	If someone types 0 people, you'd divide by zero and get nonsense. So we check first: if the input is bad, show a friendly message and stop.
+d9	When the same code appears in two places, move it into one function and call it from both. That's a refactor: tidying up without changing what the program does.
+d10	`localStorage` is a small notebook the browser keeps for your site, even after you close the tab. We write down the favourite tip, and read it back next time.
+p1	A program is a list of instructions, like a recipe, done from top to bottom. `print()` tells Python "show this on the screen". Words in quotes are called a string.
+p2	Each `print()` shows one line, and Python does them in order. A line starting with `#` is a note for humans; Python skips it, like a sticky note on a recipe.
+p3	Python can be your calculator: `+`, `-`, `*` for times, and `/` for divide. Numbers don't need quotes. Put them in quotes and Python treats them as words, not maths.
+p4	A variable is a labelled box. `student = "Ada"` puts "Ada" in a box labelled student. After that, saying `student` gives you what's in the box.
+p5	Boxes can hold numbers too. You can add boxes together, like `total = a + b + c`, and keep the answer in a new box.
+p6	Dividing with `/` always gives a decimal, like 3.5. `round()` tidies long decimals, so 86.333 can become 86.3.
+p7	An f-string is a sentence with blanks to fill in. Put `f` before the quotes and write variable names in `{}`; Python fills each blank with the value.
+p8	`if` is a fork in the road: if this is true, go this way. `elif` checks another road, and `else` is the road you take when nothing else matched.
+p9	A comparison is a yes or no question, like "is 70 bigger than 60?". Python answers with `True` or `False`. Use `==` to ask "is it equal?", because a single `=` stores a value.
+p10	A list is a row of numbered boxes in one variable. Counting starts at 0, so `scores[0]` is the first box. `len()` tells you how many boxes there are.
+p11	A `for` loop says "do this for each thing in the list". It's like a teacher calling every name on the register, one at a time.
+p12	To add up a list, start a total at 0, then go through the list adding each number to it, like dropping coins into a jar and counting as you go.
+p13	A function is a recipe with a name. You write it once with `def`, give it ingredients in brackets, and `return` hands back the result. Then you can use it whenever you like.
+p14	A function can make choices too. As soon as it reaches a `return`, it hands back the answer and stops, so the first matching rule wins.
+p15	A dictionary is like a real dictionary or a phone book: look up a word (the key) and get its meaning (the value). `ages["Ada"]` looks up Ada's age.
+p16	`.items()` walks through a dictionary and gives you each name together with its value, so you can work on both at once.
+p17	To find the best, remember the "best so far". Look at each one; if it beats your best, it becomes the new best. At the end, the best so far is the winner.
+p18	`sum()` adds up a whole list in one go. Put together everything you've learned, and you've written a real program that works out a class average.
+st1	A string is a row of letters, each with a number, starting at 0. `word[0]` is the first letter. Negative numbers count from the end, so `word[-1]` is the last letter.
+st2	Slicing cuts out a piece of a string, like cutting a slice of bread from a loaf. `s[0:4]` gives letters 0, 1, 2 and 3; it stops just before 4.
+st3	Text people type is messy, with extra spaces and odd capitals. `.strip()` trims the spaces off the ends, and `.lower()` or `.title()` fixes the capitals. You get back a clean copy.
+st4	`split` cuts a sentence into a list of pieces wherever it sees a separator, like cutting paper along dotted lines. `join` glues a list back into one string.
+st5	`in` asks "is this word in here?". `find` tells you where it starts, or -1 if it's not there. `replace` swaps one piece of text for another, like find-and-replace in a document.
+st6	An f-string fills blanks in a sentence with values. After a colon you can say how to show them, like `{price:.2f}` for money with two decimal places.
+st7	A slug is a title made safe for a web address: "Hello, World!" becomes `hello-world`. Lowercase everything, keep letters and digits, and put dashes between words.
+st8	Initials are the first letter of each name. Split the full name into words, take letter 0 of each, make it a capital, add a dot, and join them up.
+st9	To hide most of an email, cut it at the `@`. Keep the first letter of the name, swap the rest for stars, then glue the `@` and the website back on.
+st10	A palindrome reads the same forwards and backwards, like "racecar". Throw away spaces and punctuation, make it lowercase, then check if it equals itself reversed.
+fn1	A function is a little machine. You feed it inputs (parameters), it does one job, and `return` hands back what it made. Printing only shows the answer; returning lets you keep using it.
+fn2	A default is the usual choice, like ordering "the usual" at a café. If you don't say anything, the function uses it; if you do, your choice wins.
+fn3	Keyword arguments are labels on what you pass in, like `admin=True`. Anyone reading the call can tell what each value means without looking up the function.
+fn4	`*args` is a bag that catches any number of values. Pass none, one or twenty; they all land in the bag, and the function can go through them.
+fn5	`**kwargs` is a bag for extra named options. Anything you pass like `colour="red"` that the function didn't list goes into a dictionary it can look through.
+fn6	A function can hand back more than one thing at once, like a shop giving you a receipt and your change. `low, high = min_max(nums)` catches both in one go.
+fn7	In Python a function is a thing you can hold, like a tool. You can put it in a variable, keep it in a list, or hand it to another function to use.
+fn8	A closure is a function that remembers the place it was made, like a backpack that keeps what was packed in it. Even after the outer function finishes, the inner one still has those values.
+fn9	A decorator wraps a function in extra wrapping paper. `@shout` takes your function and gives back a new one that does something extra before or after it, without changing the original.
+fn10	A default list is made only once and then shared by every call, like one shared notebook passed round the class. Use `None` as the default and make a fresh list inside the function instead.
+o1	A table of data in Python is usually a list of dictionaries: each dictionary is one row, like one card in a library catalogue, and the list is the whole drawer.
+o2	A list comprehension builds a new list in one line: "give me this, for each item, if it passes the test". It reads almost like an English sentence.
+o3	`sorted` puts things in order, and `key` tells it what to look at, like sorting books by year instead of by title. `lambda` is a tiny one-line function for that.
+o4	A set is a bag that never holds two of the same thing. Pour in a list with repeats and you're left with each value once. It's also very fast at answering "is this in here?".
+o5	To count things, keep a tally in a dictionary, like tally marks on a board. `counts.get(key, 0)` gives 0 for something you haven't counted yet, so you can always add one.
+o6	A tuple is a small fixed group of values, like a title and a year. Unpacking opens it and puts each part in its own named box: `title, year = pair`.
+o7	A class is a blueprint, like a cookie cutter. Each object you make from it is one cookie, with its own data. `__init__` sets up each new object when it's made.
+o8	A method is something an object can do, like a book being checked out. It's a function that lives inside the class, and `self` means "this particular object".
+o9	Printing an object normally shows a confusing code. `__str__` lets the object describe itself in plain words, so `print(book)` shows something friendly like its title.
+o10	Objects can hold other objects, like a library holding books. The `Library` keeps a list of `Book` objects and offers jobs on the whole collection, like finding all available books.
+o11	When someone asks for something impossible, a method should shout "no!" clearly instead of quietly giving a wrong answer. `raise` is how it shouts.
+o12	Inheritance is a child getting a parent's features. `class EBook(Book)` gets everything a book can do, and can change the parts that work differently.
+o13	This is the finale: put all the pieces together. Objects that describe themselves, methods that filter, and sorting combine into one neat library report.
+er1	When something breaks, Python stops and shouts an error. `try` says "have a go at this", and `except` says "if it goes wrong in this way, do this instead", so your program keeps running.
+er2	Different mistakes have different names. One `except` can catch several kinds at once by listing them, like a net with room for a few kinds of fish.
+er3	`else` runs only when nothing went wrong. `finally` runs no matter what happened, like always turning the lights off when you leave, whether the day went well or not.
+er4	Your own functions can refuse impossible requests. `raise ValueError("Insufficient funds")` stops right there with a clear message, instead of letting a wrong number sneak through.
+er5	You can invent your own kind of error by making a class based on `Exception`. Then other code can catch exactly that problem by name, and nothing else.
+er6	`assert` is a quick check: "this should be true". If it is, nothing happens. If it isn't, Python stops and tells you, so you find mistakes early.
+er7	A test is a small function that checks one thing your code should do. Name it `test_something`, and when it fails you know exactly which behaviour broke.
+er8	A test runner calls every test, one by one, and counts how many pass and fail instead of stopping at the first problem. Then it prints a short report.
+er9	Good tests also check that bad input is refused. Call the code with something wrong; if it doesn't raise an error, the test fails.
+er10	Test first means writing the check before the code, like writing the answer key before the exam. Watch the test fail, then write just enough code to make it pass.
+j1	JavaScript is the language every web browser speaks. `console.log()` is how it says something out loud: it shows a value in the output panel.
+j2	`const` is a box with a lid glued on: once you put something in, you can't swap it. `let` is a box you can refill. Use `const` unless you know the value will change.
+j3	JavaScript does maths with `+`, `-`, `*`, `/`, and `%` gives the remainder after dividing, like the sweets left over when you share them out.
+j4	Backtick strings are sentences with blanks. Anything inside `${ }` gets worked out and dropped into the sentence, like `${price * qty}`.
+j5	`if` picks a path: if this is true, do this; `else`, do that. Use `===` to ask "exactly equal?", because it doesn't try to guess what you meant.
+j6	The ternary is a tiny if/else that gives back a value: "is it true? then this : otherwise that". Handy for simple either-or choices.
+j7	An array is a numbered list in one variable, starting at 0. `.length` tells you how many items there are, and `.push()` adds one to the end.
+j8	`for...of` visits each item in an array, one at a time, like checking each item in your shopping basket as you unpack it.
+j9	A function is a named recipe. Write it once, give it ingredients in brackets, and `return` hands back the result whenever you use it.
+j10	Arrow functions are a shorter way to write small functions: `n => n * 2` means "take n, give back double". Same idea, fewer words.
+j11	An object keeps related facts together under names, like a label on a coffee cup: name "Latte", price 4.5. Read one with a dot: `item.name`.
+j12	Real apps usually hold a list of objects, one per thing, like one card per menu item. It's exactly the shape data arrives in from the internet.
+j13	`map` makes a new list by changing every item the same way, like stamping every envelope. The original list stays as it was.
+j14	`filter` keeps only the items that pass a test, like a sieve that keeps the big stones. Then `map` can change the ones that are left.
+j15	`reduce` walks through a list and squashes it into one value, like adding up a bill item by item while carrying the running total.
+j16	Put it all together: a function takes your order and returns one neat receipt string. `join("\n")` glues the lines together, one per line.
+ar1	Most apps keep data as a list of objects, like a list of movies. `for...of` visits each movie in turn so you can look at it.
+ar2	`map` makes a new list where every item has been changed the same way, like turning a list of movies into a list of just their titles. Same length, original untouched.
+ar3	`filter` keeps only the items that pass your test, like keeping only the films longer than two hours. The new list can be shorter.
+ar4	`find` gives you the first item that matches, like the first red sock in the drawer. `findIndex` tells you where it is instead. Both stop looking once they find it.
+ar5	`some` asks "does at least one match?" and `every` asks "do they all match?". Both answer yes or no, and stop as soon as they know.
+ar6	`reduce` walks the list carrying a running result, like adding up minutes as you go. Start at 0, add each runtime, and you get the total.
+ar7	`sort` rearranges the actual list, so make a copy first with `[...movies]`. You also tell it how to compare two items, so it knows which goes first.
+ar8	`flatMap` turns lots of little lists into one long list. A `Set` then throws away the repeats, leaving each genre once.
+ar9	`reduce` can build an object, not just a number. Start with `{}` and add one to a genre's count each time you see it, like tally marks.
+ar10	Each method returns a new list, so you can chain them like a production line: filter, then sort, then take the top few. It reads like a sentence.
+as1	JavaScript does one thing at a time. For slow jobs like timers, it leaves a note saying "call me back when it's done" and carries on with other work meanwhile.
+as2	A Promise is like a ticket at a takeaway: your food isn't ready yet, but the ticket promises you'll get either your meal (resolve) or an apology (reject).
+as3	`.then()` says "when the promise is ready, do this next". Each `then` gives a new promise, so you can line up steps one after another.
+as4	`await` means "wait here until this is ready, then carry on", inside an `async` function. Your code reads top to bottom, like a normal recipe.
+as5	When something takes a while, tell people. Show "Loading…" before you wait, then swap in the result. Otherwise the page just looks frozen.
+as6	Sometimes the internet fails. When that happens, `await` throws an error, and a normal `try`/`catch` lets you show a friendly message instead of crashing.
+as7	If two things don't depend on each other, start both at once and wait for both, like putting the kettle on while the toast cooks. `Promise.all` does this.
+as8	`Promise.race` waits for whichever finishes first. Race your request against a timer, and if the timer wins, you give up instead of waiting forever.
+rx1	A regular expression is a search pattern, like "a digit" or "three letters". `pattern.test(text)` answers one question: does this text contain something that fits the pattern?
+rx2	`^` means "the very start" and `$` means "the very end". Put both around a pattern and the whole text must fit it, not just part. `{5}` means "exactly five of these".
+rx3	`|` means "or", like a menu: red or green or blue. Flags change how the search behaves; `i` means "don't care about capital letters".
+rx4	The `g` flag means "find all of them, not just the first". `match` then hands back every piece that fits, like highlighting every phone number on a page.
+rx5	Brackets in a pattern catch the piece they matched, like scooping parts into separate cups. Match a date and you can pull out the year, month and day separately.
+rx6	Named groups put a label on each cup, like `hour` and `minute`. Then you read them by name instead of counting brackets.
+rx7	When replacing, `$1` and `$2` paste back what each bracket caught. That lets you rearrange text, like turning "Lovelace, Ada" into "Ada Lovelace".
+rx8	Instead of fixed replacement text, you can give `replace` a little function. It's called for every match and decides what to put in its place.
+rx9	Real email addresses come in every shape, so don't try to be perfect. A sensible check: no spaces, one `@`, something before it, and a dot somewhere after it.
+rx10	`split` can cut text wherever a pattern fits, not just at one fixed character. Cutting at "anything that isn't a letter" turns a messy sentence into a clean list of words.
+q1	A database is a set of tables, like spreadsheets: rows are things, columns are facts about them. `SELECT * FROM movies` means "show me everything in the movies table".
+q2	Instead of everything, name the columns you want, like asking for just the title and year. You get a smaller, clearer answer.
+q3	`WHERE` is a filter, like a bouncer at a door: only rows that pass the rule get in. Words go in single quotes, like `'Drama'`.
+q4	`AND` means both rules must be true, like "sunny and warm". `OR` means either is enough. Use brackets when you mix them, so it's clear which go together.
+q5	`ORDER BY` lines up the results. `DESC` puts the biggest first, like a leaderboard; `ASC` puts the smallest first.
+q6	`LIMIT 3` keeps only the first three rows. Sort first, then limit, and you've got a "top 3" list.
+q7	`COUNT(*)` counts rows, like counting heads in a room. Its friends `SUM`, `AVG`, `MIN` and `MAX` boil lots of rows down to one number.
+q8	`GROUP BY genre` sorts the rows into piles, one pile per genre, and then counts or adds up each pile separately.
+q9	`AVG` gives the average, `ROUND` tidies it to a few decimals, and `AS` gives the result column a friendly name to show at the top.
+q10	`WHERE` filters rows before they go into piles. `HAVING` filters the piles afterwards, like "only show genres with more than two movies".
+q11	To avoid writing the same director's name again and again, movies store a director number instead. `JOIN` matches the number to the directors table to put the name back.
+q12	Join the tables first so each movie has its director's name, then group by director to count or average. That's how most report questions get answered.
+q13	`INSERT INTO` adds a new row to a table, like writing a new line in a register. The id number fills itself in.
+q14	`UPDATE` changes rows that already exist. Always write the `WHERE` first; without it, you change every row in the table, not just the one you meant.
+q15	A subquery is a question inside a question. First work out the average score, then use that answer to find the movies above it.
+a1	Shops keep customers and orders in separate tables, linked by a customer number. A `JOIN` matches the numbers so each order shows the customer's name.
+a2	A normal join drops customers with no orders. `LEFT JOIN` keeps everyone from the first table and leaves blanks (`NULL`) where nothing matched, which is how you find the missing ones.
+a3	Joins can chain like train carriages: orders to order items to products. Then you can work things out along the way, like quantity times price.
+a4	Group the sales into piles by category, then `SUM` each pile. That tells you how much money each kind of product made.
+a5	`HAVING` keeps only the groups you care about after adding up, like "categories that made more than 100".
+a6	`CASE` is SQL's if/else. It looks at each row and writes a label, like "big", "medium" or "small", based on rules you choose.
+a7	To group sales by month, cut each date down to just its year and month. Then all the February sales fall into the same pile.
+a8	A CTE gives a step of your query a name, like labelling a bowl of chopped vegetables before you start cooking. The next step can use that bowl like a table.
+a9	A window function looks across rows without squashing them together. `RANK()` hands out places, 1st, 2nd, 3rd, like a race result, while keeping every row.
+a10	`PARTITION BY` restarts the ranking for each group, like separate races for each age group. Every category gets its own first place.
+a11	A running total adds each month to everything before it, like the total distance on a long walk growing with every step.
+a12	`LAG` peeks at the previous row, like checking last month's score. Subtract it from this month and you see how much things went up or down.
+dm1	Data modelling is planning your tables before filling them. A primary key gives every row its own ID number, and `NOT NULL` means "this box must never be left empty".
+dm2	A foreign key says "this number must belong to a real row in that other table", like a library card that must match a real member. `CHECK` and `DEFAULT` add simple rules and starting values.
+dm3	SQLite only checks foreign keys when you switch the checking on with `PRAGMA foreign_keys = ON;`. It's like a guard who only works once you hand them the badge.
+dm4	To count each author's books, including authors with none, start from the authors and `LEFT JOIN` the books. Authors with no books then show a count of 0.
+dm5	A book can have many tags and a tag can be on many books. A third table holds the pairs, like a list of who sits next to whom, connecting the two.
+dm6	When a rule like `UNIQUE` says no, the insert fails. `INSERT OR IGNORE` politely skips the row that breaks the rule instead of stopping everything.
+dm7	An upsert means "insert it, or if it's already there, update it". One statement handles new books and books that just need more copies.
+dm8	A transaction groups changes so they all happen or none do, like a bank moving money between accounts. If one part fails, everything is undone.
+dm9	An index is like the index at the back of a book: instead of reading every page, the database jumps straight to the right rows.
+dm10	A view is a saved question with a name. The website asks the `catalogue` view, and the view does all the joining behind the scenes.
+g1	An algorithm is a step-by-step recipe for solving a problem. Linear search looks at every item, one by one, until it finds what you want, like checking every pocket for your keys.
+g2	If the list is in order, open it in the middle, like a dictionary. Too far? Throw away the second half. Not far enough? Throw away the first half. Repeat until you find it.
+g3	Count how many items each search looks at. Linear search may look at every item; binary search needs only a handful, even for a huge list.
+g4	A recursive function solves a problem by calling itself on a smaller version, like Russian dolls getting smaller. The base case is the smallest doll, where it stops.
+g5	Selection sort: find the smallest item and move it to the front. Then find the smallest of the rest, and so on, like picking the shortest kid for the front of the line each time.
+g6	Two sorted piles of cards can be merged by always taking the smaller of the two top cards. When one pile runs out, put the rest of the other pile on the end.
+g7	Merge sort cuts the list in half again and again until each piece has one item, then merges the pieces back together in order. Small sorted piles make one big sorted pile.
+g8	Memoisation means remembering answers you've already worked out, like writing them in a notebook. Fibonacci then stops doing the same sums over and over and becomes fast.
+g9	Breadth-first search explores a maze in rings, like ripples in a pond: first every square one step away, then two steps, and so on. The first time it reaches the exit is the shortest route.
+g10	Time your algorithms with a stopwatch. On a big list the clever ones finish in a blink while the simple ones take far longer, and you can see Big-O with your own eyes.
