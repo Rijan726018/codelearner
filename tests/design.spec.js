@@ -49,3 +49,16 @@ test("bootcamp: every step has a Simply put, examples and answers have walkthrou
   await expect(page.locator(".wpop")).toBeVisible();
   noErrors(errs);
 });
+
+test("design: light is the default even when the device prefers dark; the theme button switches and remembers dark", async ({ page, context }) => {
+  await prepare(context); const errs = watch(page);
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/#/home"); await page.locator(".hero").waitFor();
+  expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe("light");
+  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(247, 247, 244)");
+  await page.click("#themeBtn");
+  await expect.poll(() => page.evaluate(() => document.documentElement.dataset.theme)).toBe("dark");
+  await page.reload(); await page.locator(".hero").waitFor();
+  expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe("dark");
+  noErrors(errs);
+});

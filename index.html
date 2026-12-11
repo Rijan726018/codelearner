@@ -7,8 +7,9 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f7f4">
+<script>/* light by default, before anything paints; dark only if chosen (ui.js keeps this in step) */
+try{ document.documentElement.dataset.theme = localStorage.getItem("cl-theme") === "dark" ? "dark" : "light"; }catch(e){ document.documentElement.dataset.theme = "light"; }</script>
 <link rel="canonical" href="https://codebay.org/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CodeBay">
