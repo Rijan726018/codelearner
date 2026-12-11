@@ -87,7 +87,8 @@ function icon(name, cls=""){ return `<svg class="ic ${cls}" viewBox="0 0 24 24" 
 
 const UI = {};
 /* ---------- theme ---------- */
-UI.theme = (()=>{ let t=null; try{ t=localStorage.getItem("cl-theme"); }catch(e){} return t; })();
+// Light is the default look; dark only when someone picks it with the theme button (saved as cl-theme).
+UI.theme = (()=>{ let t=null; try{ t=localStorage.getItem("cl-theme"); }catch(e){} return t==="dark" ? "dark" : "light"; })();
 UI.applyTheme = () => {
   const r=document.documentElement; if(UI.theme) r.dataset.theme=UI.theme; else delete r.dataset.theme;
   const dark = UI.theme ? UI.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
